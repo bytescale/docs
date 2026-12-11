@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Bytescale",
+  "description": "File upload, storage, processing and delivery platform: Upload Widget, JavaScript SDK, REST API, and image, video and audio processing APIs.",
+  "excludeFolders": ["scripts", ".github"],
+  "rules": [
+    "Bytescale was previously named Upload.io. Use the @bytescale/* npm packages, not the legacy upload-js, uploader, react-uploader or angular-uploader packages.",
+    "The JavaScript SDK (@bytescale/sdk) is the only official SDK. For other languages, call the REST API directly.",
+    "Take processing API query parameters from the docs or the JSON schemas in specs/. Do not guess parameter names."
+  ]
+}
