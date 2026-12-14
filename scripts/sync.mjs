@@ -15,8 +15,9 @@ const outputDir = path.resolve(process.env.DOCS_OUTPUT_DIR ?? ".");
 const concurrency = 4;
 const maxPages = 2000;
 
-const markdownPathPattern = /^\/docs(?:\/[A-Za-z0-9._-]+)*\.md$/;
-const specFilePattern = /^[A-Za-z0-9._-]+\.json$/;
+// Each path segment starts with a letter or digit, so a path cannot contain '.' or '..' segments or hidden folders.
+const markdownPathPattern = /^\/docs(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*\.md$/;
+const specFilePattern = /^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
 
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

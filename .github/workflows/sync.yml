@@ -25,14 +25,8 @@ jobs:
           node-version: 22
       - name: Sync
         run: node scripts/sync.mjs
+      # Commits through the GitHub API, which signs the commit: this repository only accepts signed commits.
       - name: Commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "The docs have not changed."
-          else
-            git commit -m "Sync docs from bytescale.com"
-            git push
-          fi
+        run: node scripts/commit.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
