@@ -1,0 +1,147 @@
+> Bytescale documentation for AI agents. Append `.md` to any docs URL for Markdown. Index of all docs: https://www.bytescale.com/llms.txt. HTML version of this page: https://www.bytescale.com/docs/folder-api/PutFolder
+
+# PutFolder
+
+Creates or updates the folder specified by the [`folderPath`](https://www.bytescale.com/docs/types/PutFolderRequest#folderPath).
+
+If the folder's ancestors do not exist, they will be created automatically (with empty [`FolderSettings`](https://www.bytescale.com/docs/types/FolderSettings.md)).
+
+Note: you don't need to create folders before uploading files to them.
+
+> Requires a `secret_*` API key. Alternatively, you can use a `public_*` API key and [JWT-based auth](https://www.bytescale.com/docs/auth.md).
+
+```
+PUT /v2/accounts/{accountId}/folders
+```
+
+**cURL request example:**
+
+```bash
+curl "https://api.bytescale.com/v2/accounts/{accountId}/folders" \
+     -X PUT \
+     -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d @- << EOF
+     {
+       "folderPath": "/uploads"
+     }
+EOF
+```
+
+**JavaScript request example:**
+
+```javascript
+async function putFolder(params) {  
+  const baseUrl  = "https://api.bytescale.com";
+  const path     = `/v2/accounts/${params.accountId}/folders`;
+  const entries  = obj => Object.entries(obj).filter(([,val]) => (val ?? null) !== null);
+  const response = await fetch(`${baseUrl}${path}`, {
+    method: "PUT",
+    body: JSON.stringify(params.requestBody),
+    headers: Object.fromEntries(entries({
+      "Authorization": `Bearer ${params.apiKey}`,
+      "Content-Type": "application/json",
+    }))
+  });
+  const result = await response.json();
+  if (Math.floor(response.status / 100) !== 2)
+    throw new Error(`Bytescale API Error: ${JSON.stringify(result)}`);
+  return result;
+}
+
+
+putFolder({
+  accountId: "YOUR_ACCOUNT_ID",
+  apiKey: "YOUR_API_KEY",
+  requestBody: {
+    folderPath: "/uploads"
+  }
+}).then(
+  response => console.log(`Success: ${JSON.stringify(response)}`),
+  error => console.error(error)
+);
+```
+
+Response (200)
+
+```json
+{
+  "folderPath": "/uploads",
+  "settings": {},
+  "settingsInherited": {
+    "publicPermissions": {
+      "folderPath": "/",
+      "value": [
+        {
+          "scope": "Children",
+          "permissions": {
+            "file": {
+              "downloadFile": [
+                "*"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "storageLayer": {
+      "folderPath": "/",
+      "value": {
+        "type": "InternalStorageV2"
+      }
+    }
+  },
+  "type": "Folder",
+  "virtual": true
+}
+```
+
+## Request Body
+
+[See full details](https://www.bytescale.com/docs/types/PutFolderRequest.md)
+
+## Response Body
+
+[See full details](https://www.bytescale.com/docs/types/FolderDetails.md)
+
+## URL Path Parameters
+
+### accountId Required
+
+Your account ID.
+
+This is visible on the settings page:
+
+[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+
+*Example:* `"A623uY2"`
+
+*Type:* String
+
+*Length:* 7
+
+## Request Headers
+
+### Authorization Required
+
+Add **one** of these `Authorization` header values to your request:
+
+- Option 1: prefix `"Bearer "` to your API key. The result is your `Authorization` header value.
+
+- Option 2: use `HTTP basic authorization` with `apikey` as your username and your API key as your password.
+
+For advanced options, please see:
+
+[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+
+**Note:** this endpoint requires a `secret_*` API key.
+
+*Type:* String
+
+### Content-Type Required
+
+This endpoints requires a JSON request body.
+
+*Type:* String
+
+*Value:* `"application/json"`

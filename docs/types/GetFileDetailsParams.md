@@ -1,0 +1,51 @@
+> Bytescale documentation for AI agents. Append `.md` to any docs URL for Markdown. Index of all docs: https://www.bytescale.com/llms.txt. HTML version of this page: https://www.bytescale.com/docs/types/GetFileDetailsParams
+
+# GetFileDetailsParams
+
+Parameter object passed to the [GetFileDetails](https://www.bytescale.com/docs/file-api/GetFileDetails.md) method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
+
+## Structure
+
+```json
+{
+  "accountId": String,
+  "filePath": String
+}
+```
+
+## Example
+
+```json
+{
+  "accountId": "YOUR_ACCOUNT_ID",
+  "filePath": "/uploads/image.jpg"
+}
+```
+
+## Properties
+
+### accountId Required
+
+Your account ID.
+
+This is visible on the settings page:
+
+[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+
+*Example:* `"A623uY2"`
+
+*Type:* String
+
+*Length:* 7
+
+### filePath Required
+
+Absolute path to a file. Begins with a `/`.
+
+*Example:* `"/uploads/image.jpg"`
+
+*Type:* String
+
+*Min Length:* 1
+
+*Max Length:* 512

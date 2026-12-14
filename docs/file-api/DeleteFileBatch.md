@@ -1,0 +1,122 @@
+> Bytescale documentation for AI agents. Append `.md` to any docs URL for Markdown. Index of all docs: https://www.bytescale.com/llms.txt. HTML version of this page: https://www.bytescale.com/docs/file-api/DeleteFileBatch
+
+# DeleteFileBatch
+
+Deletes multiple files asynchronously.
+
+> Requires a `secret_*` API key. Alternatively, you can use a `public_*` API key and [JWT-based auth](https://www.bytescale.com/docs/auth.md).
+
+```
+DELETE /v2/accounts/{accountId}/files/batch
+```
+
+**cURL request example:**
+
+```bash
+curl "https://api.bytescale.com/v2/accounts/{accountId}/files/batch" \
+     -X DELETE \
+     -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d @- << EOF
+     {
+       "files": [
+         "/uploads/image.jpg"
+       ]
+     }
+EOF
+```
+
+**JavaScript request example:**
+
+```javascript
+async function deleteFileBatch(params) {  
+  const baseUrl  = "https://api.bytescale.com";
+  const path     = `/v2/accounts/${params.accountId}/files/batch`;
+  const entries  = obj => Object.entries(obj).filter(([,val]) => (val ?? null) !== null);
+  const response = await fetch(`${baseUrl}${path}`, {
+    method: "DELETE",
+    body: JSON.stringify(params.requestBody),
+    headers: Object.fromEntries(entries({
+      "Authorization": `Bearer ${params.apiKey}`,
+      "Content-Type": "application/json",
+    }))
+  });
+  const result = await response.json();
+  if (Math.floor(response.status / 100) !== 2)
+    throw new Error(`Bytescale API Error: ${JSON.stringify(result)}`);
+  return result;
+}
+
+
+deleteFileBatch({
+  accountId: "YOUR_ACCOUNT_ID",
+  apiKey: "YOUR_API_KEY",
+  requestBody: {
+    files: ["/uploads/image.jpg"]
+  }
+}).then(
+  response => console.log(`Success: ${JSON.stringify(response)}`),
+  error => console.error(error)
+);
+```
+
+Response (200)
+
+```json
+{
+  "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
+  "jobId": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+  "jobType": "ExampleJob",
+  "jobUrl": "https://api.bytescale.com/v2/accounts/ACCOUNT_ID/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV"
+}
+```
+
+## Request Body
+
+[See full details](https://www.bytescale.com/docs/types/DeleteFileBatchRequest.md)
+
+## Response Body
+
+[See full details](https://www.bytescale.com/docs/types/AsyncResponse.md)
+
+## URL Path Parameters
+
+### accountId Required
+
+Your account ID.
+
+This is visible on the settings page:
+
+[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+
+*Example:* `"A623uY2"`
+
+*Type:* String
+
+*Length:* 7
+
+## Request Headers
+
+### Authorization Required
+
+Add **one** of these `Authorization` header values to your request:
+
+- Option 1: prefix `"Bearer "` to your API key. The result is your `Authorization` header value.
+
+- Option 2: use `HTTP basic authorization` with `apikey` as your username and your API key as your password.
+
+For advanced options, please see:
+
+[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+
+**Note:** this endpoint requires a `secret_*` API key.
+
+*Type:* String
+
+### Content-Type Required
+
+This endpoints requires a JSON request body.
+
+*Type:* String
+
+*Value:* `"application/json"`

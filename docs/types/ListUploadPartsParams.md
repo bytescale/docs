@@ -1,0 +1,49 @@
+> Bytescale documentation for AI agents. Append `.md` to any docs URL for Markdown. Index of all docs: https://www.bytescale.com/llms.txt. HTML version of this page: https://www.bytescale.com/docs/types/ListUploadPartsParams
+
+# ListUploadPartsParams
+
+Parameter object passed to the [ListUploadParts](https://www.bytescale.com/docs/upload-api/ListUploadParts.md) method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
+
+## Structure
+
+```json
+{
+  "accountId": String,
+  "uploadId": String
+}
+```
+
+## Example
+
+```json
+{
+  "accountId": "YOUR_ACCOUNT_ID",
+  "uploadId": "Kd759aLFxttm69kZ"
+}
+```
+
+## Properties
+
+### accountId Required
+
+Your account ID.
+
+This is visible on the settings page:
+
+[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+
+*Example:* `"A623uY2"`
+
+*Type:* String
+
+*Length:* 7
+
+### uploadId Required
+
+The ID for the [multipart file upload](https://www.bytescale.com/docs/multipart-file-uploads.md).
+
+*Example:* `"Kd759aLFxttm69kZ"`
+
+*Type:* String
+
+*Length:* 16
