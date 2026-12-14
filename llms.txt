@@ -1,0 +1,273 @@
+# Bytescale
+
+> Bytescale is a platform for uploading, storing, processing and delivering files: images, video, audio and documents. Developers integrate it with the Upload Widget, the JavaScript SDK, or the REST API, and transform files by adding query parameters to file URLs.
+
+Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/... is also available as Markdown by appending `.md` to its URL. Fetch these pages for current package names, endpoints and parameters instead of relying on memory.
+
+## Instructions for AI agents
+
+- Bytescale was previously named Upload.io. Do not use the legacy npm packages below: use their replacements, and follow the current docs, because code written for a legacy package may not work with its replacement.
+  - `upload-js` is now `@bytescale/sdk`
+  - `uploader` is now `@bytescale/upload-widget`
+  - `react-uploader` is now `@bytescale/upload-widget-react`
+  - `angular-uploader` is now `@bytescale/upload-widget-angular`
+  - `@upload-io/vue-uploader` is now `@bytescale/upload-widget-vue`
+  - `@upload-io/jquery-uploader` is now `@bytescale/upload-widget-jquery`
+- To add a file upload button or dropzone to a web page, use the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md) (`@bytescale/upload-widget`), which has components for React, Angular, Vue and jQuery. To upload without a UI, use the JavaScript SDK (`@bytescale/sdk`): [browser](https://www.bytescale.com/docs/sdks/javascript.md), [Node.js](https://www.bytescale.com/docs/sdks/node-js.md).
+- The JavaScript SDK is the only official SDK (see [SDKs](https://www.bytescale.com/docs/sdks.md)). For any other language, call the [REST API](https://www.bytescale.com/docs/apis.md) at https://api.bytescale.com directly. Do not invent SDK package names for other languages.
+- Files are transformed through their URL. A file's unprocessed URL is https://upcdn.io/{accountId}/raw/{filePath}. Replace `raw` with `image`, `video`, `audio`, `archive` or `antivirus`, then add query parameters. Take parameter names and values from the [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md) pages or the JSON schemas under Specifications. Do not guess them.
+- Bytescale has two types of API key (see [API keys](https://www.bytescale.com/docs/auth/api-keys.md)). Public API keys (`public_...`) are for frontend code. Secret API keys (`secret_...`) are for backend code only: never put one in frontend code.
+
+## Getting Started
+
+- [Get Started: Upload Files with the Upload Widget](https://www.bytescale.com/docs.md): Start here: upload your first file with the Bytescale Upload Widget, with links to the SDKs, framework components and processing APIs.
+- [Get Started: Upload Files with the JavaScript SDK](https://www.bytescale.com/docs/uploading-with-javascript.md): Getting started: upload a file with the Bytescale JavaScript SDK (@bytescale/sdk), without a UI.
+- [Get Started: Upload Files with cURL](https://www.bytescale.com/docs/uploading-with-curl.md): Getting started: upload a file to Bytescale with cURL and the REST API.
+- [Get Started: Transform Uploaded Files](https://www.bytescale.com/docs/processing-files.md): Getting started: transform an uploaded file by changing /raw/ in its URL to a File Processing API and adding query parameters.
+- [Get Started: Transform Externally Hosted Files](https://www.bytescale.com/docs/processing-external-files.md): Getting started: transform and serve images, videos and audio that you already host elsewhere.
+
+## UI Widgets
+
+- [Upload Widget](https://www.bytescale.com/docs/upload-widget.md): Guide and reference for the Bytescale Upload Widget (@bytescale/upload-widget): installing, creating an upload button or dropzone, the upload result, configuration options, building file URLs and authentication.
+- [React Upload Widget](https://www.bytescale.com/docs/upload-widget/react.md): How to install, use and configure the Bytescale Upload Widget in React (@bytescale/upload-widget-react).
+- [Angular Upload Widget](https://www.bytescale.com/docs/upload-widget/angular.md): How to install, use and configure the Bytescale Upload Widget in Angular (@bytescale/upload-widget-angular).
+- [Vue Upload Widget](https://www.bytescale.com/docs/upload-widget/vue.md): How to install, use and configure the Bytescale Upload Widget in Vue (@bytescale/upload-widget-vue).
+- [jQuery Upload Widget](https://www.bytescale.com/docs/upload-widget/jquery.md): How to install, use and configure the Bytescale Upload Widget with jQuery (@bytescale/upload-widget-jquery).
+
+## SDKs
+
+- [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md): Lists the official Bytescale SDKs (JavaScript and Node.js), and what to use for other languages: the REST API and its OpenAPI spec.
+- [JavaScript SDK (Browser)](https://www.bytescale.com/docs/sdks/javascript.md): Guide and reference for the Bytescale JavaScript SDK (@bytescale/sdk) in the browser: installing, uploading, downloading, listing and deleting files, building file URLs, authentication, and the API classes.
+- [JavaScript SDK (Node.js)](https://www.bytescale.com/docs/sdks/node-js.md): Guide and reference for the Bytescale JavaScript SDK (@bytescale/sdk) in Node.js: installing, uploading, downloading, listing and deleting files, building file URLs, authentication, and the API classes.
+
+## Processing APIs
+
+- [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md): Overview of the File Processing APIs (image, video, audio, archive and antivirus), with a link to each.
+- [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md): Reference for the Image Processing API: the query parameters for resizing, cropping, converting, editing and optimizing images through /image/ URLs.
+- [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md): Reference for the Video Processing API: the query parameters for converting, resizing, optimizing and compressing video through /video/ URLs.
+- [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md): Reference for the Audio Processing API: the query parameters for converting, trimming, concatenating, optimizing and compressing audio through /audio/ URLs.
+- [Archive Processing API](https://www.bytescale.com/docs/archive-processing-api.md): Reference for the Archive Processing API, which compresses and extracts files with TAR, ZIP and GZIP through /archive/ URLs.
+- [Antivirus API](https://www.bytescale.com/docs/antivirus-api.md): Reference for the Antivirus API, which scans uploaded and external files for viruses, trojans and other malware through /antivirus/ URLs.
+
+## Core APIs
+
+- [Core APIs](https://www.bytescale.com/docs/apis.md): Overview of the Bytescale REST API, listing every endpoint in the Upload API, File API, Folder API, Job API, Cache API.
+- [Upload API](https://www.bytescale.com/docs/upload-api.md): Upload API endpoints: BasicUpload, FormDataUpload, UploadFromUrl, BeginMultipartUpload, CompleteUploadPart, GetUploadPart, ListUploadParts.
+- [BasicUpload](https://www.bytescale.com/docs/upload-api/BasicUpload.md): Upload a file with a single HTTP request.
+- [FormDataUpload](https://www.bytescale.com/docs/upload-api/FormDataUpload.md): Upload multiple files with a single HTTP request, using multipart form data.
+- [UploadFromUrl](https://www.bytescale.com/docs/upload-api/UploadFromUrl.md): Upload from a URL with a single HTTP request.
+- [BeginMultipartUpload](https://www.bytescale.com/docs/upload-api/BeginMultipartUpload.md): Begins a new multipart file upload process.
+- [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md): Marks an upload part as uploaded.
+- [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md): Gets a remaining upload part for a multipart file upload.
+- [ListUploadParts](https://www.bytescale.com/docs/upload-api/ListUploadParts.md): Lists the remaining upload parts for a multipart file upload.
+- [File API](https://www.bytescale.com/docs/file-api.md): File API endpoints: DownloadFile, ProcessFile, ProcessFileAndSave, GetFileDetails, CopyFile, CopyFileBatch, DeleteFile, DeleteFileBatch.
+- [DownloadFile](https://www.bytescale.com/docs/file-api/DownloadFile.md): Downloads a file in its original/unprocessed state.
+- [ProcessFile](https://www.bytescale.com/docs/file-api/ProcessFile.md): Processes a file and returns the result.
+- [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md): Processes a file and saves the result.
+- [GetFileDetails](https://www.bytescale.com/docs/file-api/GetFileDetails.md): Gets the full details (e.g. metadata, tags, etc.) for a file.
+- [CopyFile](https://www.bytescale.com/docs/file-api/CopyFile.md): Copies a file synchronously.
+- [CopyFileBatch](https://www.bytescale.com/docs/file-api/CopyFileBatch.md): Copies multiple files asynchronously.
+- [DeleteFile](https://www.bytescale.com/docs/file-api/DeleteFile.md): Deletes a file synchronously.
+- [DeleteFileBatch](https://www.bytescale.com/docs/file-api/DeleteFileBatch.md): Deletes multiple files asynchronously.
+- [Folder API](https://www.bytescale.com/docs/folder-api.md): Folder API endpoints: PutFolder, GetFolderDetails, ListFolder, CopyFolder, CopyFolderBatch, DeleteFolder, DeleteFolderBatch.
+- [PutFolder](https://www.bytescale.com/docs/folder-api/PutFolder.md): Creates or updates the folder specified by the folderPath.
+- [GetFolderDetails](https://www.bytescale.com/docs/folder-api/GetFolderDetails.md): Gets the full details (e.g. permission, storage layer, etc.) for a folder.
+- [ListFolder](https://www.bytescale.com/docs/folder-api/ListFolder.md): Lists the folder's contents.
+- [CopyFolder](https://www.bytescale.com/docs/folder-api/CopyFolder.md): Copies a folder asynchronously.
+- [CopyFolderBatch](https://www.bytescale.com/docs/folder-api/CopyFolderBatch.md): Copies multiple folders asynchronously.
+- [DeleteFolder](https://www.bytescale.com/docs/folder-api/DeleteFolder.md): Deletes a folder asynchronously.
+- [DeleteFolderBatch](https://www.bytescale.com/docs/folder-api/DeleteFolderBatch.md): Deletes multiple folders asynchronously.
+- [Job API](https://www.bytescale.com/docs/job-api.md): Job API endpoints: GetJob, ListRecentJobs, CancelJob.
+- [GetJob](https://www.bytescale.com/docs/job-api/GetJob.md): Gets information on a background job.
+- [ListRecentJobs](https://www.bytescale.com/docs/job-api/ListRecentJobs.md): Lists the most recently created jobs for each specified job type.
+- [CancelJob](https://www.bytescale.com/docs/job-api/CancelJob.md): Cancels an in-progress background job.
+- [Cache API](https://www.bytescale.com/docs/cache-api.md): Cache API endpoints: ResetCache, ListPermanentCache.
+- [ResetCache](https://www.bytescale.com/docs/cache-api/ResetCache.md): Resets the Bytescale CDN cache for a specific path, path prefix, or for your entire account.
+- [ListPermanentCache](https://www.bytescale.com/docs/cache-api/ListPermanentCache.md): Lists files stored in the permanent cache.
+
+## Data Types
+
+- [AntivirusDatabase](https://www.bytescale.com/docs/types/AntivirusDatabase.md): The virus definition database that was used in the virus scan operation.
+- [AntivirusReport](https://www.bytescale.com/docs/types/AntivirusReport.md): The result generated by the Antivirus API.
+- [AntivirusReportItem](https://www.bytescale.com/docs/types/AntivirusReportItem.md): Element from the files array of the AntivirusReport.
+- [AsyncResponse](https://www.bytescale.com/docs/types/AsyncResponse.md): Response body from an API endpoint that performs work asynchronously (i.e. does not complete the work immediately).
+- [AzureReadOnlyStorage](https://www.bytescale.com/docs/types/AzureReadOnlyStorage.md): Structure, example and properties of the AzureReadOnlyStorage data type.
+- [AzureReadOnlyStorageWithoutCredentials](https://www.bytescale.com/docs/types/AzureReadOnlyStorageWithoutCredentials.md): The same data structure as AzureReadOnlyStorage, but with all AWS credentials removed.
+- [BasicUploadResponse](https://www.bytescale.com/docs/types/BasicUploadResponse.md): Response body for BasicUpload.
+- [BeginAuthSessionParams](https://www.bytescale.com/docs/types/BeginAuthSessionParams.md): Parameter object passed to the AuthManager.beginAuthSession(params) method in the Bytescale SDKs.
+- [BeginAuthSessionParamsOptions](https://www.bytescale.com/docs/types/BeginAuthSessionParamsOptions.md): Optional parameters for the BeginAuthSessionParams.
+- [BeginMultipartUploadParams](https://www.bytescale.com/docs/types/BeginMultipartUploadParams.md): Parameter object passed to the BeginMultipartUpload method in the Bytescale SDKs.
+- [BeginMultipartUploadRequest](https://www.bytescale.com/docs/types/BeginMultipartUploadRequest.md): Request body for BeginMultipartUpload.
+- [BeginMultipartUploadResponse](https://www.bytescale.com/docs/types/BeginMultipartUploadResponse.md): Response body for BeginMultipartUpload.
+- [BinaryResult](https://www.bytescale.com/docs/types/BinaryResult.md): Result from methods in the Bytescale SDKs that return files, such as DownloadFile and ProcessFile.
+- [BytescaleJwt](https://www.bytescale.com/docs/types/BytescaleJwt.md): Bytescale supports JWT-based authentication.
+- [BytescaleJwtAccess](https://www.bytescale.com/docs/types/BytescaleJwtAccess.md): Permissions to grant to the user.
+- [BytescaleJwtGrants](https://www.bytescale.com/docs/types/BytescaleJwtGrants.md): Permissions to grant to the user for a given file/folder path.
+- [BytescaleJwtGrantsRead](https://www.bytescale.com/docs/types/BytescaleJwtGrantsRead.md): Read-based permissions to grant to the user for a given file/folder path.
+- [BytescaleJwtGrantsReadFiles](https://www.bytescale.com/docs/types/BytescaleJwtGrantsReadFiles.md): Read-based permissions to grant to the user for a given file path.
+- [BytescaleJwtGrantsReadFolders](https://www.bytescale.com/docs/types/BytescaleJwtGrantsReadFolders.md): Read-based permissions to grant to the user for a given folder path.
+- [BytescaleJwtGrantsWrite](https://www.bytescale.com/docs/types/BytescaleJwtGrantsWrite.md): Write-based permissions to grant to the user for a given file/folder path.
+- [BytescaleJwtGrantsWriteFiles](https://www.bytescale.com/docs/types/BytescaleJwtGrantsWriteFiles.md): Write-based permissions to grant to the user for a given file path.
+- [BytescaleJwtGrantsWriteFolders](https://www.bytescale.com/docs/types/BytescaleJwtGrantsWriteFolders.md): Write-based permissions to grant to the user for a given folder path.
+- [BytescaleJwtPathPermissions](https://www.bytescale.com/docs/types/BytescaleJwtPathPermissions.md): Specifies which paths the user has access to, and the level of access the user has to those paths.
+- [BytescaleJwtTagPermissions](https://www.bytescale.com/docs/types/BytescaleJwtTagPermissions.md): Specifies which tags the user can associate with their file uploads.
+- [CancelJobParams](https://www.bytescale.com/docs/types/CancelJobParams.md): Parameter object passed to the CancelJob method in the Bytescale SDKs.
+- [CancellationToken](https://www.bytescale.com/docs/types/CancellationToken.md): Cancellation token used in the Bytescale SDKs to make certain operations (e.g. file uploads) cancellable by the calling code.
+- [CompleteMultipartUploadResponse](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponse.md): Response body for CompleteUploadPart.
+- [CompleteMultipartUploadResponseCompleted](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponseCompleted.md): Response body for CompleteUploadPart when the final upload part is marked as completed.
+- [CompleteMultipartUploadResponsePending](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponsePending.md): Response body for CompleteUploadPart when additional upload parts still need to be marked as completed.
+- [CompleteUploadPartParams](https://www.bytescale.com/docs/types/CompleteUploadPartParams.md): Parameter object passed to the CompleteUploadPart method in the Bytescale SDKs.
+- [CompleteUploadPartRequest](https://www.bytescale.com/docs/types/CompleteUploadPartRequest.md): Request body for CompleteUploadPart.
+- [CopyFileBatchParams](https://www.bytescale.com/docs/types/CopyFileBatchParams.md): Parameter object passed to the CopyFileBatch method in the Bytescale SDKs.
+- [CopyFileBatchRequest](https://www.bytescale.com/docs/types/CopyFileBatchRequest.md): Request body for CopyFileBatch.
+- [CopyFileMetadata](https://www.bytescale.com/docs/types/CopyFileMetadata.md): Arbitrary JSON to store against the copied file(s) as metadata.
+- [CopyFileParams](https://www.bytescale.com/docs/types/CopyFileParams.md): Parameter object passed to the CopyFile method in the Bytescale SDKs.
+- [CopyFileRequest](https://www.bytescale.com/docs/types/CopyFileRequest.md): Request body for CopyFile.
+- [CopyFileResponse](https://www.bytescale.com/docs/types/CopyFileResponse.md): Response body for CopyFile.
+- [CopyFileTags](https://www.bytescale.com/docs/types/CopyFileTags.md): File tags to store against the copied file(s).
+- [CopyFolderBatchParams](https://www.bytescale.com/docs/types/CopyFolderBatchParams.md): Parameter object passed to the CopyFolderBatch method in the Bytescale SDKs.
+- [CopyFolderBatchRequest](https://www.bytescale.com/docs/types/CopyFolderBatchRequest.md): Request body for CopyFolderBatch.
+- [CopyFolderParams](https://www.bytescale.com/docs/types/CopyFolderParams.md): Parameter object passed to the CopyFolder method in the Bytescale SDKs.
+- [CopyFolderRequest](https://www.bytescale.com/docs/types/CopyFolderRequest.md): Request body for CopyFolder.
+- [DeleteFileBatchParams](https://www.bytescale.com/docs/types/DeleteFileBatchParams.md): Parameter object passed to the DeleteFileBatch method in the Bytescale SDKs.
+- [DeleteFileBatchRequest](https://www.bytescale.com/docs/types/DeleteFileBatchRequest.md): Request body for DeleteFileBatch.
+- [DeleteFileParams](https://www.bytescale.com/docs/types/DeleteFileParams.md): Parameter object passed to the DeleteFile method in the Bytescale SDKs.
+- [DeleteFolderBatchParams](https://www.bytescale.com/docs/types/DeleteFolderBatchParams.md): Parameter object passed to the DeleteFolderBatch method in the Bytescale SDKs.
+- [DeleteFolderBatchRequest](https://www.bytescale.com/docs/types/DeleteFolderBatchRequest.md): Request body for DeleteFolderBatch.
+- [DeleteFolderParams](https://www.bytescale.com/docs/types/DeleteFolderParams.md): Parameter object passed to the DeleteFolder method in the Bytescale SDKs.
+- [DeleteFolderRequest](https://www.bytescale.com/docs/types/DeleteFolderRequest.md): Request body for DeleteFolder.
+- [DigitalOceanStorage](https://www.bytescale.com/docs/types/DigitalOceanStorage.md): Storage layer used for storing files in a DigitalOcean Space, as opposed to Bytescale's built-in storage.
+- [DigitalOceanStorageWithoutCredentials](https://www.bytescale.com/docs/types/DigitalOceanStorageWithoutCredentials.md): The same data structure as DigitalOceanStorage, but with all DigitalOcean credentials removed.
+- [DownloadFileParams](https://www.bytescale.com/docs/types/DownloadFileParams.md): Parameter object passed to the DownloadFile method in the Bytescale SDKs.
+- [DynamicFilePath](https://www.bytescale.com/docs/types/DynamicFilePath.md): An object containing a fileName and/or folderPath field.
+- [ErrorResponse](https://www.bytescale.com/docs/types/ErrorResponse.md): Response body for client-side and server-side errors.
+- [FileDetails](https://www.bytescale.com/docs/types/FileDetails.md): Contains full information about a file, including its file metadata, file tags, original file name, and MIME type.
+- [FileMetadata](https://www.bytescale.com/docs/types/FileMetadata.md): The file metadata specified in the original upload request as a JSON object.
+- [FilePathDefinition](https://www.bytescale.com/docs/types/FilePathDefinition.md): The path to upload the file to.
+- [FileSummary](https://www.bytescale.com/docs/types/FileSummary.md): Summary information about a file (a subset of the FileDetails type).
+- [FolderDetails](https://www.bytescale.com/docs/types/FolderDetails.md): Full details of a given folder.
+- [FolderSettings](https://www.bytescale.com/docs/types/FolderSettings.md): The folder's settings, including its description, public download permissions, and storage layer.
+- [FolderSettingsInherited](https://www.bytescale.com/docs/types/FolderSettingsInherited.md): The FolderSettings inherited by the current path.
+- [FolderSummary](https://www.bytescale.com/docs/types/FolderSummary.md): Summary information about a folder (a subset of the FolderDetails type).
+- [FormDataUploadResponse](https://www.bytescale.com/docs/types/FormDataUploadResponse.md): Response body for FormDataUpload.
+- [FormDataUploadResponseError](https://www.bytescale.com/docs/types/FormDataUploadResponseError.md): Error from a failed FormDataUpload request.
+- [FormDataUploadResponseFile](https://www.bytescale.com/docs/types/FormDataUploadResponseFile.md): File uploaded by a successful FormDataUpload request.
+- [GenericS3Storage](https://www.bytescale.com/docs/types/GenericS3Storage.md): Structure, example and properties of the GenericS3Storage data type.
+- [GenericS3StorageWithoutCredentials](https://www.bytescale.com/docs/types/GenericS3StorageWithoutCredentials.md): The same data structure as GenericS3Storage, but with all AWS credentials removed.
+- [GetFileDetailsParams](https://www.bytescale.com/docs/types/GetFileDetailsParams.md): Parameter object passed to the GetFileDetails method in the Bytescale SDKs.
+- [GetFolderDetailsParams](https://www.bytescale.com/docs/types/GetFolderDetailsParams.md): Parameter object passed to the GetFolderDetails method in the Bytescale SDKs.
+- [GetJobParams](https://www.bytescale.com/docs/types/GetJobParams.md): Parameter object passed to the GetJob method in the Bytescale SDKs.
+- [GetUploadPartParams](https://www.bytescale.com/docs/types/GetUploadPartParams.md): Parameter object passed to the GetUploadPart method in the Bytescale SDKs.
+- [GoogleStorage](https://www.bytescale.com/docs/types/GoogleStorage.md): Storage layer used for storing files in Google Storage, as opposed to Bytescale's built-in storage.
+- [GoogleStorageWithoutCredentials](https://www.bytescale.com/docs/types/GoogleStorageWithoutCredentials.md): The same data structure as GoogleStorage, but with all Google credentials removed.
+- [InternalStorageV1](https://www.bytescale.com/docs/types/InternalStorageV1.md): Storage layer used for all files uploaded via the Bytescale API V1 (legacy version).
+- [InternalStorageV2](https://www.bytescale.com/docs/types/InternalStorageV2.md): Default storage layer used for files uploaded via the Bytescale API V2 (latest version).
+- [JobSummary](https://www.bytescale.com/docs/types/JobSummary.md): Summary information about an asynchronous background job (for example, a folder deletion).
+- [JsonObject](https://www.bytescale.com/docs/types/JsonObject.md): An arbitrary JSON object.
+- [ListFolderParams](https://www.bytescale.com/docs/types/ListFolderParams.md): Parameter object passed to the ListFolder method in the Bytescale SDKs.
+- [ListFolderResponse](https://www.bytescale.com/docs/types/ListFolderResponse.md): Response body for ListFolderDescendants.
+- [ListPermanentCacheParams](https://www.bytescale.com/docs/types/ListPermanentCacheParams.md): Parameter object passed to the ListPermanentCache method in the Bytescale SDKs.
+- [ListPermanentCacheRequest](https://www.bytescale.com/docs/types/ListPermanentCacheRequest.md): Structure, example and properties of the ListPermanentCacheRequest data type.
+- [ListPermanentCacheResponse](https://www.bytescale.com/docs/types/ListPermanentCacheResponse.md): Structure, example and properties of the ListPermanentCacheResponse data type.
+- [ListRecentJobsParams](https://www.bytescale.com/docs/types/ListRecentJobsParams.md): Parameter object passed to the ListRecentJobs method in the Bytescale SDKs.
+- [ListRecentJobsResponse](https://www.bytescale.com/docs/types/ListRecentJobsResponse.md): Response body for ListRecentJobs.
+- [ListUploadPartsParams](https://www.bytescale.com/docs/types/ListUploadPartsParams.md): Parameter object passed to the ListUploadParts method in the Bytescale SDKs.
+- [ObjectSummary](https://www.bytescale.com/docs/types/ObjectSummary.md): Summary information about a file or folder.
+- [PatchFolderDescription](https://www.bytescale.com/docs/types/PatchFolderDescription.md): Specifies the folder description to use when creating or updating a folder.
+- [PatchFolderPublicPermissions](https://www.bytescale.com/docs/types/PatchFolderPublicPermissions.md): Specifies the public permissions to use when creating or updating a folder.
+- [PatchFolderSettings](https://www.bytescale.com/docs/types/PatchFolderSettings.md): Specifies the folder settings to use when creating or updating a folder.
+- [PatchFolderStorageLayer](https://www.bytescale.com/docs/types/PatchFolderStorageLayer.md): Specifies the storage layer to use when creating or updating a folder.
+- [PathPattern](https://www.bytescale.com/docs/types/PathPattern.md): Describes which file(s) and/or folder(s) to apply the permissions to.
+- [PermanentCacheFile](https://www.bytescale.com/docs/types/PermanentCacheFile.md): Structure, example and properties of the PermanentCacheFile data type.
+- [ProcessFileAndSaveParams](https://www.bytescale.com/docs/types/ProcessFileAndSaveParams.md): Parameter object passed to the ProcessFileAndSave method in the Bytescale SDKs.
+- [ProcessFileAndSaveRequest](https://www.bytescale.com/docs/types/ProcessFileAndSaveRequest.md): Request body for ProcessFileAndSave.
+- [ProcessFileAndSaveResponse](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponse.md): Response body for ProcessFileAndSave.
+- [ProcessFileAndSaveResponseAsync](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseAsync.md): Response body for ProcessFileAndSave operations where the File Processing API operation is asynchronous (e.g. a video transcoding job).
+- [ProcessFileAndSaveResponseSync](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md): Response body for ProcessFileAndSave operations where the File Processing API operation is synchronous (e.g. an image processing job).
+- [ProcessFileParams](https://www.bytescale.com/docs/types/ProcessFileParams.md): Parameter object passed to the ProcessFile method in the Bytescale SDKs.
+- [ProcessedFileMetadata](https://www.bytescale.com/docs/types/ProcessedFileMetadata.md): Arbitrary JSON to store against the processed file(s) as metadata.
+- [ProcessedFileTags](https://www.bytescale.com/docs/types/ProcessedFileTags.md): File tags to store against the processed file(s).
+- [PublicPermissions](https://www.bytescale.com/docs/types/PublicPermissions.md): Permissions applied to anonymous users who attempt to download files from a folder.
+- [PublicPermissionsGrants](https://www.bytescale.com/docs/types/PublicPermissionsGrants.md): Permissions applied to anonymous users who attempt to download files from a folder.
+- [PublicPermissionsGrantsFiles](https://www.bytescale.com/docs/types/PublicPermissionsGrantsFiles.md): Permissions applied to anonymous users who attempt to download files from a folder.
+- [PublicPermissionsInherited](https://www.bytescale.com/docs/types/PublicPermissionsInherited.md): The public permissions inherited by the current path.
+- [PutFolderParams](https://www.bytescale.com/docs/types/PutFolderParams.md): Parameter object passed to the PutFolder method in the Bytescale SDKs.
+- [PutFolderRequest](https://www.bytescale.com/docs/types/PutFolderRequest.md): Request body for PutFolder.
+- [R2Storage](https://www.bytescale.com/docs/types/R2Storage.md): Storage layer used for storing files in Cloudflare R2, as opposed to Bytescale's built-in storage.
+- [R2StorageWithoutCredentials](https://www.bytescale.com/docs/types/R2StorageWithoutCredentials.md): The same data structure as R2Storage, but with all Cloudflare credentials removed.
+- [ResetCacheParams](https://www.bytescale.com/docs/types/ResetCacheParams.md): Parameter object passed to the ResetCache method in the Bytescale SDKs.
+- [ResetCacheRequest](https://www.bytescale.com/docs/types/ResetCacheRequest.md): Request body for ResetCache.
+- [S3Storage](https://www.bytescale.com/docs/types/S3Storage.md): Storage layer used for storing files in custom S3 buckets, as opposed to Bytescale's built-in storage.
+- [S3StorageWithoutCredentials](https://www.bytescale.com/docs/types/S3StorageWithoutCredentials.md): The same data structure as S3Storage, but with all AWS credentials removed.
+- [StorageLayerInherited](https://www.bytescale.com/docs/types/StorageLayerInherited.md): The storage layer inherited by the current path.
+- [StorageLayerSummary](https://www.bytescale.com/docs/types/StorageLayerSummary.md): Storage layer summary information, describing an existing folder's storage layer.
+- [StorageLayerUpdate](https://www.bytescale.com/docs/types/StorageLayerUpdate.md): Data type used to update or create a folder's storage layer.
+- [TransformationParams](https://www.bytescale.com/docs/types/TransformationParams.md): Transformation parameters provided to a Bytescale File Processing API.
+- [TransformationParamsGroup](https://www.bytescale.com/docs/types/TransformationParamsGroup.md): A single group of transformation parameters provided to a Bytescale File Processing API.
+- [TransformationSummary](https://www.bytescale.com/docs/types/TransformationSummary.md): JSON response returned by certain File Processing APIs.
+- [UnspecifiedFieldValue](https://www.bytescale.com/docs/types/UnspecifiedFieldValue.md): This data type specifies no update is to be performed.
+- [UploadFromUrlParams](https://www.bytescale.com/docs/types/UploadFromUrlParams.md): Parameter object passed to the UploadFromUrl method in the Bytescale SDKs.
+- [UploadFromUrlRequest](https://www.bytescale.com/docs/types/UploadFromUrlRequest.md): Request body for UploadFromUrl.
+- [UploadManagerParams](https://www.bytescale.com/docs/types/UploadManagerParams.md): Parameter object passed to the UploadManager.upload(params) method in the Bytescale SDKs.
+- [UploadManagerProgressEvent](https://www.bytescale.com/docs/types/UploadManagerProgressEvent.md): This object is the 1st parameter passed to the onProgress callback in the Bytescale JavaScript SDK.
+- [UploadPart](https://www.bytescale.com/docs/types/UploadPart.md): Represents a part of a file to be uploaded as part of a multipart file upload.
+- [UploadPartList](https://www.bytescale.com/docs/types/UploadPartList.md): Identifies the UploadPart indexes that still need uploading for an active multipart file upload.
+- [UploadPartRange](https://www.bytescale.com/docs/types/UploadPartRange.md): Specifies the range in the file the UploadPart represents.
+- [UploadWidgetBreakpoints](https://www.bytescale.com/docs/types/UploadWidgetBreakpoints.md): Breakpoint options for the Upload Widget.
+- [UploadWidgetColors](https://www.bytescale.com/docs/types/UploadWidgetColors.md): Colors to use for the Upload Widget.
+- [UploadWidgetConfig](https://www.bytescale.com/docs/types/UploadWidgetConfig.md): The configuration object passed to the Upload Widget's open() method has this structure.
+- [UploadWidgetEditor](https://www.bytescale.com/docs/types/UploadWidgetEditor.md): Image editor options for the Upload Widget.
+- [UploadWidgetFailedFile](https://www.bytescale.com/docs/types/UploadWidgetFailedFile.md): Represents a file that failed to upload, either due to client-side validation, server-side validation, or other network failures.
+- [UploadWidgetFontFamily](https://www.bytescale.com/docs/types/UploadWidgetFontFamily.md): Font family for the Upload Widget.
+- [UploadWidgetFontSize](https://www.bytescale.com/docs/types/UploadWidgetFontSize.md): Font size options for the Upload Widget.
+- [UploadWidgetLocale](https://www.bytescale.com/docs/types/UploadWidgetLocale.md): Text to appear in the Upload Widget's buttons and other UI elements.
+- [UploadWidgetMethods](https://www.bytescale.com/docs/types/UploadWidgetMethods.md): This object is passed to the onInit callback in the UploadWidgetConfig.
+- [UploadWidgetOnPreUploadResult](https://www.bytescale.com/docs/types/UploadWidgetOnPreUploadResult.md): This object should be returned by the onPreUpload callback in the UploadWidgetConfig.
+- [UploadWidgetOnUpdateEvent](https://www.bytescale.com/docs/types/UploadWidgetOnUpdateEvent.md): This object is the 1st parameter passed to the onUpdate callback in the Bytescale Upload Widget.
+- [UploadWidgetPendingFile](https://www.bytescale.com/docs/types/UploadWidgetPendingFile.md): Represents a file in the Bytescale Upload Widget that hasn't finished uploading.
+- [UploadWidgetResult](https://www.bytescale.com/docs/types/UploadWidgetResult.md): The result returned by the Upload Widget.
+- [UploadWidgetStyles](https://www.bytescale.com/docs/types/UploadWidgetStyles.md): Styling options for the Upload Widget.
+- [UploadedFile](https://www.bytescale.com/docs/types/UploadedFile.md): Represents a file successfully uploaded by the Upload Widget or the Bytescale JavaScript SDK.
+- [WebStorage](https://www.bytescale.com/docs/types/WebStorage.md): Storage layer used for serving files from external HTTP origins.
+- [WebStorageQueryStringForwarding](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md): This object is used for the value of the queryStringForwarding field on the WebStorage object, and defines how user-provided query strings are forwarded to the HTTP origin.
+- [WebStorageQueryStringParam](https://www.bytescale.com/docs/types/WebStorageQueryStringParam.md): Matches exactly one query string parameter.
+
+## More Resources
+
+- [Authentication](https://www.bytescale.com/docs/auth.md): The ways to authenticate requests to the Bytescale API and CDN: no authentication, API keys (HTTP Bearer or Basic), JWTs (HTTP Bearer or cookie), API key plus JWT, and Secure URLs.
+- [Configuring API Keys](https://www.bytescale.com/docs/auth/api-keys.md): The types of Bytescale API key (secret and public) and how to configure a key's permissions.
+- [Generating JWTs](https://www.bytescale.com/docs/auth/generating-jwts.md): How to issue Bytescale JWTs from your backend, to grant your users access to private files and administrative API operations at runtime.
+- [Single Sign-On (SSO)](https://www.bytescale.com/docs/auth/sso.md): How to set up SAML-based single sign-on (SSO) for the Bytescale Dashboard with your identity provider. An Enterprise Plan feature.
+- [Google Workspace](https://www.bytescale.com/docs/auth/sso/google-workspace.md): Step-by-step setup of Google Workspace as a SAML identity provider for the Bytescale Dashboard.
+- [Microsoft Entra ID](https://www.bytescale.com/docs/auth/sso/microsoft-entra-id.md): Step-by-step setup of Microsoft Entra ID (formerly Azure AD) as a SAML identity provider for the Bytescale Dashboard.
+- [Okta](https://www.bytescale.com/docs/auth/sso/okta.md): Step-by-step setup of Okta as a SAML identity provider for the Bytescale Dashboard.
+- [Secure URLs](https://www.bytescale.com/docs/secure-urls.md): Overview of Secure URLs, which let you share and track access to private files without HTTP headers.
+- [Signed URLs](https://www.bytescale.com/docs/secure-urls/signed-urls.md): How to create Signed URLs: tamper-proof, time-limited, pre-authenticated URLs to private files, using the exp and sig parameters.
+- [Encrypted URLs](https://www.bytescale.com/docs/secure-urls/encrypted-urls.md): How to create Encrypted URLs, which hide a file URL's query parameters (and optionally its file path) inside a single encrypted enc parameter.
+- [Expiring URLs](https://www.bytescale.com/docs/secure-urls/expiring-urls.md): How to use the exp query parameter to make a file URL invalid after a given time.
+- [URL Metadata](https://www.bytescale.com/docs/secure-urls/url-metadata.md): How to attach custom meta-* tracking parameters to Bytescale URLs without reducing permanent cache hits.
+- [Expiring Files (TTLs)](https://www.bytescale.com/docs/rules/expiring-files.md): How to delete files automatically after a period of time, using Time To Live (TTL) rules.
+- [Storage Options](https://www.bytescale.com/docs/storage/sources.md): The storage options Bytescale supports (built-in storage, AWS S3, S3-compatible services, Azure Storage, Cloudflare R2, DigitalOcean Spaces, Google Storage and external HTTP URLs), with a link to each guide.
+- [Built-in Storage](https://www.bytescale.com/docs/storage/sources/built-in.md): About Bytescale's built-in storage, which is pre-integrated into every account and needs no setup.
+- [AWS S3](https://www.bytescale.com/docs/storage/sources/aws-s3.md): How to connect an AWS S3 bucket to Bytescale, so you can upload to it and transform, optimize and serve its files.
+- [Generic S3](https://www.bytescale.com/docs/storage/sources/generic-s3.md): How to connect an S3-compatible storage service to Bytescale, so you can upload to it and transform, optimize and serve its files.
+- [Azure Storage](https://www.bytescale.com/docs/storage/sources/azure-storage.md): How to connect Azure Storage to Bytescale, so you can transform, optimize and deliver its files without moving them.
+- [Cloudflare R2](https://www.bytescale.com/docs/storage/sources/cloudflare-r2.md): How to connect a Cloudflare R2 bucket to Bytescale, so you can upload to it and transform, optimize and serve its files.
+- [DigitalOcean Spaces](https://www.bytescale.com/docs/storage/sources/digitalocean-spaces.md): How to connect a DigitalOcean Space to Bytescale, so you can upload to it and transform, optimize and serve its files.
+- [Google Storage](https://www.bytescale.com/docs/storage/sources/google-storage.md): How to connect a Google Storage bucket to Bytescale, so you can upload to it and transform, optimize and serve its files.
+- [External HTTP URL](https://www.bytescale.com/docs/storage/sources/http.md): How to add your site's base URL as an external HTTP file source, so Bytescale can process and optimize files that are hosted elsewhere.
+- [Cloudflare Setup Guide](https://www.bytescale.com/docs/storage/sources/http/cloudflare-setup-guide.md): Setup guide for external HTTP URL sources that point to a website or API behind Cloudflare.
+- [Multipart File Uploads](https://www.bytescale.com/docs/multipart-file-uploads.md): What multipart file uploads are, their benefits, and how to implement one manually with the Upload API (the Upload Widget and SDKs do it for you).
+- [Path Variables](https://www.bytescale.com/docs/path-variables.md): The path variables you can use in the folderPath and fileName fields of an upload, which are replaced with values during the upload.
+- [Content Security Policy (HTTP CSP Header)](https://www.bytescale.com/docs/csp.md): The Content-Security-Policy directives your site needs in order to work with Bytescale.
+- [Bytescale CDN](https://www.bytescale.com/docs/cdn.md): Overview of the Bytescale CDN, which serves uploaded and externally hosted files through an edge cache and a permanent cache.
+- [Edge Cache:Regions & Locations](https://www.bytescale.com/docs/cdn/edge-cache.md): What the Bytescale CDN's edge cache is, its benefits, and its geographic coverage.
+- [Permanent Cache](https://www.bytescale.com/docs/cdn/permanent-cache.md): What the Bytescale CDN's permanent cache is, and how it avoids reprocessing files on edge cache misses.
+
+## Specifications
+
+- [Bytescale API (OpenAPI 3)](https://api.bytescale.com/docs/openapi-spec-v3.json): Every REST endpoint, request, response and data type. Large: when reading, prefer the per-endpoint pages above.
+- [Image Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/image-processing-api.json): Documented query parameters and values for /image/ URLs.
+- [Video Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/video-processing-api.json): Documented query parameters and values for /video/ URLs.
+- [Audio Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/audio-processing-api.json): Documented query parameters and values for /audio/ URLs.
+- [Archive Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/archive-processing-api.json): Documented query parameters and values for /archive/ URLs.
