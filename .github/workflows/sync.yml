@@ -25,6 +25,14 @@ jobs:
           node-version: 22
       - name: Sync
         run: node scripts/sync.mjs
+      # GitHub pauses scheduled workflows in repositories that have had no activity for 60 days. When the docs have
+      # not changed for 30 days, this records the date, so that the next step commits it.
+      - name: Keep the schedule active
+        run: |
+          last_commit=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last_commit )) -gt $(( 30 * 24 * 60 * 60 )) ]; then
+            date -u +%Y-%m-%d > .github/last-active
+          fi
       # Commits through the GitHub API, which signs the commit: this repository only accepts signed commits.
       - name: Commit
         run: node scripts/commit.mjs
