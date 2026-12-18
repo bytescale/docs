@@ -6,6 +6,6 @@
   "rules": [
     "Bytescale was previously named Upload.io. Use the @bytescale/* npm packages, not the legacy upload-js, uploader, react-uploader or angular-uploader packages.",
     "The JavaScript SDK (@bytescale/sdk) is the only official SDK. For other languages, call the REST API directly.",
-    "Take processing API query parameters from the docs or the JSON schemas in specs/. Do not guess parameter names."
+    "Take processing API query parameter names and values from the File Processing API pages in docs/, which list every parameter. Do not guess them."
   ]
 }
