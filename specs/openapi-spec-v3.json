@@ -115,6 +115,14 @@
       "EpochMillis": {
         "$ref": "#/components/schemas/Opaque_number.EpochMillis_"
       },
+      "UserId": {
+        "type": "string",
+        "example": "BC8048E8-A6F4-40CD-BFA2-1081049AA1AB",
+        "description": "Bytescale user ID.",
+        "minLength": 36,
+        "maxLength": 36,
+        "pattern": "^\\S(.*?\\S)?$"
+      },
       "FilePath": {
         "type": "string",
         "example": "/uploads/image.jpg",
@@ -344,9 +352,14 @@
       "InternalStorageV2": {
         "description": "Default storage layer used for files uploaded via the Bytescale API V2 (latest version).\n\nThis is a read/write storage layer.",
         "properties": {
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
+          },
           "mount": {
             "$ref": "#/components/schemas/FolderPath",
-            "description": "In undefined, mounts the current folder path, else mounts the specified folder path.\n\n*Advanced feature:* this field is intended to be used to restore access to files that have been uploaded to Bytescale's built-in storage, but are now shadowed due to the containing folder now using external storage."
+            "description": "In undefined, mounts the current folder path, else mounts the specified folder path.\n\n*Advanced feature:* this field is intended to be used to restore access to files that have been uploaded to Bytescale's built-in storage, but are now shadowed due to the containing folder now using external storage.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field."
           },
           "type": {
             "type": "string",
@@ -497,6 +510,97 @@
         "$ref": "#/components/schemas/Omit_AzureReadOnlyStorage.credentials_",
         "description": "The same data structure as AzureReadOnlyStorage, but with all AWS credentials removed."
       },
+      "CloudinaryCloudName": {
+        "type": "string",
+        "example": "demo",
+        "description": "Cloudinary cloud name, as shown on the Cloudinary Console's Dashboard and in your Cloudinary delivery URLs.",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_-]+$"
+      },
+      "Pick_CloudinaryStorage.Exclude_keyofCloudinaryStorage.credentials__": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["Cloudinary"],
+            "nullable": false,
+            "description": "The type of this storage layer."
+          },
+          "cloudinary": {
+            "properties": {
+              "cloudName": {
+                "$ref": "#/components/schemas/CloudinaryCloudName"
+              }
+            },
+            "required": ["cloudName"],
+            "type": "object"
+          }
+        },
+        "required": ["type", "cloudinary"],
+        "type": "object",
+        "description": "From T, pick a set of properties whose keys are in the union K"
+      },
+      "Omit_CloudinaryStorage.credentials_": {
+        "$ref": "#/components/schemas/Pick_CloudinaryStorage.Exclude_keyofCloudinaryStorage.credentials__",
+        "description": "Construct a type with the properties of T except for those in type K."
+      },
+      "CloudinaryStorageWithoutCredentials": {
+        "$ref": "#/components/schemas/Omit_CloudinaryStorage.credentials_",
+        "description": "The same data structure as CloudinaryStorage, but with its credentials removed."
+      },
+      "Pick_UploadcareStorage.Exclude_keyofUploadcareStorage.credentials__": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["Uploadcare"],
+            "nullable": false,
+            "description": "The type of this storage layer."
+          },
+          "uploadcare": {
+            "properties": {
+              "cdnBaseUrl": {
+                "$ref": "#/components/schemas/HttpUrl",
+                "description": "The project's own CDN domain, as listed in the Uploadcare dashboard's delivery settings, with a trailing `/`.\n\nThe shared `ucarecdn.com` domain is not accepted, as it serves every project's files.",
+                "example": "https://abc123xyz.ucarecd.net/"
+              }
+            },
+            "required": ["cdnBaseUrl"],
+            "type": "object"
+          }
+        },
+        "required": ["type", "uploadcare"],
+        "type": "object",
+        "description": "From T, pick a set of properties whose keys are in the union K"
+      },
+      "Omit_UploadcareStorage.credentials_": {
+        "$ref": "#/components/schemas/Pick_UploadcareStorage.Exclude_keyofUploadcareStorage.credentials__",
+        "description": "Construct a type with the properties of T except for those in type K."
+      },
+      "UploadcareStorageWithoutCredentials": {
+        "$ref": "#/components/schemas/Omit_UploadcareStorage.credentials_",
+        "description": "The same data structure as UploadcareStorage, but with its credentials removed."
+      },
+      "Pick_FilestackStorage.Exclude_keyofFilestackStorage.credentials__": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["Filestack"],
+            "nullable": false,
+            "description": "The type of this storage layer."
+          }
+        },
+        "required": ["type"],
+        "type": "object",
+        "description": "From T, pick a set of properties whose keys are in the union K"
+      },
+      "Omit_FilestackStorage.credentials_": {
+        "$ref": "#/components/schemas/Pick_FilestackStorage.Exclude_keyofFilestackStorage.credentials__",
+        "description": "Construct a type with the properties of T except for those in type K."
+      },
+      "FilestackStorageWithoutCredentials": {
+        "$ref": "#/components/schemas/Omit_FilestackStorage.credentials_",
+        "description": "The same data structure as FilestackStorage, but with its credentials removed."
+      },
       "S3BucketName": {
         "type": "string",
         "example": "my-bucket",
@@ -579,6 +683,11 @@
             "required": ["objectKeyPrefix", "bucketRegion", "bucketName"],
             "type": "object"
           },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
+          },
           "useTransferAcceleration": {
             "type": "boolean",
             "description": "Enables S3 transfer acceleration, providing improved file upload speeds for larger files.\n\nNote: this setting must also be enabled on the S3 bucket."
@@ -653,6 +762,11 @@
               "bucketEndpoint"
             ],
             "type": "object"
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
           }
         },
         "required": ["type", "useAbsolutePaths", "bucket"],
@@ -701,6 +815,11 @@
             },
             "required": ["objectKeyPrefix", "bucketRegion", "bucketName"],
             "type": "object"
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
           }
         },
         "required": ["type", "useAbsolutePaths", "bucket"],
@@ -746,6 +865,11 @@
             },
             "required": ["objectKeyPrefix", "bucketName"],
             "type": "object"
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
           },
           "cloudflareAccountId": {
             "$ref": "#/components/schemas/CloudflareAccountId"
@@ -794,6 +918,11 @@
             },
             "required": ["objectKeyPrefix", "bucketName"],
             "type": "object"
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
           }
         },
         "required": ["type", "useAbsolutePaths", "bucket"],
@@ -821,6 +950,15 @@
           },
           {
             "$ref": "#/components/schemas/AzureReadOnlyStorageWithoutCredentials"
+          },
+          {
+            "$ref": "#/components/schemas/CloudinaryStorageWithoutCredentials"
+          },
+          {
+            "$ref": "#/components/schemas/UploadcareStorageWithoutCredentials"
+          },
+          {
+            "$ref": "#/components/schemas/FilestackStorageWithoutCredentials"
           },
           {
             "$ref": "#/components/schemas/S3StorageWithoutCredentials"
@@ -878,10 +1016,276 @@
         "maxLength": 100,
         "pattern": "^\\S(.*?\\S)?$"
       },
+      "FolderFallbackChange": {
+        "description": "When the folder's fallback was last set, changed or removed. Tells how long reads have been counted through the\ncurrent fallback, or how long ago the fallback was removed.\n\nRead-only: set by Bytescale.",
+        "properties": {
+          "changedAt": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "When the fallback was set, changed or removed, in milliseconds since the Unix epoch."
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "The fallback folder after the change. Absent if the change removed the fallback."
+          },
+          "previousFallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "The fallback folder before the change. Absent if the folder had no fallback."
+          }
+        },
+        "required": ["changedAt"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FolderFallbackDailyReadCount": {
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "The start of the day (00:00 UTC), in milliseconds since the Unix epoch."
+          },
+          "readCount": {
+            "type": "number",
+            "format": "double",
+            "description": "How many reads fell back that day."
+          }
+        },
+        "required": ["day", "readCount"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FileOrFolderPath": {
+        "type": "string",
+        "example": "/uploads/file.jpg",
+        "description": "Absolute path to a file or folder. Begins with a `/`.",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^/.*$"
+      },
+      "FolderFallbackRecentFile": {
+        "properties": {
+          "filePath": {
+            "$ref": "#/components/schemas/FileOrFolderPath",
+            "description": "The path that was requested, in this folder."
+          },
+          "lastReadAt": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "When the file was last read through the fallback, in milliseconds since the Unix epoch."
+          },
+          "readCount": {
+            "type": "number",
+            "format": "double",
+            "description": "How many times the file was read through the fallback since it joined this list."
+          }
+        },
+        "required": ["filePath", "lastReadAt", "readCount"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FolderFallbackUsage": {
+        "description": "How many reads this folder has served from its fallback folder since the fallback was last set or changed, and when\nthe most recent one was. When no read has fallen back for a while, the files have all been copied across, so the\nfallback can be removed.\n\nA read is counted when Bytescale reads the file from the fallback folder, not each time a cached copy is served.\n\nRead-only: set by Bytescale.",
+        "properties": {
+          "dailyReadCounts": {
+            "items": {
+              "$ref": "#/components/schemas/FolderFallbackDailyReadCount"
+            },
+            "type": "array",
+            "description": "Reads per day (UTC), for up to the last 30 days that had reads, oldest first. Days with no reads are left out."
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "The fallback folder these reads came from."
+          },
+          "lastReadAt": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "When the most recent read fell back, in milliseconds since the Unix epoch."
+          },
+          "readCount": {
+            "type": "number",
+            "format": "double",
+            "description": "How many reads fell back. Counted in batches, so it can lag by a few seconds."
+          },
+          "recentFiles": {
+            "items": {
+              "$ref": "#/components/schemas/FolderFallbackRecentFile"
+            },
+            "type": "array",
+            "description": "Up to 10 files most recently read through the fallback, most recent first. Once every file has been copied into\nthis folder, a file listed here is one that was not. Web locators are omitted from recent history for privacy."
+          }
+        },
+        "required": ["dailyReadCounts", "fallback", "lastReadAt", "readCount", "recentFiles"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "AccountJobId": {
+        "type": "string",
+        "example": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "description": "Job ID.",
+        "minLength": 26,
+        "maxLength": 26,
+        "pattern": "^[0-9A-Z]+$"
+      },
+      "FolderMigrationCopyJobType": {
+        "type": "string",
+        "nullable": false,
+        "enum": ["CopyFolderBatchJob", "CopyFileBatchJob"]
+      },
+      "FolderMigrationCopyOmission": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": ["SourceNotFound"],
+            "nullable": false
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": ["reason", "source"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FolderMigrationCopyState": {
+        "type": "string",
+        "enum": ["ReceivingManifest", "Queued", "Running", "Succeeded", "Failed"]
+      },
+      "FolderMigrationCopy": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "fileCount": {
+            "type": "number",
+            "format": "double",
+            "description": "The number of files the copy was asked to copy, when known (Filestack copies list their files up front)."
+          },
+          "filesNotCopied": {
+            "type": "number",
+            "format": "double"
+          },
+          "id": {
+            "type": "string"
+          },
+          "jobIds": {
+            "items": {
+              "$ref": "#/components/schemas/AccountJobId"
+            },
+            "type": "array",
+            "description": "The copy's jobs, oldest first."
+          },
+          "jobType": {
+            "$ref": "#/components/schemas/FolderMigrationCopyJobType"
+          },
+          "notCopied": {
+            "items": {
+              "$ref": "#/components/schemas/FolderMigrationCopyOmission"
+            },
+            "type": "array"
+          },
+          "processedFiles": {
+            "type": "number",
+            "format": "double"
+          },
+          "receivedFiles": {
+            "type": "number",
+            "format": "double"
+          },
+          "startedAt": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "When the copy started, in milliseconds since the Unix epoch."
+          },
+          "startedBy": {
+            "$ref": "#/components/schemas/UserId",
+            "description": "The user who started it."
+          },
+          "state": {
+            "$ref": "#/components/schemas/FolderMigrationCopyState"
+          },
+          "succeededAt": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "When Bytescale verified the copy with no file left behind, in milliseconds since the Unix epoch."
+          }
+        },
+        "required": ["jobIds", "jobType", "startedAt", "startedBy"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FolderMigrationConfirmation": {
+        "properties": {
+          "confirmedAt": {
+            "$ref": "#/components/schemas/EpochMillis",
+            "description": "When, in milliseconds since the Unix epoch."
+          },
+          "confirmedBy": {
+            "$ref": "#/components/schemas/UserId",
+            "description": "The user who confirmed it."
+          }
+        },
+        "required": ["confirmedAt", "confirmedBy"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FolderMigrationRun": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sourceFolderPath": {
+            "$ref": "#/components/schemas/FolderPath"
+          },
+          "sourceStorageType": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "sourceFolderPath", "sourceStorageType"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FolderMigration": {
+        "description": "A migration's progress, recorded on its destination folder. Read-only: set\nthrough the migration endpoint, which records who made each change and when.",
+        "properties": {
+          "copy": {
+            "$ref": "#/components/schemas/FolderMigrationCopy",
+            "description": "The latest copy from the source folder into the folder that falls back to it."
+          },
+          "linksSwitched": {
+            "$ref": "#/components/schemas/FolderMigrationConfirmation",
+            "description": "When someone confirmed the app's links point at Bytescale."
+          },
+          "movedTo": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "The replacement folder if the record was transferred before the old settings were removed."
+          },
+          "run": {
+            "$ref": "#/components/schemas/FolderMigrationRun",
+            "description": "The owning migration run. Absent on legacy source-owned records."
+          },
+          "uploadsMoved": {
+            "$ref": "#/components/schemas/FolderMigrationConfirmation",
+            "description": "When someone confirmed the app uploads to Bytescale."
+          },
+          "urlsChecked": {
+            "$ref": "#/components/schemas/FolderMigrationConfirmation",
+            "description": "When someone confirmed Bytescale can serve the app's URLs."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
       "FolderSettings_StorageLayerSummary_": {
         "properties": {
           "description": {
             "$ref": "#/components/schemas/FolderDescription"
+          },
+          "fallbackChange": {
+            "$ref": "#/components/schemas/FolderFallbackChange",
+            "description": "When the folder's fallback was last set, changed or removed. Absent if it never has been. Read-only."
+          },
+          "fallbackUsage": {
+            "$ref": "#/components/schemas/FolderFallbackUsage",
+            "description": "Present only on folders whose storage layer has a `fallback`, once a read has fallen back. Read-only."
+          },
+          "migration": {
+            "$ref": "#/components/schemas/FolderMigration",
+            "description": "Present only on a migration's destination folder (the folder that falls back to another folder), once someone has\nconfirmed a step or started a copy. Read-only."
           },
           "publicPermissions": {
             "items": {
@@ -1079,6 +1483,144 @@
         "type": "object",
         "additionalProperties": false
       },
+      "CloudinaryApiKey": {
+        "type": "string",
+        "example": "123456789012345",
+        "description": "Cloudinary API key.",
+        "minLength": 6,
+        "maxLength": 64,
+        "pattern": "^[0-9]+$"
+      },
+      "CloudinaryApiSecret": {
+        "type": "string",
+        "example": "a1B2c3D4e5F6g7H8i9J0k1L2m3N",
+        "description": "Cloudinary API secret.",
+        "minLength": 10,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_-]+$"
+      },
+      "CloudinaryStorage": {
+        "description": "Storage layer that reads files from a Cloudinary product environment.\n\nThis is a read-only storage layer: Bytescale never uploads to, changes or deletes anything in Cloudinary. It lists the product environment's assets and reads their originals from Cloudinary's CDN.\n\nA file's path in the folder is its Cloudinary public ID followed by its format, such as `/sample.jpg`. Raw files keep their public ID as it is, as it already ends in the file extension. Only assets with the public `upload` delivery type are read.",
+        "properties": {
+          "cloudinary": {
+            "properties": {
+              "cloudName": {
+                "$ref": "#/components/schemas/CloudinaryCloudName"
+              }
+            },
+            "required": ["cloudName"],
+            "type": "object"
+          },
+          "credentials": {
+            "properties": {
+              "apiSecret": {
+                "$ref": "#/components/schemas/CloudinaryApiSecret"
+              },
+              "apiKey": {
+                "$ref": "#/components/schemas/CloudinaryApiKey"
+              }
+            },
+            "required": ["apiSecret", "apiKey"],
+            "type": "object",
+            "description": "An Admin API key and secret, used to list the product environment's assets.\n\nWe recommend creating a separate API key for Bytescale, so you can revoke it once your migration is complete."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["Cloudinary"],
+            "nullable": false,
+            "description": "The type of this storage layer."
+          }
+        },
+        "required": ["cloudinary", "credentials", "type"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "UploadcarePublicKey": {
+        "type": "string",
+        "example": "demopublickey",
+        "description": "Uploadcare public API key.",
+        "minLength": 10,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9]+$"
+      },
+      "UploadcareSecretKey": {
+        "type": "string",
+        "example": "demoprivatekey",
+        "description": "Uploadcare secret API key.",
+        "minLength": 10,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9]+$"
+      },
+      "UploadcareStorage": {
+        "description": "Storage layer that reads files from an Uploadcare project.\n\nThis is a read-only storage layer: Bytescale never uploads to, changes or deletes anything in Uploadcare. It lists the project's files and reads them from the project's CDN domain.\n\nA file's path in the folder is its Uploadcare UUID, for example the fictional path `/00000000-0000-4000-8000-000000000000`.",
+        "properties": {
+          "credentials": {
+            "properties": {
+              "secretKey": {
+                "$ref": "#/components/schemas/UploadcareSecretKey"
+              },
+              "publicKey": {
+                "$ref": "#/components/schemas/UploadcarePublicKey"
+              }
+            },
+            "required": ["secretKey", "publicKey"],
+            "type": "object",
+            "description": "A public key and secret key, used to list the project's files.\n\nUploadcare secret keys cannot be limited to reading, so we recommend creating a separate secret key for Bytescale and revoking it once your migration is complete."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["Uploadcare"],
+            "nullable": false,
+            "description": "The type of this storage layer."
+          },
+          "uploadcare": {
+            "properties": {
+              "cdnBaseUrl": {
+                "$ref": "#/components/schemas/HttpUrl",
+                "description": "The project's own CDN domain, as listed in the Uploadcare dashboard's delivery settings, with a trailing `/`.\n\nThe shared `ucarecdn.com` domain is not accepted, as it serves every project's files.",
+                "example": "https://abc123xyz.ucarecd.net/"
+              }
+            },
+            "required": ["cdnBaseUrl"],
+            "type": "object"
+          }
+        },
+        "required": ["credentials", "type", "uploadcare"],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "FilestackAppSecret": {
+        "type": "string",
+        "example": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "description": "Filestack app secret, used to sign read requests for apps with security turned on.",
+        "minLength": 10,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9]+$"
+      },
+      "FilestackStorage": {
+        "description": "Storage layer that reads files from Filestack.\n\nThis is a read-only storage layer: Bytescale never uploads to, changes or deletes anything in Filestack. Filestack has no API for listing an app's files, so this folder does not list its files: it reads each file by its handle.\n\nA file's path in the folder is its Filestack handle, such as `/AbCdEfGhIjKlMnOpQrSt`.",
+        "properties": {
+          "credentials": {
+            "properties": {
+              "appSecret": {
+                "$ref": "#/components/schemas/FilestackAppSecret"
+              }
+            },
+            "required": ["appSecret"],
+            "type": "object",
+            "description": "Your Filestack app secret. Only needed if your Filestack app has security turned on: Bytescale then signs each read with a policy that allows reading that one file."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["Filestack"],
+            "nullable": false,
+            "description": "The type of this storage layer."
+          }
+        },
+        "required": ["type"],
+        "type": "object",
+        "additionalProperties": false
+      },
       "AwsAccessKey": {
         "type": "string",
         "example": "AKIAIOSFODNN7EXAMPLE",
@@ -1124,6 +1666,11 @@
             },
             "required": ["awsSecretKey", "awsAccessKey"],
             "type": "object"
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
           },
           "type": {
             "type": "string",
@@ -1193,6 +1740,11 @@
             "required": ["secretKey", "accessKey"],
             "type": "object"
           },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
+          },
           "type": {
             "type": "string",
             "enum": ["GenericS3"],
@@ -1235,6 +1787,11 @@
             },
             "required": ["spacesSecretKey", "spacesAccessKey"],
             "type": "object"
+          },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
           },
           "type": {
             "type": "string",
@@ -1281,6 +1838,11 @@
             "required": ["r2SecretKey", "r2AccessKey"],
             "type": "object"
           },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
+          },
           "type": {
             "type": "string",
             "enum": ["R2"],
@@ -1323,6 +1885,11 @@
             "required": ["googleSecretKey", "googleAccessKey"],
             "type": "object"
           },
+          "fallback": {
+            "$ref": "#/components/schemas/FolderPath",
+            "description": "Folder to read a file from when it is missing from this folder's storage.\n\nThe file is read from the same path relative to the fallback folder: with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the fallback folder again until the fallback is removed.\n\nThe fallback folder must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.\n\nOnly account admins signed in to the Bytescale Dashboard can set, change or remove this field.",
+            "example": "/cloudinary"
+          },
           "type": {
             "type": "string",
             "enum": ["GoogleStorage"],
@@ -1348,6 +1915,15 @@
           },
           {
             "$ref": "#/components/schemas/AzureReadOnlyStorage"
+          },
+          {
+            "$ref": "#/components/schemas/CloudinaryStorage"
+          },
+          {
+            "$ref": "#/components/schemas/UploadcareStorage"
+          },
+          {
+            "$ref": "#/components/schemas/FilestackStorage"
           },
           {
             "$ref": "#/components/schemas/S3Storage"
@@ -1531,14 +2107,6 @@
         "minimum": 1,
         "maximum": 1000
       },
-      "FileOrFolderPath": {
-        "type": "string",
-        "example": "/uploads/file.jpg",
-        "description": "Absolute path to a file or folder. Begins with a `/`.",
-        "minLength": 1,
-        "maxLength": 512,
-        "pattern": "^/.*$"
-      },
       "ListFolderResponse": {
         "description": "Response body for ListFolderDescendants.",
         "properties": {
@@ -1589,14 +2157,6 @@
         "type": "boolean",
         "description": "This parameter allows you to simulate a CopyFolder or DeleteFolder operation without performing the operation.\n\nWhen set to `true` this operation will return the same set of items that would be operated on by the CopyFolder and DeleteFolder operations, assuming you provide the same `folderPath` and filter parameters to this operation as you do to the CopyFolder and DeleteFolder operations.\n\nDefault: false"
       },
-      "AccountJobId": {
-        "type": "string",
-        "example": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
-        "description": "Job ID.",
-        "minLength": 26,
-        "maxLength": 26,
-        "pattern": "^[0-9A-Z]+$"
-      },
       "AccountJobType": {
         "description": "Job type.",
         "type": "string",
@@ -1615,7 +2175,7 @@
       },
       "JobUrl": {
         "type": "string",
-        "example": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "example": "https://api.bytescale.com/v2/accounts/{accountId}/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV",
         "description": "URL for the job's status.\n\nYou can `GET` this URL to retrieve the job's status.\n\nYou must authorize your `GET` request with a ```secret_*``` API key when accessing the URL.",
         "minLength": 1,
         "maxLength": 255,
@@ -1678,6 +2238,11 @@
         "$ref": "#/components/schemas/CopyableFileData_FileMetadata_",
         "description": "Arbitrary JSON to store against the copied file(s) as metadata.\n\nYou can retrieve this later via a GetFileDetails request."
       },
+      "CopyConflictBehaviour": {
+        "type": "string",
+        "enum": ["Overwrite", "Skip"],
+        "description": "What to do when a file already exists at the destination.\n\n- `Overwrite`: replace the file at the destination.\n- `Skip`: leave the file at the destination untouched, and do not copy this file."
+      },
       "CopyableFileData_FileTagName-Array_": {
         "properties": {
           "merge": {
@@ -1725,6 +2290,11 @@
           "metadata": {
             "$ref": "#/components/schemas/CopyFileMetadata"
           },
+          "onConflict": {
+            "$ref": "#/components/schemas/CopyConflictBehaviour",
+            "description": "What to do when a file already exists at the destination.\n\n`Skip` leaves the existing file untouched, so the copy can run again without replacing files already copied, or\nnewer files uploaded since.\n\nDefault: `Overwrite`",
+            "example": "Overwrite"
+          },
           "recursive": {
             "type": "boolean",
             "description": "If `true` then copies files and folders that are descendants of the `source` folder.\n\nIf `false` then only copies files that are direct children of the `source` folder, and does not copy descendant folders (children or otherwise).\n\nDefault: true",
@@ -1766,7 +2336,7 @@
         "additionalProperties": false
       },
       "DeleteFolderRequest": {
-        "description": "Request body for DeleteFolder.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.",
+        "description": "Request body for DeleteFolder.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\n*Fallbacks and mounts:* deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.",
         "properties": {
           "deleteFiles": {
             "type": "boolean",
@@ -1882,7 +2452,7 @@
           },
           "summary": {
             "$ref": "#/components/schemas/JsonObject",
-            "description": "The `summary` and `jobType` together define the work the job will perform / has performed.\nFor new async video and audio jobs, `progress` starts at 0, reflects MediaConvert's latest integer estimate\nwhen available, and reaches 100 when the job succeeds.\n`progressLastUpdated` gives the time `progress` was initialized or last changed, in Unix epoch milliseconds.\nRepeated percentages leave `progressLastUpdated` at the time of the last change.\nIt covers media processing. Use the job status to determine when Bytescale has finished preparing the result.",
+            "description": "The `summary` and `jobType` together define the work the job will perform / has performed.\nFor new async video and audio jobs, `progress` starts at 0, reflects MediaConvert's latest integer estimate\nwhen available, and reaches 100 when the job succeeds.\n`progressLastUpdated` gives the time `progress` was initialized or last changed, in Unix epoch milliseconds.\nRepeated percentages leave `progressLastUpdated` at the time of the last change.\nIt covers media processing. Use the job status to determine when Bytescale has finished preparing the result.\n\nCopyFolder and CopyFolderBatch audits report completion, exact file counts, and how many examples were retained for\nprivate dashboard inspection.",
             "example": {
               "deletions": ["/file/to/delete.jpg"]
             }
@@ -2289,12 +2859,25 @@
         "enum": ["Copied"],
         "nullable": false
       },
+      "FileCopyStatusSkipped": {
+        "type": "string",
+        "enum": ["Skipped"],
+        "nullable": false,
+        "description": "A file already existed at the destination, and `onConflict` was `Skip`."
+      },
       "CopyFileResponse": {
         "description": "Response body for CopyFile.",
         "properties": {
           "status": {
-            "$ref": "#/components/schemas/FileCopyStatusCopied",
-            "description": "The result of the CopyFile operation.\n\nPlease note a `404 Not Found` status code will be returned if the source file cannot be found."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FileCopyStatusCopied"
+              },
+              {
+                "$ref": "#/components/schemas/FileCopyStatusSkipped"
+              }
+            ],
+            "description": "The result of the CopyFile operation.\n\n`Skipped` means a file already existed at the destination and `onConflict` was `Skip`.\n\nPlease note a `404 Not Found` status code will be returned if the source file cannot be found."
           }
         },
         "required": ["status"],
@@ -2311,6 +2894,11 @@
           },
           "metadata": {
             "$ref": "#/components/schemas/CopyFileMetadata"
+          },
+          "onConflict": {
+            "$ref": "#/components/schemas/CopyConflictBehaviour",
+            "description": "What to do when a file already exists at the destination.\n\n`Skip` leaves the existing file untouched, so the copy can run again without replacing files already copied, or\nnewer files uploaded since.\n\nDefault: `Overwrite`",
+            "example": "Overwrite"
           },
           "source": {
             "$ref": "#/components/schemas/FilePath",
@@ -2539,7 +3127,7 @@
           },
           "summary": {
             "$ref": "#/components/schemas/JsonObject",
-            "description": "The `summary` and `jobType` together define the work the job will perform / has performed.\nFor new async video and audio jobs, `progress` starts at 0, reflects MediaConvert's latest integer estimate\nwhen available, and reaches 100 when the job succeeds.\n`progressLastUpdated` gives the time `progress` was initialized or last changed, in Unix epoch milliseconds.\nRepeated percentages leave `progressLastUpdated` at the time of the last change.\nIt covers media processing. Use the job status to determine when Bytescale has finished preparing the result.",
+            "description": "The `summary` and `jobType` together define the work the job will perform / has performed.\nFor new async video and audio jobs, `progress` starts at 0, reflects MediaConvert's latest integer estimate\nwhen available, and reaches 100 when the job succeeds.\n`progressLastUpdated` gives the time `progress` was initialized or last changed, in Unix epoch milliseconds.\nRepeated percentages leave `progressLastUpdated` at the time of the last change.\nIt covers media processing. Use the job status to determine when Bytescale has finished preparing the result.\n\nCopyFolder and CopyFolderBatch audits report completion, exact file counts, and how many examples were retained for\nprivate dashboard inspection.",
             "example": {
               "deletions": ["/file/to/delete.jpg"]
             }
@@ -3259,7 +3847,7 @@
             }
           }
         },
-        "description": "Deletes a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth.",
+        "description": "Deletes a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\n*Fallbacks and mounts:* deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth.",
         "tags": ["Folder"],
         "security": [
           {
@@ -3286,7 +3874,7 @@
             }
           }
         },
-        "summary": "Deletes a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth."
+        "summary": "Deletes a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\n*Fallbacks and mounts:* deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth."
       }
     },
     "/v2/accounts/{accountId}/folders/list": {
@@ -3541,7 +4129,7 @@
             }
           }
         },
-        "description": "Deletes multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth.",
+        "description": "Deletes multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\n*Fallbacks and mounts:* deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth.",
         "tags": ["Folder"],
         "security": [
           {
@@ -3568,7 +4156,7 @@
             }
           }
         },
-        "summary": "Deletes multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth."
+        "summary": "Deletes multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\n*External storage:* external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.\n\n*Fallbacks and mounts:* deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.\n\nRequires a `secret_*` API key. Alternatively, you can use a `public_*` API key and JWT-based auth."
       }
     },
     "/v2/accounts/{accountId}/jobs/{jobType}/{jobId}": {
