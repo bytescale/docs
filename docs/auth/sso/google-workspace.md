@@ -6,6 +6,8 @@ Configure Google Workspace as a SAML IdP for Bytescale.
 
 > Google Workspace does not currently support **request signing** or **response encryption**. Do not enable these settings for this IdP in the Bytescale Dashboard.
 
+<a id="configure-the-saml-app"></a>
+
 ## Configure the SAML app
 
 1. In the Google Admin console, go to Apps → Web and mobile apps.
@@ -27,6 +29,8 @@ Configure Google Workspace as a SAML IdP for Bytescale.
 11. Verify each email domain by clicking it in the SSO IdP table.
 
     > Bytescale will not use your IdP until the domain is verified, and it will check the domain for up to 72 hours.
+
+<a id="other-sso-guides"></a>
 
 ## Other SSO guides
 

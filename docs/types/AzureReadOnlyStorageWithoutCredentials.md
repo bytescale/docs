@@ -4,6 +4,8 @@
 
 The same data structure as [`AzureReadOnlyStorage`](https://www.bytescale.com/docs/types/AzureReadOnlyStorage.md), but with all AWS credentials removed.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -17,6 +19,8 @@ The same data structure as [`AzureReadOnlyStorage`](https://www.bytescale.com/do
   "useAbsolutePaths": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -32,7 +36,11 @@ The same data structure as [`AzureReadOnlyStorage`](https://www.bytescale.com/do
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="azureStorage-accountName"></a>
 
 ### azureStorage.accountName Required
 
@@ -46,6 +54,8 @@ The same data structure as [`AzureReadOnlyStorage`](https://www.bytescale.com/do
 
 *Max Length:* 24
 
+<a id="azureStorage-blobNamePrefix"></a>
+
 ### azureStorage.blobNamePrefix Required
 
 [Azure Storage](https://www.bytescale.com/docs/storage/sources/azure-storage.md) BLOB name prefix.
@@ -57,6 +67,8 @@ The same data structure as [`AzureReadOnlyStorage`](https://www.bytescale.com/do
 *Min Length:* 0
 
 *Max Length:* 1024
+
+<a id="azureStorage-containerName"></a>
 
 ### azureStorage.containerName Required
 
@@ -70,15 +82,21 @@ The same data structure as [`AzureReadOnlyStorage`](https://www.bytescale.com/do
 
 *Max Length:* 63
 
+<a id="type"></a>
+
 ### type Required
 
 *Type:* String
 
 *Value:* `"AzureReadOnly"`
 
+<a id="useAbsolutePaths"></a>
+
 ### useAbsolutePaths Required
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

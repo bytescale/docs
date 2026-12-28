@@ -5,8 +5,10 @@
 Antivirus REST API to scan files and detect viruses, trojans, and other malware in both uploaded and external files.
 
 ```
-https://upcdn.io/W142hJk/antivirus/example.jpg
+https://upcdn.io/W142hJk/antivirus/launch.jpg
 ```
+
+<a id="upload"></a>
 
 ### 1 Upload your file
 
@@ -18,6 +20,8 @@ Use the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md), [Bytes
 
 Use our [external storage options](https://www.bytescale.com/docs/storage/sources.md) to process external files.
 
+<a id="url-syntax"></a>
+
 ### 2 Build your file URL
 
 To build a URL to scan a file for viruses:
@@ -26,20 +30,22 @@ To build a URL to scan a file for viruses:
 
 Get the raw URL for your file:
 
-`https://upcdn.io/W142hJk/raw/example.jpg`
+`https://upcdn.io/W142hJk/raw/launch.jpg`
 
 **2b**
 
 Replace "raw" with "antivirus":
 
-`https://upcdn.io/W142hJk/antivirus/example.jpg`
+`https://upcdn.io/W142hJk/antivirus/launch.jpg`
+
+<a id="get-the-result"></a>
 
 ### 3 Get the antivirus report
 
 The Antivirus API initially returns a status of "Pending":
 
 ```
-https://upcdn.io/W142hJk/antivirus/example.jpg
+https://upcdn.io/W142hJk/antivirus/launch.jpg
 ```
 
 ```json
@@ -74,7 +80,7 @@ Example #1: Healthy file
     "result": {
       "files": [
         {
-          "filePath": "/example.jpg",
+          "filePath": "/launch.jpg",
           "fileHashSha1": "a2ffa2f45721a6fc050696c169146cf87b227f70",
           "viruses": [],
           "status": "Healthy"
@@ -110,7 +116,7 @@ Example #2: Infected file
     "result": {
       "files": [
         {
-          "filePath": "/example.jpg",
+          "filePath": "/launch.jpg",
           "fileHashSha1": "a2ffa2f45721a6fc050696c169146cf87b227f70",
           "viruses": [
             "Win.Ransomware.Example-7013612-0"
@@ -148,7 +154,7 @@ Example #3: Skipped file
     "result": {
       "files": [
         {
-          "filePath": "/example.jpg",
+          "filePath": "/launch.jpg",
           "viruses": [],
           "skippedReason": "FileTooLarge",
           "status": "Skipped"

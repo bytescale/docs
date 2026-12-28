@@ -6,7 +6,9 @@ Bytescale supports JWT-based [authentication](https://www.bytescale.com/docs/aut
 
 To use JWTs in your requests, please see:
 
-[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+[Authentication](https://www.bytescale.com/docs/auth.md)
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -21,6 +23,8 @@ To use JWTs in your requests, please see:
   "sub": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -83,7 +87,11 @@ To use JWTs in your requests, please see:
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="access"></a>
 
 ### access Optional
 
@@ -92,6 +100,8 @@ The access permissions for the JWT.
 If the JWT is provided together with a public API key (see above), then the permissions from the API key are merged with the JWT's permissions, taking the JWT's permissions where overlaps occur.
 
 *Type:* [`BytescaleJwtAccess`](https://www.bytescale.com/docs/types/BytescaleJwtAccess.md)
+
+<a id="accountId"></a>
 
 ### accountId Optional
 
@@ -109,6 +119,8 @@ This means you *must* set this field when setting the `serviceWorkerScript` para
 
 *Length:* 7
 
+<a id="allowedOrigins"></a>
+
 ### allowedOrigins Optional
 
 Origin whitelist to prevent Cross Site Request Forgery (CSRF).
@@ -124,6 +136,8 @@ You should set this field to an array of strings, where the elements represent t
 *Example:* `["https://example.com","https://www.example.com"]`
 
 *Type:* String\[\]
+
+<a id="apiKeyId"></a>
 
 ### apiKeyId Optional
 
@@ -143,7 +157,7 @@ Both checks must succeed for the request to be permitted. If the referenced API 
 
 - If `"apiKeyId"` is not present, the JWT must use `"alg": "RS256"` and be signed with a private key whose corresponding public key certificate is uploaded to your Bytescale account.
 
-**Bytescale JWT Acceleration (Enterprise plans only):**
+**Bytescale JWT Acceleration (Business plans only):**
 
 Bytescale JWT Acceleration optimizes JWT-authenticated `GET` requests to the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md). Requests that include a JWT in the `Authorization` or `Authorization-Token` header are transparently rewritten at the edge into internally [signed URLs](https://www.bytescale.com/docs/secure-urls/signed-urls.md), enabling significantly improved caching and performance, despite the uniqueness of JWTs.
 
@@ -161,13 +175,15 @@ To use this feature, you must:
 
 Requests that do not meet these requirements will still be authenticated, but will not benefit from JWT Acceleration.
 
-To learn more about JWT Acceleration or other Enterprise features, please contact Bytescale Support.
+To learn more about JWT Acceleration or other Business features, please contact Bytescale Support.
 
 *Example:* `"F91kfA1g"`
 
 *Type:* String
 
 *Length:* 8
+
+<a id="exp"></a>
 
 ### exp Required
 
@@ -179,6 +195,8 @@ The time the JWT will expire in **seconds** since midnight 1 January 1970, UTC.
 
 *Minimum:* `0`
 
+<a id="iat"></a>
+
 ### iat Required
 
 The time the JWT was issued in **seconds** since midnight 1 January 1970, UTC.
@@ -188,6 +206,8 @@ The time the JWT was issued in **seconds** since midnight 1 January 1970, UTC.
 *Type:* Integer
 
 *Minimum:* `0`
+
+<a id="sub"></a>
 
 ### sub Required
 

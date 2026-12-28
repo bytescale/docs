@@ -10,7 +10,9 @@ Bytescale simplifies file uploading, file processing, content optimization, and 
 - [Transform Uploaded Files](https://www.bytescale.com/docs/processing-files.md)
 - [Transform External Files](https://www.bytescale.com/docs/processing-external-files.md)
 
-Use Bytescale to transform and serve your existing images, videos, and audio:
+Use Bytescale to transform and serve your existing images, videos, and audio.
+
+For the fastest image transformations, host your source images in [Bytescale's built-in storage](https://www.bytescale.com/docs/storage/sources/built-in.md).
 
 **1**
 
@@ -26,15 +28,15 @@ Finally: follow the same steps as [transforming uploaded files](https://www.byte
 
 File Processing APIs:
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
 
 [Antivirus API Read the docs](https://www.bytescale.com/docs/antivirus-api.md)
 
-[Archive Processing API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+[Archive API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
 
 Supported Storage Options:
 
@@ -53,6 +55,12 @@ Supported Storage Options:
 [Azure Storage Read the docs](https://www.bytescale.com/docs/storage/sources/azure-storage.md)
 
 [External HTTP URL Read the docs](https://www.bytescale.com/docs/storage/sources/http.md)
+
+[Cloudinary Read the docs](https://www.bytescale.com/docs/storage/sources/cloudinary.md)
+
+[Uploadcare Read the docs](https://www.bytescale.com/docs/storage/sources/uploadcare.md)
+
+[Filestack Read the docs](https://www.bytescale.com/docs/storage/sources/filestack.md)
 
 CDN and Caching:
 

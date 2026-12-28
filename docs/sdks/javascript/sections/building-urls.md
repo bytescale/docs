@@ -2,6 +2,8 @@
 
 Section of: [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md)
 
+<a id="building-urls"></a>
+
 ## Building URLs
 
 After uploading a file, you should save its `filePath` to your DB instead of its `fileUrl`, and use the `UrlBuilder` to lazily create URLs:
@@ -12,6 +14,8 @@ After uploading a file, you should save its `filePath` to your DB instead of its
 
 You can use the `UrlBuilder` to create URLs from `filePath` values:
 
+<a id="building-urls-for-raw-files"></a>
+
 ### Raw Files
 
 Using the `UrlBuilder` to get raw file URLs (i.e. URLs to original files):
@@ -19,15 +23,16 @@ Using the `UrlBuilder` to get raw file URLs (i.e. URLs to original files):
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/raw/example.jpg"
+// Returns: "https://upcdn.io/abc1234/raw/launch.jpg"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.jpg"
+  accountId: "abc1234",
+  filePath: "/launch.jpg"
 });
 ```
 
 > You can upload any file type to Bytescale. Use `/raw/` when downloading files that don't need to be transformed.
+
+<a id="building-urls-for-transformation-presets"></a>
 
 ### Transformation Presets
 
@@ -36,11 +41,10 @@ Using the `UrlBuilder` to transform files using transformation presets:
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/thumbnail/example.jpg"
+// Returns: "https://upcdn.io/abc1234/thumbnail/launch.jpg"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.jpg",
+  accountId: "abc1234",
+  filePath: "/launch.jpg",
   options: {
     transformation: "preset",
     transformationPreset: "thumbnail"
@@ -50,13 +54,14 @@ Bytescale.UrlBuilder.url({
 
 > Transformation presets are created in the [Bytescale Dashboard](https://www.bytescale.com/dashboard/transformations).
 
+<a id="building-urls-for-images"></a>
+
 ### Images
 
 Using the `UrlBuilder` to transform images using the [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md):
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
-
 
 // Process images with:
 // ↪ https://upcdn.io/abc1234/image/example.jpg?w=800&h=600
@@ -75,13 +80,14 @@ Bytescale.UrlBuilder.url({
 
 > See the [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md) for the full list of `transformationParams` when `transformation: "image"`.
 
+<a id="building-urls-for-videos"></a>
+
 ### Videos
 
 Using the `UrlBuilder` to transform videos using the [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md):
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
-
 
 // Process videos with:
 // ↪ https://upcdn.io/abc1234/video/example.mov?f=mp4-h264&h=1080
@@ -100,13 +106,14 @@ Bytescale.UrlBuilder.url({
 
 > See the [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md) for the full list of `transformationParams` when `transformation: "video"`.
 
+<a id="building-urls-for-audio"></a>
+
 ### Audio
 
 Using the `UrlBuilder` to transform audio using the [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md):
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
-
 
 // Process audio with:
 // ↪ https://upcdn.io/abc1234/audio/example.wav?f=aac&br=192
@@ -125,18 +132,19 @@ Bytescale.UrlBuilder.url({
 
 > See the [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md) for the full list of `transformationParams` when `transformation: "audio"`.
 
+<a id="building-urls-for-archives"></a>
+
 ### Archives
 
-Using the `UrlBuilder` to extract the file `document.docx` from the uploaded ZIP file `example.zip`:
+Using the `UrlBuilder` to extract the file `document.docx` from the uploaded ZIP file `launch.zip`:
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/archive/example.zip?m=extract&artifact=/document.docx"
+// Returns: "https://upcdn.io/abc1234/archive/launch.zip?m=extract&artifact=/document.docx"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.zip",
+  accountId: "abc1234",
+  filePath: "/launch.zip",
   options: {
     transformation: "archive",
     transformationParams: {
@@ -149,6 +157,8 @@ Bytescale.UrlBuilder.url({
 
 > See the [Archive Processing API](https://www.bytescale.com/docs/archive-processing-api.md) for the full list of `transformationParams` when `transformation: "archive"`.
 
+<a id="building-urls-for-antivirus"></a>
+
 ### Antivirus
 
 Using the `UrlBuilder` to scan files for viruses, trojans, and other malware:
@@ -156,11 +166,10 @@ Using the `UrlBuilder` to scan files for viruses, trojans, and other malware:
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/antivirus/example.zip"
+// Returns: "https://upcdn.io/abc1234/antivirus/launch.zip"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.zip",
+  accountId: "abc1234",
+  filePath: "/launch.zip",
   options: {
     transformation: "antivirus"
   }

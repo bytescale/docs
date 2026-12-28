@@ -4,6 +4,8 @@
 
 The Bytescale CDN offers low-latency content delivery and real-time optimization for demanding web apps.
 
+<a id="bytescale-cdn-overview"></a>
+
 ## Bytescale CDN Overview
 
 All uploaded files and [externally hosted files](https://www.bytescale.com/docs/storage/sources.md) are automatically served via the Bytescale CDN.
@@ -13,6 +15,8 @@ The Bytescale CDN is built for high-performance [processed digital asset](https:
 [Edge Cache Read the docs](https://www.bytescale.com/docs/cdn/edge-cache.md)
 
 [Permanent Cache Read the docs](https://www.bytescale.com/docs/cdn/permanent-cache.md)
+
+<a id="bytescale-cdn-benefits"></a>
 
 ## Bytescale CDN Benefits
 

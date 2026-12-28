@@ -30,15 +30,15 @@ The resulting URL will resolve to the transformed file.
 
 File Processing APIs:
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
 
 [Antivirus API Read the docs](https://www.bytescale.com/docs/antivirus-api.md)
 
-[Archive Processing API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+[Archive API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
 
 CDN and Caching:
 

@@ -2,114 +2,114 @@
 
 # Audio Processing API
 
-Scalable audio REST API to convert, trim, concatenate, optimize, and compress audio files.
+Convert, trim, level and stream any recording by changing its URL.
+
+https://upcdn.io/W142hJk/audio/example.mp3?f=mp3
+
+<a id="usage"></a>
+
+## Usage
+
+Upload your recording in the [dashboard](https://www.bytescale.com/signin), or connect the [storage](https://www.bytescale.com/docs/storage/sources.md) it’s in. Then change its URL:
+
+1. Get the raw URL for your file  
+   `https://upcdn.io/W142hJk/raw/example.mp3`
+2. Replace “raw” with “audio”  
+   `https://upcdn.io/W142hJk/audio/example.mp3`
+3. Add parameters to control the output  
+   `https://upcdn.io/W142hJk/audio/example.mp3?f=mp3`
+
+Open that URL, and you get JSON with the progress. Once it’s done, the JSON has the finished file’s URL. Without any parameters, you get a page with a player instead, which is handy for a quick check.
+
+<a id="guides"></a>
+
+## Guides
+
+- ### [Even out the volume](https://www.bytescale.com/docs/audio-processing-api/normalize.md)
+
+  `?f=aac&n=true`
+- ### [Convert to MP3](https://www.bytescale.com/docs/audio-processing-api/convert.md)
+
+  `?f=mp3`
+- ### [Convert to HLS](https://www.bytescale.com/docs/audio-processing-api/stream.md)
+
+  `?f=hls-aac&br=64&br=128`
+- ### [Cut a clip](https://www.bytescale.com/docs/audio-processing-api/trim.md)
+
+  `?f=mp3&ts=95&te=130`
+- ### [Add an outro](https://www.bytescale.com/docs/audio-processing-api/join.md)
+
+  `?f=mp3&append=/outro.mp3`
+- ### [Make it smaller](https://www.bytescale.com/docs/audio-processing-api/compress.md)
+
+  `?f=aac&br=64`
+
+[API reference Every audio parameter, on one page](https://www.bytescale.com/docs/audio-processing-api/reference.md)
+
+<a id="play-it"></a>
+
+## Play it on your page
+
+Swap the `?` for a `!`, and end the URL with `a=/audio.mp3`. That gives you the finished file:
+
+```html
+<audio
+  controls
+  src="https://upcdn.io/abc1234/audio/site/example.wav!f=mp3&a=/audio.mp3"
+></audio>
+```
+
+The first request starts the conversion. Until it’s done, that URL returns a 404 with the progress, so open it once before you publish. The result is then kept, and every later visit plays it straight away.
 
 ```
-https://upcdn.io/W142hJk/audio/example.mp3?br=96
+{
+  "status": "Running",
+  "summary": { "progress": 27 }
+}
 ```
 
-### 1 Upload your input
-
-Firstly, your audio file must be uploaded **or** accessible to Bytescale:
-
-Use the [Bytescale Dashboard](https://www.bytescale.com/dashboard) to upload a file manually.
-
-Use the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md), [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md) or [Bytescale API](https://www.bytescale.com/docs/upload-api/BasicUpload.md) to upload a file programmatically.
-
-Use our [external storage options](https://www.bytescale.com/docs/storage/sources.md) to process external audio.
-
-### 2 Build your audio URL
-
-Build an audio processing URL:
-
-**2a**
-
-Get the raw URL for your file:
-
-`https://upcdn.io/W142hJk/raw/example.mp3`
-
-**2b**
-
-Replace "raw" with "audio":
-
-`https://upcdn.io/W142hJk/audio/example.mp3`
-
-**2c**
-
-Add querystring parameters to control the output:
-
-`https://upcdn.io/W142hJk/audio/example.mp3?br=96`
-
-### 3 Play your audio
-
-Play your audio by navigating to the [URL from step 2](https://www.bytescale.com/docs/audio-processing-api#url-syntax).
-
-> By default, your audio will be encoded to AAC.
->
-> The default HTTP response will be an HTML webpage with an embedded audio player. This is for debug purposes only: developers are expected to override this behavior by specifying an `f` option when embedding audio into their webpages and apps.
+<a id="examples"></a>
 
 ## Examples
 
-[Embed Code Read the docs](https://www.bytescale.com/docs/audio-processing-api#embedding-audio)
-
-[MP3 Output Read the docs](https://www.bytescale.com/docs/audio-processing-api#creating-mp3-audio)
-
-[AAC Output Read the docs](https://www.bytescale.com/docs/audio-processing-api#creating-aac-audio)
-
-[WAV Output Read the docs](https://www.bytescale.com/docs/audio-processing-api#creating-wav-audio)
-
-[HLS Output Read the docs](https://www.bytescale.com/docs/audio-processing-api#creating-hls-audio)
-
-[Metadata Read the docs](https://www.bytescale.com/docs/audio-processing-api#extracting-audio-metadata)
+<a id="embedding-audio"></a>
 
 ### Example #1: Embedding an audio file
 
 Use a publicly accessible `f=aac` URL. Choose player options, then copy the HTML.
 
+<a id="docs-audio-embed-transcoding"></a>
+
 #### Transcoding
 
-Wait for transcoding
+- [x] **Wait for transcoding**: Starts the player once the file is ready. Turn off for a plain tag if this output is already transcoded.
 
-Starts the player once the file is ready. Turn off for a plain tag if this output is already transcoded.
+- [ ] **Show transcode progress**: Shows a status message with the percentage while it transcodes.
 
-Show transcode progress
+- [ ] **Smooth Transcode Progress**: **Results in more code:** the player estimates transcode progress so the percentage updates more smoothly.
 
-Shows a status message with the percentage while it transcodes.
-
-Smooth Transcode Progress
-
-**Results in more code:** the player estimates transcode progress so the percentage updates more smoothly.
+<a id="docs-audio-embed-playback"></a>
 
 #### Playback
 
-Show player controls
+- [x] **Show player controls**: Lets visitors play, pause, and seek with the browser's built-in controls.
 
-Lets visitors play, pause, and seek with the browser's built-in controls.
+- [ ] **Autoplay**: Most browsers block audio autoplay until the visitor interacts with the page.
 
-Autoplay
+- [ ] **Mute**: Starts playback with the sound off.
 
-Most browsers block audio autoplay until the visitor interacts with the page.
-
-Mute
-
-Starts playback with the sound off.
-
-Loop
-
-Starts playback again from the beginning when it ends.
+- [ ] **Loop**: Starts playback again from the beginning when it ends.
 
 ```html
 <div>
 <audio data-bytescale-player controls
   data-src="https://upcdn.io/W142hJk/audio/example.mp3?f=aac&amp;a=/audio.aac"></audio>
 
-
 <script>
 (async function () {
   const embed = document.currentScript.parentElement;
   const player = embed.querySelector("[data-bytescale-player]");
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-
 
   try {
     while (true) {
@@ -122,7 +122,6 @@ Starts playback again from the beginning when it ends.
       }
       // While transcoding, the URL returns 404 with the job's status.
       if (response.status !== 404) throw new Error(`HTTP ${response.status}`);
-
 
       const { status, summary } = await response.json();
       // A successful job can still be waiting for the artifact URL to serve bytes.
@@ -137,6 +136,8 @@ Starts playback again from the beginning when it ends.
 </script>
 </div>
 ```
+
+<a id="creating-mp3-audio"></a>
 
 ### Example #3: Creating MP3 audio
 
@@ -156,22 +157,22 @@ Navigate to the URL (i.e. request the URL using a simple `GET` request).
 
 **4**
 
-Wait for `status: "Succeeded"` in the JSON response.
+Wait for `status: "Succeeded"` in the JSON response (see [waiting for transcoding](https://www.bytescale.com/docs/audio-processing-api.md#waiting-for-transcoding)).
 
 **5**
 
 The result will contain a URL to the MP3 file:
 
-```html
+```
 https://upcdn.io/W142hJk/audio/example.mp3?f=mp3
 ```
 
 ```json
 {
-  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessFileJob/01H3211XMV1VH829RV697VE3WM",
+  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessAudioJob/01H3211XMV1VH829RV697VE3WM",
   "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
   "jobId": "01H3211XMV1VH829RV697VE3WM",
-  "jobType": "ProcessFileJob",
+  "jobType": "ProcessAudioJob",
   "accountId": "W142hJk",
   "created": 1686916626075,
   "lastUpdated": 1686916669389,
@@ -185,6 +186,8 @@ https://upcdn.io/W142hJk/audio/example.mp3?f=mp3
   }
 }
 ```
+
+<a id="creating-aac-audio"></a>
 
 ### Example #4: Creating AAC audio
 
@@ -204,22 +207,22 @@ Navigate to the URL (i.e. request the URL using a simple `GET` request).
 
 **4**
 
-Wait for `status: "Succeeded"` in the JSON response.
+Wait for `status: "Succeeded"` in the JSON response (see [waiting for transcoding](https://www.bytescale.com/docs/audio-processing-api.md#waiting-for-transcoding)).
 
 **5**
 
 The result will contain a URL to the AAC file:
 
-```html
+```
 https://upcdn.io/W142hJk/audio/example.mp3?f=aac
 ```
 
 ```json
 {
-  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessFileJob/01H3211XMV1VH829RV697VE3WM",
+  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessAudioJob/01H3211XMV1VH829RV697VE3WM",
   "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
   "jobId": "01H3211XMV1VH829RV697VE3WM",
-  "jobType": "ProcessFileJob",
+  "jobType": "ProcessAudioJob",
   "accountId": "W142hJk",
   "created": 1686916626075,
   "lastUpdated": 1686916669389,
@@ -233,6 +236,8 @@ https://upcdn.io/W142hJk/audio/example.mp3?f=aac
   }
 }
 ```
+
+<a id="creating-wav-audio"></a>
 
 ### Example #2: Creating WAV audio
 
@@ -252,22 +257,22 @@ Navigate to the URL (i.e. request the URL using a simple `GET` request).
 
 **4**
 
-Wait for `status: "Succeeded"` in the JSON response.
+Wait for `status: "Succeeded"` in the JSON response (see [waiting for transcoding](https://www.bytescale.com/docs/audio-processing-api.md#waiting-for-transcoding)).
 
 **5**
 
 The result will contain a URL to the WAV file:
 
-```html
+```
 https://upcdn.io/W142hJk/audio/example.mp3?f=wav-riff
 ```
 
 ```json
 {
-  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessFileJob/01H3211XMV1VH829RV697VE3WM",
+  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessAudioJob/01H3211XMV1VH829RV697VE3WM",
   "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
   "jobId": "01H3211XMV1VH829RV697VE3WM",
-  "jobType": "ProcessFileJob",
+  "jobType": "ProcessAudioJob",
   "accountId": "W142hJk",
   "created": 1686916626075,
   "lastUpdated": 1686916669389,
@@ -281,6 +286,8 @@ https://upcdn.io/W142hJk/audio/example.mp3?f=wav-riff
   }
 }
 ```
+
+<a id="creating-hls-audio"></a>
 
 ### Example #5: Creating HLS audio with multiple bitrates
 
@@ -296,7 +303,7 @@ Replace `/raw/` with `/audio/` in the file's URL, and then append `?f=hls-aac` t
 
 **2a**
 
-Add parameters from the [Audio Transcoding API](https://www.bytescale.com/docs/audio-processing-api#audio-transcoding-api) or [Audio Compression API](https://www.bytescale.com/docs/audio-processing-api#audio-compression-api)
+Add parameters from the [Audio Transcoding API](https://www.bytescale.com/docs/audio-processing-api/reference.md#audio-transcoding-api) or [Audio Compression API](https://www.bytescale.com/docs/audio-processing-api/reference.md#audio-compression-api)
 
 **2b**
 
@@ -312,22 +319,22 @@ Navigate to the URL (i.e. request the URL using a simple `GET` request).
 
 **4**
 
-Wait for `status: "Succeeded"` in the JSON response.
+Wait for `status: "Succeeded"` in the JSON response (see [waiting for transcoding](https://www.bytescale.com/docs/audio-processing-api.md#waiting-for-transcoding)).
 
 **5**
 
 The result will contain a URL to the HTTP Live Streaming (HLS) file:
 
-```html
+```
 https://upcdn.io/W142hJk/audio/example.mp3?f=hls-aac&br=80&br=256
 ```
 
 ```json
 {
-  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessFileJob/01H3211XMV1VH829RV697VE3WM",
+  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessAudioJob/01H3211XMV1VH829RV697VE3WM",
   "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
   "jobId": "01H3211XMV1VH829RV697VE3WM",
-  "jobType": "ProcessFileJob",
+  "jobType": "ProcessAudioJob",
   "accountId": "W142hJk",
   "created": 1686916626075,
   "lastUpdated": 1686916669389,
@@ -342,9 +349,11 @@ https://upcdn.io/W142hJk/audio/example.mp3?f=hls-aac&br=80&br=256
 }
 ```
 
+<a id="extracting-audio-metadata"></a>
+
 ### Example #6: Extracting audio metadata
 
-The [Audio Metadata API](https://www.bytescale.com/docs/audio-processing-api#audio-metadata-api) allows you to extract the audio file's duration, codec, and more.
+The [Audio Metadata API](https://www.bytescale.com/docs/audio-processing-api/reference.md#audio-metadata-api) allows you to extract the audio file's duration, codec, and more.
 
 To extract an audio file's duration using JavaScript:
 
@@ -355,7 +364,7 @@ To extract an audio file's duration using JavaScript:
   <p>Please wait, loading audio metadata...</p>
   <script>
     async function getAudioDuration() {
-      const response = await fetch("https://upcdn.io/W142hJk/audio/example.mp4?f=meta");
+      const response = await fetch("https://upcdn.io/W142hJk/audio/launch.mp4?f=meta");
       const jsonData = await response.json();
       const audioTrack = (jsonData.tracks ?? []).find(x => x.type === "Audio");
       if (audioTrack === undefined) {
@@ -371,9 +380,47 @@ To extract an audio file's duration using JavaScript:
 </html>
 ```
 
+<a id="waiting-for-transcoding"></a>
+
+## Waiting for Transcoding
+
+Bytescale transcodes an audio file the first time its URL is requested. Until the transcode finishes, the URL does not return the audio file:
+
+- A `/audio/` URL with an output format, such as `?f=mp3`, returns 200 with JSON that describes the transcode job. Its `status` moves from `Pending` to `Running` to `Succeeded`, and `summary.result.artifactUrl` then holds the URL of the audio file.
+- The audio file's URL, which is the same URL with `&a=/audio.mp3` added, returns 404 with the same JSON until the file is ready. After that it returns the audio file. Requesting this URL also starts the transcode.
+
+The 404 response while the job runs:
+
+```json
+{
+  "jobUrl": "https://api.bytescale.com/v2/accounts/W142hJk/jobs/ProcessAudioJob/01H3211XMV1VH829RV697VE3WM",
+  "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
+  "jobId": "01H3211XMV1VH829RV697VE3WM",
+  "jobType": "ProcessAudioJob",
+  "accountId": "W142hJk",
+  "created": 1686916626075,
+  "lastUpdated": 1686916631402,
+  "status": "Running",
+  "summary": {
+    "progress": 27,
+    "progressLastUpdated": 1686916631402
+  }
+}
+```
+
+`summary.progress` is the percentage complete. If the job fails, the URL keeps returning 404 and `status` is `Failed`.
+
+Give the `<audio>` element the audio file's URL once the artifact request succeeds. A browser does not retry after a 404. If the artifact request returns 404 with a transcode job still in progress, request the URL again after a few seconds. Stop and report the error for other failures, or if the job's `status` is `Failed` or `Cancelled`. The [embed code](https://www.bytescale.com/docs/audio-processing-api.md#embedding-audio) handles these checks.
+
+A transcoded file is kept in the [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md), so from then on its URL returns the audio file straight away.
+
+<a id="supported-file-types"></a>
+
 ## Supported Inputs
 
-The Audio Processing API can transcode audio from [video](https://www.bytescale.com/docs/audio-processing-api#supported-video-inputs) and [audio](https://www.bytescale.com/docs/audio-processing-api#supported-audio-inputs) files:
+The Audio Processing API can transcode audio from [video](https://www.bytescale.com/docs/audio-processing-api.md#supported-video-inputs) and [audio](https://www.bytescale.com/docs/audio-processing-api.md#supported-audio-inputs) files:
+
+<a id="supported-audio-inputs"></a>
 
 ### Supported Input Audio
 
@@ -395,6 +442,8 @@ The Audio Processing API can transcode audio from the following **audio inputs**
 | .dde | Dolby E | Dolby E |
 | .amr | Adaptive Multi-Rate (AMR) | AMR-NB, AMR-WB |
 | .gsm | GSM Audio | GSM |
+
+<a id="supported-video-inputs"></a>
 
 ### Supported Input Videos
 
@@ -421,450 +470,13 @@ The Audio Processing API can transcode audio from the following **video inputs**
 
 > Some codec profiles are not supported by Bytescale. It is worth noting that AVC (H.264) High 4:4:4 Predictive is currently not supported. We aim to provide a full list of supported profiles in the near future.
 
-## Audio Metadata API
-
-Use the Audio Metadata API to extract the duration, codec, and other information from an audio file.
-
-**Instructions:**
-
-1. Replace `raw` with `audio` in your audio URL.
-2. Append `?f=meta` to the URL.
-3. The result will be a JSON payload describing the audio's tracks (see below).
-
-**Example audio metadata JSON response:**
-
-```json
-{
-  "tracks": [
-    {
-      "bitRate": 159980,
-      "bitRateMode": "VBR",
-      "channels": 2,
-      "codec": "AAC",
-      "codecId": "mp4a-40-2",
-      "frameCount": 35875,
-      "frameRate": 46.875,
-      "samplingRate": 48000,
-      "title": "Stereo",
-      "type": "Audio"
-    }
-  ]
-}
-```
-
-## Audio Transcoding API
-
-Use the Audio Transcoding API to transcode your audio to a specific format.
-
-### Output Format f
-
-Use the `f` parameter to change the output format of the audio:
-
-| Format | Transcoding | Compression | Browser Support |
-| --- | --- | --- | --- |
-| `f=mp3` | medium | good | all |
-| `f=aac` recommended | medium | excellent | all |
-| `f=wav-riff` | medium | none | none |
-| `f=wav-rf64` | medium | none | none |
-| `f=hls-aac` | medium | excellent | requires SDK |
-
-Use `f=html-aac` for a hosted player that shows transcoding progress and plays the resulting AAC audio once it's ready.
-
-#### `f=mp3`
-
-Transcodes the audio to MP3 (`.mp3`).
-
-**Response:** JSON for an asynchronous transcode job. The JSON will contain the URL to the MP3 file on job completion.
-
-#### `f=aac`
-
-Transcodes the audio to AAC (`.aac`).
-
-**Response:** JSON for an asynchronous transcode job. The JSON will contain the URL to the AAC file on job completion.
-
-#### `f=wav-riff`
-
-Transcodes the audio to Waveform (`.wav`) using the RIFF wave format.
-
-**Response:** JSON for an asynchronous transcode job. The JSON will contain the URL to the WAV file on job completion.
-
-#### `f=wav-rf64`
-
-Transcodes the audio to Waveform (`.wav`) using the RF64 wave format (to support output audio larger than 4GB).
-
-**Response:** JSON for an asynchronous transcode job. The JSON will contain the URL to the WAV file on job completion.
-
-#### `f=hls-aac`
-
-Transcodes the audio to HLS AAC (`.m3u8`).
-
-**Response:** JSON for an asynchronous transcode job. The JSON will contain the URL to the M3U8 file on job completion.
-
-**Browser support:** all browsers (requires an audio player SDK with HLS support, like Video.js)
-
-#### `f=html-aac`
-
-Returns a webpage with an embedded audio player that's configured to play the requested audio in AAC.
-
-Useful for sharing links to audio files and for previewing/debugging audio transformation parameters.
-
-**Response:** HTML
-
-**This is the default value.**
-
-#### `f=meta`
-
-Returns metadata for the audio file (duration, codec, etc.).
-
-See the Audio Metadata API docs for more information.
-
-**Response:** JSON (audio metadata)
-
-## Audio Compression API
-
-Use the Audio Compression API to control the file size of your audio.
-
-### Bitrate br
-
-#### `br=<int>`
-
-Sets the output audio bitrate (kbps).
-
-Supported values for `f=aac`, `f=hls-aac` and `f=html-aac`:
-
-- `16`
-
-- `20`
-
-- `24`
-
-- `28`
-
-- `32`
-
-- `40`
-
-- `48`
-
-- `56`
-
-- `64`
-
-- `80`
-
-- `96`
-
-- `112`
-
-- `128`
-
-- `160`
-
-- `192`
-
-- `224`
-
-- `256`
-
-- `288`
-
-- `320`
-
-- `384`
-
-- `448`
-
-- `512`
-
-- `576`
-
-Supported values for `f=mp3`:
-
-- `16`
-
-- `24`
-
-- `32`
-
-- `40`
-
-- `48`
-
-- `56`
-
-- `64`
-
-- `72`
-
-- `80`
-
-- `88`
-
-- `96`
-
-- `104`
-
-- `112`
-
-- `120`
-
-- `128`
-
-- `136`
-
-- `144`
-
-- `152`
-
-- `160`
-
-- `168`
-
-- `176`
-
-- `184`
-
-- `192`
-
-- `200`
-
-- `208`
-
-- `216`
-
-- `224`
-
-- `232`
-
-- `240`
-
-- `248`
-
-- `256`
-
-- `264`
-
-- `272`
-
-- `280`
-
-- `288`
-
-- `296`
-
-Not applicable to `f=wav` (Waveform audio files do not have a bitrate).
-
-*Default:* `96`
-
-### Sample Rate sr
-
-#### `sr=<number>`
-
-Sets the output audio sample rate (kHz).
-
-Supported values for `f=aac`, `f=hls-aac` and `f=html-aac`:
-
-- `8`
-
-- `12`
-
-- `16`
-
-- `22.05`
-
-- `24`
-
-- `32`
-
-- `44.1`
-
-- `48`
-
-- `88.2`
-
-- `96`
-
-Supported values for `f=mp3`:
-
-- `22.05`
-
-- `32`
-
-- `44.1`
-
-- `48`
-
-Supported values for `f=wav`:
-
-- `8`
-
-- `16`
-
-- `22.05`
-
-- `24`
-
-- `32`
-
-- `44.1`
-
-- `48`
-
-- `88.2`
-
-- `96`
-
-- `192`
-
-**Note:** the sample rate will be automatically adjusted if the provided value is unsupported by the requested bitrate for the requested audio format (for example, AAC only supports sample rates between 32kHz - 48kHz when a bitrate of 96kbps is used).
-
-*Default:* `48`
-
-## Audio Normalization API
-
-Use the Audio Normalization API to control the volume of your video.
-
-### Normalization n
-
-#### `n=true`
-
-Alias for `n=itu-1770-4` (recommended audio normalization algorithm for most use cases).
-
-#### `n=false`
-
-Disables audio normalization.
-
-**This is the default value.**
-
-#### `n=itu-1770-1`
-
-Enables audio normalization, measuring the perceived loudness as the **ungated average** across the entire track in compliance with ATSC A/85.
-
-Suitable for short-form content.
-
-Supports up to 5.1 audio channels.
-
-#### `n=itu-1770-2`
-
-Enables audio normalization, measuring the perceived loudness as the **gated average** across the entire track, excluding very quiet sections below the gating threshold, in compliance with EBU R128.
-
-Supports up to 5.1 audio channels.
-
-#### `n=itu-1770-3`
-
-Enables audio normalization, measuring the perceived loudness as the **gated average** using the 1770-2 algorithm, but with an **updated true-peak calculation** for improved peak accuracy.
-
-Supports up to 5.1 audio channels.
-
-#### `n=itu-1770-4`
-
-Enables audio normalization, measuring the perceived loudness as the **gated average** using the 1770-3 algorithm, with support for **higher channel counts**.
-
-**Recommended audio normalization algorithm for most use cases** (`n=true` is an alias for `n=itu-1770-4`).
-
-### Normalization Target nt
-
-#### `nt=<number>`
-
-Sets the target perceived loudness for the output.
-
-Value is expressed in LKFS (Loudness, K-weighted, relative to Full Scale). Unlike dBFS, which measures peak signal strength, LKFS reflects perceived loudness.
-
-Value must be between -59 and 0.
-
-Default value is -23. When `n=itu-1770-1` is selected, the default changes to -24.
-
-### Normalization Gate ng
-
-#### `ng=<number>`
-
-Sets the minimum signal level (in dBFS) that audio must exceed for normalization to take effect.
-
-Segments above this level are adjusted toward the target loudness (as defined by the `nt` parameter), while quieter segments are left unaltered.
-
-Value must be between -70 and 0.
-
-Default value is -70.
-
-### Normalization Peak np
-
-#### `np=<number>`
-
-Sets the maximum signal level (in dBFS) for the output.
-
-Applies a true-peak limiter that automatically reduces gain when audio levels approach this level, preventing digital clipping and preserving the waveform's shape.
-
-Value must be between -8 and 0.
-
-Default value is 0.
-
-## Audio Trimming API
-
-Use the Audio Trimming API to remove parts of the audio from the start and/or end.
-
-### Trim Start ts
-
-#### `ts=<number>`
-
-Sets the start position of audio, and removes all audio before that point.
-
-If `s` exceeds the length of the audio, then an error will be returned.
-
-Supports numbers between `0 - 86399` with up to two decimal places. To provide frame accuracy for audio inputs, decimals will be interpreted as frame numbers, not milliseconds.
-
-### Trim End te
-
-#### `te=<number>`
-
-Sets the end position of audio, and removes all audio after that point.
-
-If `te` exceeds the length of the audio, then no error will be returned, and the parameter effectively does nothing.
-
-Supports numbers between `0 - 86399` with up to two decimal places. To provide frame accuracy for audio inputs, decimals will be interpreted as frame numbers, not milliseconds.
-
-### Trim Mode tm
-
-#### `tm=after-repeat`
-
-Applies the trim specified by `ts` and/or `te` after the `rp` parameter is applied.
-
-#### `tm=before-repeat`
-
-Applies the trim specified by `ts` and/or `te` before the `rp` parameter is applied.
-
-**This is the default value.**
-
-## Audio Concatenation API
-
-Use the Audio Concatenation API to append additional audio files to the primary audio file's timeline.
-
-### Append append
-
-#### `append=<string>`
-
-Appends the audio from another media file (video or audio file) to the output.
-
-You can specify this parameter multiple times to append multiple media files.
-
-If you specify `append` multiple times, then the media files will be concatenated in the order of the querystring parameters, with the primary input audio (specified on the URL's file path) playing first.
-
-To use: specify the "file path" attribute of another media file as the query parameter's value.
-
-### Repeat rp
-
-#### `rp=<int>`
-
-Number of times to play the audio file.
-
-If this parameter appears after an `append` parameter, then it will repeat the appended audio file only.
-
-If this parameter appears before any `append` parameters, then it will repeat the primary audio file only.
-
-*Default:* `1`
+<a id="pricing"></a>
 
 ## Audio pricing
 
 The Audio Processing API is available on all Bytescale Plans.
+
+<a id="price-list"></a>
 
 ### Audio price list
 
@@ -887,6 +499,8 @@ There is a minimum billable duration of 10 seconds per audio file.
 | AAC | 0.75 |
 | MP3 | 0.75 |
 | WAV | 1.15 |
+
+<a id="hls-price"></a>
 
 ### HLS audio pricing
 

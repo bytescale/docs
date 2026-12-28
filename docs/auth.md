@@ -6,8 +6,10 @@ Bytescale supports multiple ways to authenticate your HTTP requests with the Byt
 
 > **Easy Guide:**
 >
-> - **Option 1:** Use the `apiKey` field in the [Bytescale SDK](https://www.bytescale.com/docs/sdks.md) or [Upload Widget](https://www.bytescale.com/docs/upload-widget.md). **Optional:** To grant permissions at runtime, you will also need to use the [`AuthManager`](https://www.bytescale.com/docs/sdks/javascript#AuthManager) in your client-side code and [issue JWTs](https://www.bytescale.com/docs/auth/generating-jwts.md) from your back-end code, or use [Secure URLs](https://www.bytescale.com/docs/secure-urls.md).
-> - **Option 2:** Use one of Bytescale's [HTTP Header Authentication Methods](https://www.bytescale.com/docs/auth#api-key-bearer) or [Secure URLs](https://www.bytescale.com/docs/secure-urls.md).
+> - **Option 1:** Use the `apiKey` field in the [Bytescale SDK](https://www.bytescale.com/docs/sdks.md) or [Upload Widget](https://www.bytescale.com/docs/upload-widget.md). **Optional:** To grant permissions at runtime, you will also need to use the [`AuthManager`](https://www.bytescale.com/docs/sdks/javascript.md#AuthManager) in your client-side code and [issue JWTs](https://www.bytescale.com/docs/auth/generating-jwts.md) from your back-end code, or use [Secure URLs](https://www.bytescale.com/docs/secure-urls.md).
+> - **Option 2:** Use one of Bytescale's [HTTP Header Authentication Methods](https://www.bytescale.com/docs/auth.md#api-key-bearer) or [Secure URLs](https://www.bytescale.com/docs/secure-urls.md).
+
+<a id="methods"></a>
 
 ## Authentication Methods
 
@@ -19,15 +21,17 @@ This table scrolls horizontally.
 
 | Authentication Method | Where To Use | When To Use | Download (Public Files) | Transform (Public Files) | Download (Private Files) | Transform (Private Files) | Upload File | Copy File | List Folder | Delete File | Delete Folder | Create Folder | Copy Folder | Job Management |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [No Authentication](https://www.bytescale.com/docs/auth#none) | anywhere | To download public files. |  |  |  |  |  |  |  |  |  |  |  |  |
-| [Secret API Key (Bearer or Basic Auth)](https://www.bytescale.com/docs/auth#api-key-bearer) | backend code | To perform any operation. |  |  |  |  |  |  |  |  |  |  |  |  |
-| [Public API Key (Bearer or Basic Auth)](https://www.bytescale.com/docs/auth#api-key-bearer) | frontend code | To upload files. |  |  |  |  |  |  |  |  |  |  |  |  |
-| [Public API Key with JWT (Bearer Auth)](https://www.bytescale.com/docs/auth#jwt-with-api-key) | frontend code | To download private files, manage files, and upload files. |  |  |  |  |  |  |  |  |  |  |  |  |
-| [JWT (Bearer Auth)](https://www.bytescale.com/docs/auth#jwt) | frontend code | To download private files and manage files. |  |  |  |  |  |  |  |  |  |  |  |  |
-| [JWT (Cookie Auth)](https://www.bytescale.com/docs/auth#jwt-cookie) | frontend code | To download private files (with regular URLs). |  |  |  |  |  |  |  |  |  |  |  |  |
-| [Secure URLs](https://www.bytescale.com/docs/auth#secure-urls) | anywhere | To download private files (with signed or encrypted URLs). |  |  |  |  |  |  |  |  |  |  |  |  |
+| [No Authentication](https://www.bytescale.com/docs/auth.md#none) | anywhere | To download public files. | Yes | Yes | No | No | No | No | No | No | No | No | No | No |
+| [Secret API Key (Bearer or Basic Auth)](https://www.bytescale.com/docs/auth.md#api-key-bearer) | backend code | To perform any operation. | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| [Public API Key (Bearer or Basic Auth)](https://www.bytescale.com/docs/auth.md#api-key-bearer) | frontend code | To upload files. | Yes | Yes | Yes | Yes | Yes | Yes | No | No | No | No | No | No |
+| [Public API Key with JWT (Bearer Auth)](https://www.bytescale.com/docs/auth.md#jwt-with-api-key) | frontend code | To download private files, manage files, and upload files. | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | No |
+| [JWT (Bearer Auth)](https://www.bytescale.com/docs/auth.md#jwt) | frontend code | To download private files and manage files. | Yes | Yes | Yes | Yes | No | No | Yes | Yes | Yes | Yes | No | No |
+| [JWT (Cookie Auth)](https://www.bytescale.com/docs/auth.md#jwt-cookie) | frontend code | To download private files (with regular URLs). | Yes | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
+| [Secure URLs](https://www.bytescale.com/docs/auth.md#secure-urls) | anywhere | To download private files (with signed or encrypted URLs). | Yes | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
 
 ---
+
+<a id="none"></a>
 
 ### 1 No Authentication
 
@@ -42,6 +46,8 @@ To download a private file, you will need to use one of the authentication metho
 All Bytescale API operations (e.g. file uploads, file deletions, etc.) require authentication.
 
 ---
+
+<a id="api-key-bearer"></a>
 
 ### 2 API Key Authentication (HTTP Bearer)
 
@@ -62,9 +68,11 @@ Without an SDK:
 
 ---
 
+<a id="api-key-basic"></a>
+
 ### 3 API Key Authentication (HTTP Basic)
 
-You can also use HTTP Basic Authentication, which is functionally equivalent to [HTTP Bearer Authentication](https://www.bytescale.com/docs/auth#api-key-bearer), but follows a different syntax:
+You can also use HTTP Basic Authentication, which is functionally equivalent to [HTTP Bearer Authentication](https://www.bytescale.com/docs/auth.md#api-key-bearer), but follows a different syntax:
 
 ```
 Authorization: Basic YXBpa2V5OllPVVJfQVBJX0tFWQ==
@@ -80,9 +88,11 @@ Without an SDK:
 - Set your username to: `apikey` (the literal string)
 - Set your password to: your API key.
 
-  > Your HTTP client will join the username and password with a `:` character, base-64 encode the string, and then prepend `"Basic "` to create the header. We recommend using [HTTP Bearer Authentication](https://www.bytescale.com/docs/auth#api-key-bearer) when manually creating headers, since it's easier to use.
+  > Your HTTP client will join the username and password with a `:` character, base-64 encode the string, and then prepend `"Basic "` to create the header. We recommend using [HTTP Bearer Authentication](https://www.bytescale.com/docs/auth.md#api-key-bearer) when manually creating headers, since it's easier to use.
 
 ---
+
+<a id="jwt-with-api-key"></a>
 
 ### 4 API Key + JWT Authentication
 
@@ -97,15 +107,15 @@ Authorization-Token: eyJhbGciOiJIUzI1NiIsIn.eyJzdWIiOiIxMjM0NTY3ODkwIiwiaWF0Ijo.
 
 With an SDK:
 
-Use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript#AuthManager)
+Use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript.md#AuthManager)
 
-> The Bytescale JavaScript SDK `AuthManager` internally uses a combination of [JWT Cookies](https://www.bytescale.com/docs/auth#jwt-cookie) and [JWT Bearer Authentication](https://www.bytescale.com/docs/auth#jwt-with-api-key) to authenticate client-side requests to the Bytescale API and Bytescale CDN using your API key and JWT.
+> The Bytescale JavaScript SDK `AuthManager` internally uses a combination of [JWT Cookies](https://www.bytescale.com/docs/auth.md#jwt-cookie) and [JWT Bearer Authentication](https://www.bytescale.com/docs/auth.md#jwt-with-api-key) to authenticate client-side requests to the Bytescale API and Bytescale CDN using your API key and JWT.
 
 Without an SDK:
 
 - Create a JWT (see: [Generating JWTs](https://www.bytescale.com/docs/auth/generating-jwts.md)).
 - Add your JWT to the `Authorization-Token` header. (Do not prefix with `Bearer`.)
-- Add your public API key to the `Authorization` header. (Use [HTTP Bearer](https://www.bytescale.com/docs/auth#api-key-bearer) or [HTTP Basic](https://www.bytescale.com/docs/auth#api-key-basic) authentication.)
+- Add your public API key to the `Authorization` header. (Use [HTTP Bearer](https://www.bytescale.com/docs/auth.md#api-key-bearer) or [HTTP Basic](https://www.bytescale.com/docs/auth.md#api-key-basic) authentication.)
 
   > Only public API keys can be used with JWTs.
   >
@@ -113,9 +123,11 @@ Without an SDK:
 
 ---
 
+<a id="jwt"></a>
+
 ### 5 JWT Authentication (HTTP Bearer)
 
-You can use a JWT without an API key for certain request types (see the [Authentication Methods](https://www.bytescale.com/docs/auth#methods) table above):
+You can use a JWT without an API key for certain request types (see the [Authentication Methods](https://www.bytescale.com/docs/auth.md#methods) table above):
 
 ```
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsIn.eyJzdWIiOiIxMjM0NTY3ODkwIiwiaWF0Ijo.L8i6g3PfcHlioHCCPURC9pmXT7gdJ
@@ -123,9 +135,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsIn.eyJzdWIiOiIxMjM0NTY3ODkwIiwiaWF0Ijo
 
 With an SDK:
 
-Use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript#AuthManager)
+Use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript.md#AuthManager)
 
-> The Bytescale JavaScript SDK `AuthManager` internally uses a combination of [JWT Cookies](https://www.bytescale.com/docs/auth#jwt-cookie) and [JWT Bearer Authentication](https://www.bytescale.com/docs/auth#jwt-with-api-key) to authenticate client-side requests to the Bytescale API and Bytescale CDN using your API key and JWT.
+> The Bytescale JavaScript SDK `AuthManager` internally uses a combination of [JWT Cookies](https://www.bytescale.com/docs/auth.md#jwt-cookie) and [JWT Bearer Authentication](https://www.bytescale.com/docs/auth.md#jwt-with-api-key) to authenticate client-side requests to the Bytescale API and Bytescale CDN using your API key and JWT.
 
 Without an SDK:
 
@@ -134,6 +146,8 @@ Without an SDK:
 - Use your JWT prefixed with `"Bearer "` as the header value (see the example above).
 
 ---
+
+<a id="jwt-cookie"></a>
 
 ### 6 JWT Authentication (HTTP Cookies)
 
@@ -147,11 +161,13 @@ Cookie: access-token-abc1234=eyJhbGciOiJIUzI1NiIsIn.eyJzdWIiOiIxMjM0NTY3ODkwIiwi
 
 With an SDK:
 
-Use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript#AuthManager)
+Use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript.md#AuthManager)
 
-> The Bytescale JavaScript SDK `AuthManager` internally uses a combination of [JWT Cookies](https://www.bytescale.com/docs/auth#jwt-cookie) and [JWT Bearer Authentication](https://www.bytescale.com/docs/auth#jwt-with-api-key) to authenticate client-side requests to the Bytescale API and Bytescale CDN using your API key and JWT.
+> The Bytescale JavaScript SDK `AuthManager` internally uses a combination of [JWT Cookies](https://www.bytescale.com/docs/auth.md#jwt-cookie) and [JWT Bearer Authentication](https://www.bytescale.com/docs/auth.md#jwt-with-api-key) to authenticate client-side requests to the Bytescale API and Bytescale CDN using your API key and JWT.
 
 ---
+
+<a id="secure-urls"></a>
 
 ### 7 Secure URLs
 
@@ -165,4 +181,4 @@ Learn more about how this feature works:
 
 [Expiring URLs Read the docs](https://www.bytescale.com/docs/secure-urls/expiring-urls.md)
 
-> See also: [Benefits of Secure URLs vs HTTP Headers](https://www.bytescale.com/docs/secure-urls#benefits)
+> See also: [Benefits of Secure URLs vs HTTP Headers](https://www.bytescale.com/docs/secure-urls.md#benefits)

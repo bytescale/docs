@@ -2,19 +2,23 @@
 
 Section of: [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md)
 
+<a id="processing"></a>
+
 ## Transforming Files
 
 You can transform uploaded files using Bytescale's File Processing APIs:
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
 
 [Antivirus API Read the docs](https://www.bytescale.com/docs/antivirus-api.md)
 
-[Archive Processing API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+[Archive API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+
+<a id="process-file-example-code"></a>
 
 ### Transforming files with code
 
@@ -23,17 +27,14 @@ To transform files with code and receive the result as a binary stream in JavaSc
 ```javascript
 import * as Bytescale from "@bytescale/sdk";
 
-
 const fileApi = new Bytescale.FileApi({
   apiKey: "YOUR_API_KEY" // e.g. "public_xxxxx"
 });
 
-
 fileApi
   .processFile({
     accountId: "YOUR_ACCOUNT_ID", // e.g. "W142hJk"
-    filePath: "/uploads/2022/12/25/image.jpg",
-
+    filePath: "/uploads/2022/12/25/launch.jpg",
 
     // Transformation Presets vs File Processing APIs:
     // - To use a preset:
@@ -45,7 +46,6 @@ fileApi
     //   - Include the "transformationParams" field.
     //   - Parameters are documented here: https://www.bytescale.com/docs/file-processing-apis
     transformation: "image",
-
 
     // Array Support:
     // - Certain File Processing APIs, such as the Archive Processing API, have transformation
@@ -74,6 +74,8 @@ fileApi
 ```
 
 > Alternatively: [build a URL to your transformed file »](https://www.bytescale.com/docs/sdks/javascript/sections/building-urls.md)
+
+<a id="process-file-example-url"></a>
 
 ### Transforming files via the URL
 

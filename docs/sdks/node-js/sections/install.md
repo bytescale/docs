@@ -2,11 +2,13 @@
 
 Section of: [Bytescale JavaScript SDK (Node.js)](https://www.bytescale.com/docs/sdks/node-js.md)
 
+<a id="install"></a>
+
 ## Install
 
 To install via NPM:
 
-```
+```bash
 npm install @bytescale/sdk node-fetch
 ```
 

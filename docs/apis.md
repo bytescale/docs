@@ -1,10 +1,14 @@
 > Bytescale documentation for AI agents. Append `.md` to any docs URL for Markdown. Index of all docs: https://www.bytescale.com/llms.txt. HTML version of this page: https://www.bytescale.com/docs/apis
 
+<a id="bytescale-api"></a>
+
 # Bytescale API
 
 Bytescale offers a series of REST APIs for file uploading, file management, and file processing.
 
 Bytescale maintains [client SDKs](https://www.bytescale.com/docs/sdks.md) and an [OpenAPI Spec](https://api.bytescale.com/docs/openapi-spec-v3.json) for [generating custom client code](https://github.com/swagger-api/swagger-codegen#getting-started).
+
+<a id="upload-api"></a>
 
 ## Upload API
 
@@ -23,6 +27,8 @@ The following API endpoints provide file upload functionality:
 [get GetUploadPart Gets a remaining upload part for a multipart file upload.](https://www.bytescale.com/docs/upload-api/GetUploadPart.md)
 
 [get ListUploadParts Lists the remaining upload parts for a multipart file upload.](https://www.bytescale.com/docs/upload-api/ListUploadParts.md)
+
+<a id="file-api"></a>
 
 ## File API
 
@@ -44,6 +50,8 @@ The following API endpoints provide file management functionality:
 
 [delete DeleteFileBatch Deletes multiple files asynchronously.](https://www.bytescale.com/docs/file-api/DeleteFileBatch.md)
 
+<a id="folder-api"></a>
+
 ## Folder API
 
 The following API endpoints provide folder management functionality:
@@ -62,6 +70,8 @@ The following API endpoints provide folder management functionality:
 
 [delete DeleteFolderBatch Deletes multiple folders asynchronously.](https://www.bytescale.com/docs/folder-api/DeleteFolderBatch.md)
 
+<a id="job-api"></a>
+
 ## Job API
 
 The following API endpoints support the monitoring and canceling of jobs (e.g. batch file deletion jobs):
@@ -72,10 +82,12 @@ The following API endpoints support the monitoring and canceling of jobs (e.g. b
 
 [delete CancelJob Cancels an in-progress background job.](https://www.bytescale.com/docs/job-api/CancelJob.md)
 
+<a id="cache-api"></a>
+
 ## Cache API
 
 The following API endpoints allow you to manage the Bytescale CDN cache:
 
-[post ResetCache Resets the Bytescale CDN cache for a specific path, path prefix, or for your entire account.](https://www.bytescale.com/docs/cache-api/ResetCache.md)
-
 [post ListPermanentCache Lists files stored in the permanent cache.](https://www.bytescale.com/docs/cache-api/ListPermanentCache.md)
+
+[post ResetCache Resets the Bytescale CDN cache for a specific path, path prefix, or for your entire account.](https://www.bytescale.com/docs/cache-api/ResetCache.md)

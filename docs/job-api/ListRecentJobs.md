@@ -39,7 +39,6 @@ async function listRecentJobs(params) {
   return result;
 }
 
-
 listRecentJobs({
   accountId: "YOUR_ACCOUNT_ID",
   apiKey: "YOUR_API_KEY",
@@ -67,7 +66,7 @@ Response (200)
       "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
       "jobId": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
       "jobType": "ExampleJob",
-      "jobUrl": "https://api.bytescale.com/v2/accounts/ACCOUNT_ID/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "jobUrl": "https://api.bytescale.com/v2/accounts/{accountId}/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV",
       "status": "Cancelled",
       "summary": {
         "deletions": [
@@ -79,11 +78,17 @@ Response (200)
 }
 ```
 
+<a id="response-body"></a>
+
 ## Response Body
 
 [See full details](https://www.bytescale.com/docs/types/ListRecentJobsResponse.md)
 
+<a id="path-params"></a>
+
 ## URL Parameters Path
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -91,7 +96,7 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
@@ -99,7 +104,11 @@ This is visible on the settings page:
 
 *Length:* 7
 
+<a id="querystring-params"></a>
+
 ## URL Parameters Querystring
+
+<a id="jobType"></a>
 
 ### jobType Required
 
@@ -111,7 +120,11 @@ This parameter can be set multiple times.
 
 *Allowed Values:* `"AntivirusJob"`, `"CopyFileBatchJob"`, `"CopyFolderBatchJob"`, `"DeleteFileBatchJob"`, `"DeleteFolderBatchJob"`, `"ProcessAudioJob"`, `"ProcessImageJob"`, `"ProcessVideoJob"`, `"ResetCacheJob"`
 
+<a id="request-headers"></a>
+
 ## Request Headers
+
+<a id="Authorization"></a>
 
 ### Authorization Required
 
@@ -123,7 +136,7 @@ Add **one** of these `Authorization` header values to your request:
 
 For advanced options, please see:
 
-[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+[Authentication](https://www.bytescale.com/docs/auth.md)
 
 **Note:** this endpoint requires a `secret_*` API key.
 

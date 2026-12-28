@@ -4,6 +4,8 @@
 
 CSPs prevent your frontend code from accessing untrusted resources, which enhances your web app’s security.
 
+<a id="instructions"></a>
+
 ## Instructions
 
 To configure a CSP that works with Bytescale, include the following directives in your `Content-Security-Policy` HTTP response header:
@@ -19,6 +21,8 @@ Explanation:
 - This policy allows `img`, `video`, and `audio` elements to be loaded from the Bytescale CDN (`upcdn.io`).
 - This policy also allows Bytescale API calls (`api.bytescale.com` and `upload-prod-files.s3.dualstack.us-east-1.amazonaws.com`).
 - If you need to support additional asset types, add the necessary directives, or use broader ones to fit your use case.
+
+<a id="why-are-csp-headers-important"></a>
 
 ## Why Are CSP Headers Important?
 

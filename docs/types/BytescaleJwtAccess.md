@@ -8,6 +8,8 @@ If the JWT is provided together with a public API key, then the permissions from
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,6 +18,8 @@ If the JWT is provided together with a public API key, then the permissions from
   "tagPermissions": BytescaleJwtTagPermissions
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -67,7 +71,11 @@ If the JWT is provided together with a public API key, then the permissions from
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="pathPermissions"></a>
 
 ### pathPermissions Optional
 
@@ -75,11 +83,15 @@ Specifies which paths the user has access to, and the level of access the user h
 
 *Type:* [`BytescaleJwtPathPermissions`](https://www.bytescale.com/docs/types/BytescaleJwtPathPermissions.md)\[\]
 
+<a id="tagPermissions"></a>
+
 ### tagPermissions Optional
 
 Specifies which tags the user can associate with their file uploads.
 
 *Type:* [`BytescaleJwtTagPermissions`](https://www.bytescale.com/docs/types/BytescaleJwtTagPermissions.md)
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,17 +4,23 @@
 
 Please follow this guide if you've configured an [External HTTP URL](https://www.bytescale.com/docs/storage/sources/http.md) that points to a website or API that runs behind Cloudflare.
 
+<a id="overview"></a>
+
 ## Overview
 
 Cloudflare is a leading CDN provider and is well-known for its DDoS challenge response screens:
 
 ![Configuring an AWS S3 bucket](https://assets.bytescale.com/website/7cf625eb1da361c506944ac1286200db.webp)
 
+<a id="how-cloudflare's-challenge-responses-work"></a>
+
 ### How Cloudflare's challenge responses work
 
 Cloudflare challenge responses are designed to intercept the **first request** to a website, which is usually an HTML webpage.
 
 Once the user has been verified, Cloudflare sets a cookie to skip challenge responses for subsequent requests, allowing images to be downloaded for the page, and for subsequent pages to be requested.
+
+<a id="challenge-response-flow"></a>
 
 #### Challenge response flow
 
@@ -30,6 +36,8 @@ Once the user has been verified, Cloudflare sets a cookie to skip challenge resp
      - Display a human captcha form.
      - Reject the request.
 
+<a id="problems-created-for-external-services"></a>
+
 #### Problems created for external services
 
 Cloudflare challenge responses are good for protecting URLs that are accessed by humans.
@@ -39,6 +47,8 @@ However, challenge responses often cause problems for URLs that are accessed by 
 1. Since the initial URL loaded by the Bytescale CDN is often an asset (e.g. an image) as opposed to a webpage, there is no way for the Bytescale CDN to forward the challenge response to the user, since the user won't see the challenge response due to the asset being loaded via an `<img />` element as opposed to a browser tab.
 2. The Bytescale CDN cannot adopt the user's existing Cloudflare session cookie, since this will be tied to your site's domain as opposed to the Bytescale CDN's domain.
 3. The Bytescale CDN is likely to issue many concurrent requests on behalf of your users, especially for high-traffic sites, meaning Cloudflare is likely to trigger challenge responses more regularly.
+
+<a id="solution"></a>
 
 ## Solution
 
@@ -72,6 +82,8 @@ A User-Agent can be copied by other clients. Do not rely on it to authenticate r
 If your site has "Super Bot Fight Mode" enabled, then you may need to perform the above steps under `Security` > `WAF` > `Custom Rules` instead.
 
 > **Please note:** the Bytescale CDN performs its own DDoS protection and caching to protect your origin from distributed attacks.
+
+<a id="next-steps"></a>
 
 ## Next steps
 

@@ -4,11 +4,15 @@
 
 Share URLs to private files with obfuscated query parameters and file paths — no HTTP headers required.
 
+<a id="overview"></a>
+
 ## Overview
 
-An Encrypted URL is a Bytescale file URL with a single `enc` parameter that contains an AES-GCM encrypted version of the original query string. When Bytescale receives the request, it decrypts the query string, authorizes access to any [private files](https://www.bytescale.com/docs/auth#none) using the API key that was used to encrypt the query string, and then serves the request as normal using the decrypted query string.
+An Encrypted URL is a Bytescale file URL with a single `enc` parameter that contains an AES-GCM encrypted version of the original query string. When Bytescale receives the request, it decrypts the query string, authorizes access to any [private files](https://www.bytescale.com/docs/auth.md#none) using the API key that was used to encrypt the query string, and then serves the request as normal using the decrypted query string.
 
 The original query string must include the expiration time (`exp` parameter) and can optionally include the file path (`path` parameter); the latter allows you to move the file path (i.e. the file identifier) from the URL path (which remains in plaintext) to the query string (which will be encrypted).
+
+<a id="how-it-works"></a>
 
 ## How it works
 
@@ -18,7 +22,7 @@ Encrypted URLs include a single query string parameter:
 
 Example:
 
-```html
+```
 https://upcdn.io/W142hJk/image/?enc=1.BMCyGyFk.6Kfhg5wI8t9AOaY1.tP2Q5uCTv
 ```
 
@@ -27,6 +31,8 @@ When a request is made, Bytescale will:
 1. Decrypt the `enc` parameter using the associated API key.
 2. Check the `exp` timestamp to ensure the URL hasn’t expired.
 3. Apply the API key’s permissions at request time.
+
+<a id="implementation"></a>
 
 ## Implementation
 
@@ -42,7 +48,7 @@ To create an Encrypted URL:
    >
    > The `path` parameter's value must begin with a `/` and must not encode forward-slashes (i.e. it must use `/` not `%2F`).
    >
-   > E.g. `"https://upcdn.io/W142hJk/raw/?path=/uploads/photo.jpg"`
+   > E.g. `"https://upcdn.io/W142hJk/raw/?path=/uploads/launch.jpg"`
 4. Sign the full URL to deterministically generate the IV (AES-GCM requires a 96-bit IV).
 5. Encrypt the query string using AES-GCM with the IV and your API key’s "HMAC Key" (available in the API Key's settings in the Bytescale Dashboard).
 6. Construct the final `enc` parameter as `<enc-version>.<api-key-id>.<iv>.<ciphertext>`.
@@ -53,9 +59,11 @@ To create an Encrypted URL:
    >
    > The `<iv>` and `<ciphertext>` must be Base64Url encoded (not standard Base64).
    >
-   > E.g. `"upcdn.io/W142hJk/raw/example.jpg?enc=1.BMCyGyFk.6Kfhg5wI8t9AOaY1.tP2Q5uCTv"`
+   > E.g. `"upcdn.io/W142hJk/raw/launch.jpg?enc=1.BMCyGyFk.6Kfhg5wI8t9AOaY1.tP2Q5uCTv"`
 
 > **Tip:** [Signed URLs](https://www.bytescale.com/docs/secure-urls/signed-urls.md) have a simpler implementation and offer similar benefits.
+
+<a id="javascript-implementation"></a>
 
 ### JavaScript Implementation
 
@@ -66,6 +74,8 @@ const apiKeyHmacKey = "********************AA=="; // ⬅️️ REPLACE with your
 ```
 
 ```javascript
+const accountId = "W142hJk"; // ⬅️️ REPLACE with your Bytescale Account ID
+
 /**
  * ⬇️️ REPLACE with a constant JWK return value.
  *
@@ -92,11 +102,10 @@ async function getIvSigningKeyJwk() {
   return jwk;
 }
 
-
 /**
  * Encrypts a Bytescale File URL using AES-GCM with deterministic IVs (to improve cache hits).
  *
- * @param fileUrl            E.g. "https://upcdn.io/W142hJk/image/example/photo.jpg?w=800&h=600"
+ * @param fileUrl            E.g. "https://upcdn.io/W142hJk/image/example/launch.jpg?w=800&h=600"
  *                           Must be a valid URL (i.e. must already be URL encoded)."
  * @param encryptFilePath    If true, moves the file path into the query string as `path`, allowing it to be encrypted (and thus hidden).
  *                           If false, the path remains in plaintext.
@@ -110,11 +119,9 @@ async function getEncryptedUrl(fileUrl, encryptFilePath, ttlSeconds = 600, ttlIn
     throw new Error("Invalid URL: must start with http://, https://, or //");
   }
 
-
   // 1. Import encryption key (AES-GCM)
   const keyData = Buffer.from(apiKeyHmacKey, "base64");
   const encryptionKey = await crypto.subtle.importKey("raw", keyData, "AES-GCM", false, ["encrypt"]);
-
 
   // 2. Import IV signing key (for deterministic IV generation)
   const ivSigningKey = await crypto.subtle.importKey(
@@ -125,38 +132,33 @@ async function getEncryptedUrl(fileUrl, encryptFilePath, ttlSeconds = 600, ttlIn
     ["sign"]
   );
 
-
   // 3. Calculate rounded expiration time (the 'exp' parameter is mandatory for encrypted URLs)
   const now = Math.floor(Date.now() / 1000);
   const expiration = ttlSeconds === null ? "inf" : Math.ceil((now + ttlSeconds) / ttlIncrementSize) * ttlIncrementSize;
   const expirationParam = `exp=${expiration}`;
   const urlWithExpiration = fileUrl.includes("?") ? `${fileUrl}&${expirationParam}` : `${fileUrl}?${expirationParam}`;
 
-
   // 4. Extract file path & query string
   const [baseUrl, query] = urlWithExpiration.split("?");
-  const match = baseUrl.match(/((?:https?:)?\/\/(?:[^\/]+\/){3})(.*)$/);
+  // The file path begins after the account ID (if the URL has one) and the delivery method (e.g. "image").
+  const match = baseUrl.match(new RegExp(`^((?:https?:)?//[^/]+/(?:${accountId}/)?[^/]+/)(.*)$`));
   if (!match) {
     throw new Error("Invalid Bytescale URL format");
   }
 
-
   const fileUrlPrefix = match[1]; // E.g. "https://upcdn.io/ACCOUNT_ID/image/"
-  const filePath = "/" + match[2]; // E.g. "/example/photo.jpg"
-
+  const filePath = "/" + match[2]; // E.g. "/example/launch.jpg"
 
   // 5. Optionally move the file path into the query string
   const finalBaseUrl = encryptFilePath ? fileUrlPrefix : baseUrl;
   const finalQuery = encryptFilePath ? `${query}&path=${encodeURIComponent(filePath)}` : query;
   const queryData = new TextEncoder().encode(finalQuery);
 
-
   // 6. Generate a deterministic IV using HMAC(urlWithExpiration)
   const ivInput = new TextEncoder().encode(urlWithExpiration);
   const fullIv = new Uint8Array(await crypto.subtle.sign("HMAC", ivSigningKey, ivInput));
   const iv = fullIv.slice(0, 12); // 96-bit IV required by AES-GCM
   const ivBase64 = Buffer.from(iv).toString("base64url");
-
 
   // 7. Encrypt the query string using AES-GCM
   const ciphertext = await crypto.subtle.encrypt(
@@ -166,18 +168,18 @@ async function getEncryptedUrl(fileUrl, encryptFilePath, ttlSeconds = 600, ttlIn
   );
   const ciphertextBase64 = Buffer.from(ciphertext).toString("base64url");
 
-
   // 8. Return the final Encrypted URL using the `enc` parameter
   const enc = `enc=1.${apiKeyId}.${ivBase64}.${ciphertextBase64}`;
   return `${finalBaseUrl}?${enc}`;
 }
 
-
 // Returns: "https://upcdn.io/W142hJk/image/?enc=..."
 console.log(
-  await getEncryptedUrl("https://upcdn.io/W142hJk/image/example.jpg?w=800&h=600", true)
+  await getEncryptedUrl("https://upcdn.io/W142hJk/image/launch.jpg?w=800&h=600", true)
 );
 ```
+
+<a id="security-and-performance"></a>
 
 ## Security and performance
 
@@ -197,6 +199,8 @@ console.log(
 
   - Deterministic IVs and rounded expiration times help improve CDN cache hits by ensuring URLs for the same resource, generated at a similar time, are identical. This is achieved by aligning their expiration times. The JavaScript implementation above handles expiration rounding using the `ttlIncrementSize` parameter.
   - All Encrypted URLs that reference the same transformed resource share the same [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) entry. In other words, the permanent cache does not vary based on the `enc` or `exp` parameters.
+
+<a id="see-also"></a>
 
 ## See also
 

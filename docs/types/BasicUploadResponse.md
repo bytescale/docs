@@ -4,6 +4,8 @@
 
 Response body for [BasicUpload](https://www.bytescale.com/docs/upload-api/BasicUpload.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Response body for [BasicUpload](https://www.bytescale.com/docs/upload-api/BasicU
   "fileUrl": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -26,7 +30,11 @@ Response body for [BasicUpload](https://www.bytescale.com/docs/upload-api/BasicU
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -34,13 +42,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="etag"></a>
 
 ### etag Required
 
@@ -53,6 +63,8 @@ The file's ETag, short for "entity tag", reflects the file's version and changes
 *Min Length:* 1
 
 *Max Length:* 255
+
+<a id="filePath"></a>
 
 ### filePath Required
 
@@ -70,6 +82,8 @@ This value always begins with a `/`.
 
 *Max Length:* 512
 
+<a id="fileUrl"></a>
+
 ### fileUrl Required
 
 The file's raw URL (i.e. with no file transformations applied).
@@ -81,6 +95,8 @@ The file's raw URL (i.e. with no file transformations applied).
 *Min Length:* 1
 
 *Max Length:* 255
+
+<a id="usages"></a>
 
 ## Used by
 

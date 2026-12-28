@@ -4,6 +4,8 @@
 
 Upload, transform, optimize, and serve files from any S3-compatible storage service with Bytescale.
 
+<a id="benefits"></a>
+
 ## Benefits
 
 Own and manage the bucket your files are stored in.
@@ -12,21 +14,25 @@ No storage charge for files stored in your bucket. \*
 
 > \*
 >
-> You’ll still be charged the full price of your Bytescale Plan, which includes built-in storage and an upload request quota. Storage in your bucket can grow without limit and won’t incur extra charges from Bytescale. Uploads to external buckets using the Bytescale API count toward your upload request quota. Data transferred from Bytescale to external buckets counts as egress traffic. Enterprise Plans may use different bandwidth rates for egress to external storage vs. CDN delivery—please [contact support](https://www.bytescale.com/support) for details.
+> You’ll still be charged the full price of your Bytescale Plan, which includes built-in storage and an upload request quota. Storage in your bucket can grow without limit and won’t incur extra charges from Bytescale. Uploads to external buckets using the Bytescale API count toward your upload request quota. Data transferred from Bytescale to external buckets counts as egress traffic. Business Plans may use different bandwidth rates for egress to external storage vs. CDN delivery—please [contact sales](https://www.bytescale.com/contact-sales) for details.
+
+<a id="limitations"></a>
 
 ## Limitations
 
 Please note the following when using external storage:
 
 - Storage usage for your bucket is not reported in the Bytescale Dashboard.
-- Requests to transform files from external storage may incur additional latency due to internal download operations:
+- Transformations from external storage can take longer when Bytescale needs to fetch the source file.
 
-  - Video and audio transformations **incur ~1 second of extra latency** per 75MB of input file size when using external storage.\*
-  - Image transformations **incur no extra latency**: the performance is the same as using [Bytescale's Built-in Storage](https://www.bytescale.com/docs/storage/sources/built-in.md).
+  - **Image transformations can be much faster with built-in storage.** Bytescale fetches source images more quickly from [its built-in storage](https://www.bytescale.com/docs/storage/sources/built-in.md). The difference is greatest when the external origin is far from Bytescale's image processing region.\*
+  - Video and audio transformations **incur at least 1 second of extra latency** per 75MB of input file size when using external storage (subject to latency between the external data store and Bytescale's infrastructure).\*
 
 > \*
 >
-> Applies to the first request only: once the result is [cached](https://www.bytescale.com/docs/cdn/permanent-cache.md) all subsequent requests to the same URL will return near-instantly.
+> This extra latency applies when Bytescale needs to generate a transformation. A [cached result](https://www.bytescale.com/docs/cdn/permanent-cache.md) can be served without fetching the source file again.
+
+<a id="get-started"></a>
 
 ## Instructions
 
@@ -55,14 +61,16 @@ For reference, the "Storage Settings" section of the "Folder Settings" page is s
 
 ![Configuring a Generic S3 bucket](https://assets.bytescale.com/website/bfc53bbaee70511354c164d050170182.webp)
 
+<a id="next-steps"></a>
+
 ## Next steps
 
 These pages may also be helpful:
 
 [File Uploading Read the docs](https://www.bytescale.com/docs.md)
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)

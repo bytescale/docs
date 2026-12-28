@@ -2,9 +2,13 @@
 
 Section of: [Bytescale JavaScript SDK (Node.js)](https://www.bytescale.com/docs/sdks/node-js.md)
 
+<a id="auth"></a>
+
 ## Authentication
 
 The Bytescale JavaScript SDK requires a Bytescale API key, and optionally a JWT:
+
+<a id="api-keys"></a>
 
 ### API keys
 
@@ -13,9 +17,11 @@ You must always provide a valid `apiKey` to the Bytescale JavaScript SDK.
 With API key auth, the requester has access to the resources [configured in the API key's permissions](https://www.bytescale.com/docs/auth/api-keys.md).
 
 - **Secret API keys:** can perform all API operations (see the [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md)).
-- **Public API keys:** can perform file uploads and file downloads only. File overwrites, file deletes, and all other destructive operations cannot be performed using public API keys.
+- **Public API keys:** allow uploads by default. You can configure download access in the API key's permissions. File overwrites, file deletes, and other destructive operations require a JWT that grants those permissions.
 
 You must always use **public API keys** (e.g. `public_***`) in your client-side code.
+
+<a id="jwts"></a>
 
 ### JWTs (Optional)
 
@@ -23,4 +29,4 @@ When using **public API keys** you can optionally pass a **JWT** to extend the r
 
 JWTs are [issued by your application](https://www.bytescale.com/docs/auth/generating-jwts.md) and are verified by Bytescale using a public key certificate.
 
-> To use JWTs, please use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript#AuthManager)
+> To use JWTs, please use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript.md#AuthManager)

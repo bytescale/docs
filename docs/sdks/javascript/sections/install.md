@@ -2,16 +2,18 @@
 
 Section of: [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md)
 
+<a id="install"></a>
+
 ## Install
 
 To install via NPM:
 
-```
+```bash
 npm install @bytescale/sdk
 ```
 
 To install via a script tag:
 
-```
+```html
 <script src="https://js.bytescale.com/sdk/v3"></script>
 ```

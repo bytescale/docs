@@ -2,6 +2,8 @@
 
 # AzureReadOnlyStorage
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +20,8 @@
   "useAbsolutePaths": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -36,7 +40,11 @@
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="azureStorage-accountName"></a>
 
 ### azureStorage.accountName Required
 
@@ -50,6 +58,8 @@
 
 *Max Length:* 24
 
+<a id="azureStorage-blobNamePrefix"></a>
+
 ### azureStorage.blobNamePrefix Required
 
 [Azure Storage](https://www.bytescale.com/docs/storage/sources/azure-storage.md) BLOB name prefix.
@@ -61,6 +71,8 @@
 *Min Length:* 0
 
 *Max Length:* 1024
+
+<a id="azureStorage-containerName"></a>
 
 ### azureStorage.containerName Required
 
@@ -74,6 +86,8 @@
 
 *Max Length:* 63
 
+<a id="credentials-sasToken"></a>
+
 ### credentials.sasToken Required
 
 Query string without the leading "?" character.
@@ -86,15 +100,21 @@ Query string without the leading "?" character.
 
 *Max Length:* 1000
 
+<a id="type"></a>
+
 ### type Required
 
 *Type:* String
 
 *Value:* `"AzureReadOnly"`
 
+<a id="useAbsolutePaths"></a>
+
 ### useAbsolutePaths Required
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

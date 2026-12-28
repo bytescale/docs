@@ -4,6 +4,8 @@
 
 Configure Okta as a SAML IdP for Bytescale.
 
+<a id="configure-the-saml-app"></a>
+
 ## Configure the SAML app
 
 1. In Okta Admin Console, create a new App Integration.
@@ -25,6 +27,8 @@ Configure Okta as a SAML IdP for Bytescale.
 11. Verify each email domain by clicking it in the SSO IdP table.
 
     > Bytescale will not use your IdP until the domain is verified, and it will check the domain for up to 72 hours.
+
+<a id="other-sso-guides"></a>
 
 ## Other SSO guides
 

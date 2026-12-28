@@ -4,6 +4,8 @@
 
 Response body from an API endpoint that performs work asynchronously (i.e. does not complete the work immediately).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,6 +17,8 @@ Response body from an API endpoint that performs work asynchronously (i.e. does 
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -22,11 +26,15 @@ Response body from an API endpoint that performs work asynchronously (i.e. does 
   "jobDocs": "https://www.bytescale.com/docs/job-api/GetJob",
   "jobId": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
   "jobType": "ExampleJob",
-  "jobUrl": "https://api.bytescale.com/v2/accounts/ACCOUNT_ID/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV"
+  "jobUrl": "https://api.bytescale.com/v2/accounts/{accountId}/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV"
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="jobDocs"></a>
 
 ### jobDocs Required
 
@@ -35,6 +43,8 @@ Link to the documentation that describes how to get a job's status from its job 
 *Type:* String
 
 *Value:* `"https://www.bytescale.com/docs/job-api/GetJob"`
+
+<a id="jobId"></a>
 
 ### jobId Required
 
@@ -46,6 +56,8 @@ Unique ID for the job.
 
 *Length:* 26
 
+<a id="jobType"></a>
+
 ### jobType Required
 
 Type of the job.
@@ -56,6 +68,8 @@ Type of the job.
 
 *Allowed Values:* `"AntivirusJob"`, `"CopyFileBatchJob"`, `"CopyFolderBatchJob"`, `"DeleteFileBatchJob"`, `"DeleteFolderBatchJob"`, `"ProcessAudioJob"`, `"ProcessImageJob"`, `"ProcessVideoJob"`, `"ResetCacheJob"`
 
+<a id="jobUrl"></a>
+
 ### jobUrl Required
 
 URL for the job's status.
@@ -64,13 +78,15 @@ You can `GET` this URL to retrieve the job's status.
 
 You must authorize your `GET` request with a `secret_*` API key when accessing the URL.
 
-*Example:* `"https://api.bytescale.com/v2/accounts/ACCOUNT_ID/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV"`
+*Example:* `"https://api.bytescale.com/v2/accounts/{accountId}/jobs/ExampleJob/01ARZ3NDEKTSV4RRFFQ69G5FAV"`
 
 *Type:* String
 
 *Min Length:* 1
 
 *Max Length:* 255
+
+<a id="usages"></a>
 
 ## Used by
 

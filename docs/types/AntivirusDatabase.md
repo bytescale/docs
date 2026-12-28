@@ -4,6 +4,8 @@
 
 The virus definition database that was used in the virus scan operation.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ The virus definition database that was used in the virus scan operation.
   "databaseLastUpdated": Object
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -24,7 +28,11 @@ The virus definition database that was used in the virus scan operation.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="databaseAge"></a>
 
 ### databaseAge Required
 
@@ -42,13 +50,19 @@ This field is intended to be a human-readable field for debugging purposes only 
 
 *Max Length:* 40
 
+<a id="databaseLastChecked"></a>
+
 ### databaseLastChecked Required
 
 The last time the virus database was checked for updates with the central virus database authority (in epoch milliseconds).
 
+<a id="databaseLastUpdated"></a>
+
 ### databaseLastUpdated Required
 
 The last time the virus database received new or updated virus definitions from the central virus database authority (in epoch milliseconds).
+
+<a id="usages"></a>
 
 ## Used by
 

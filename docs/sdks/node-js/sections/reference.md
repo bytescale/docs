@@ -2,7 +2,11 @@
 
 Section of: [Bytescale JavaScript SDK (Node.js)](https://www.bytescale.com/docs/sdks/node-js.md)
 
+<a id="reference"></a>
+
 ## API Reference
+
+<a id="AuthManager"></a>
 
 ### AuthManager
 
@@ -17,6 +21,8 @@ Instructions:
 3. The Bytescale SDK will authenticate all subsequent requests to the Bytescale API and CDN using JWTs.
 
 > To learn more about private files, authentication, and JWTs, please see: [Authentication »](https://www.bytescale.com/docs/auth.md)
+
+<a id="BeginAuthSession"></a>
 
 #### beginAuthSession
 
@@ -66,9 +72,7 @@ Example
 ```javascript
 import * as Bytescale from "@bytescale/sdk";
 
-
 async function onSignIn() {
-
 
   // The URL for your auth API endpoint.
   // - For help implementing your auth API endpoint, see: https://www.bytescale.com/docs/auth/generating-jwts
@@ -81,12 +85,10 @@ async function onSignIn() {
   // - The JWT must not be wrapped with "".
   const authUrl = "https://your-web-app/your-auth-url";
 
-
   // Headers required by your auth API endpoint (e.g. 'authorization' header).
   const authHeaders = () => Promise.resolve({
     authorization: "some auth token"
   });
-
 
   // Wait for authentication to complete:
   await Bytescale.AuthManager.beginAuthSession({
@@ -102,16 +104,16 @@ async function onSignIn() {
   });
 }
 
-
 // Call this after your user signs in:
 await onSignIn();
-
 
 // After the 'onSignIn' promise completes:
 // - You can start referencing private files in <img> elements, etc.
 // - You can start performing other operations permitted by the JWT in your client-side code.
 //   (e.g. file deletions, file uploads to specific folders, etc.)
 ```
+
+<a id="EndAuthSession"></a>
 
 #### endAuthSession
 
@@ -126,6 +128,8 @@ function endAuthSession(): Promise<void>
 Parameters
 
 This method takes no parameters.
+
+<a id="IsAuthSessionActive"></a>
 
 #### isAuthSessionActive
 
@@ -149,6 +153,8 @@ Result
 
 Returns a `boolean` value.
 
+<a id="IsAuthSessionReady"></a>
+
 #### isAuthSessionReady
 
 Checks if an authenticated Bytescale API and Bytescale CDN session is active and ready to authenticate HTTP requests.
@@ -171,9 +177,13 @@ Result
 
 Returns a `boolean` value.
 
+<a id="UploadManager"></a>
+
 ### UploadManager
 
 Use the `UploadManager` to upload files, strings, BLOBs, buffers, and streams to Bytescale.
+
+<a id="Upload"></a>
 
 #### upload
 
@@ -229,12 +239,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const uploadManager = new Bytescale.UploadManager({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 uploadManager
   .upload({
@@ -246,11 +254,15 @@ uploadManager
   );
 ```
 
+<a id="UploadApi"></a>
+
 ### UploadApi
 
 Client methods for the [Upload API](https://www.bytescale.com/docs/upload-api.md).
 
-> Use the [UploadManager](https://www.bytescale.com/docs/sdks/node-js#UploadManager) instead of calling these methods directly.
+> Use the [UploadManager](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#UploadManager) instead of calling these methods directly.
+
+<a id="UploadFromUrl"></a>
 
 #### uploadFromUrl
 
@@ -292,12 +304,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const uploadApi = new Bytescale.UploadApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 uploadApi
   .uploadFromUrl({
@@ -311,6 +321,8 @@ uploadApi
     error => console.error(error)
   );
 ```
+
+<a id="BeginMultipartUpload"></a>
 
 #### beginMultipartUpload
 
@@ -354,12 +366,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const uploadApi = new Bytescale.UploadApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 uploadApi
   .beginMultipartUpload({
@@ -373,6 +383,8 @@ uploadApi
     error => console.error(error)
   );
 ```
+
+<a id="CompleteUploadPart"></a>
 
 #### completeUploadPart
 
@@ -413,12 +425,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const uploadApi = new Bytescale.UploadApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 uploadApi
   .completeUploadPart({
@@ -434,6 +444,8 @@ uploadApi
     error => console.error(error)
   );
 ```
+
+<a id="GetUploadPart"></a>
 
 #### getUploadPart
 
@@ -476,12 +488,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const uploadApi = new Bytescale.UploadApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 uploadApi
   .getUploadPart({
@@ -494,6 +504,8 @@ uploadApi
     error => console.error(error)
   );
 ```
+
+<a id="ListUploadParts"></a>
 
 #### listUploadParts
 
@@ -534,12 +546,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const uploadApi = new Bytescale.UploadApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 uploadApi
   .listUploadParts({
@@ -552,9 +562,13 @@ uploadApi
   );
 ```
 
+<a id="FileApi"></a>
+
 ### FileApi
 
 Client methods for the [File API](https://www.bytescale.com/docs/file-api.md).
+
+<a id="DownloadFile"></a>
 
 #### downloadFile
 
@@ -574,6 +588,7 @@ Parameters
   "cache": Boolean,
   "cache-ttl": Number,
   "cache-ttl-404": Number,
+  "download-name": String,
   "enc": String,
   "exp": Object,
   "filePath": String,
@@ -605,12 +620,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .downloadFile({
@@ -622,6 +635,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="ProcessFile"></a>
 
 #### processFile
 
@@ -645,6 +660,7 @@ Parameters
   "cache-perm": String,
   "cache-ttl": Number,
   "cache-ttl-404": Number,
+  "download-name": String,
   "enc": String,
   "exp": Object,
   "filePath": String,
@@ -677,12 +693,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .processFile({
@@ -695,6 +709,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="ProcessFileAndSave"></a>
 
 #### processFileAndSave
 
@@ -734,12 +750,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .processFileAndSave({
@@ -755,6 +769,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="GetFileDetails"></a>
 
 #### getFileDetails
 
@@ -802,12 +818,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .getFileDetails({
@@ -819,6 +833,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="CopyFile"></a>
 
 #### copyFile
 
@@ -845,7 +861,7 @@ Result
 
 ```json
 {
-  "status": String
+  "status": Object
 }
 ```
 
@@ -857,12 +873,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .copyFile({
@@ -877,6 +891,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="CopyFileBatch"></a>
 
 #### copyFileBatch
 
@@ -918,12 +934,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .copyFileBatch({
@@ -942,6 +956,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="DeleteFile"></a>
 
 #### deleteFile
 
@@ -972,12 +988,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .deleteFile({
@@ -989,6 +1003,8 @@ fileApi
     error => console.error(error)
   );
 ```
+
+<a id="DeleteFileBatch"></a>
 
 #### deleteFileBatch
 
@@ -1032,12 +1048,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const fileApi = new Bytescale.FileApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 fileApi
   .deleteFileBatch({
@@ -1054,9 +1068,13 @@ fileApi
   );
 ```
 
+<a id="FolderApi"></a>
+
 ### FolderApi
 
 Client methods for the [Folder API](https://www.bytescale.com/docs/folder-api.md).
+
+<a id="PutFolder"></a>
 
 #### putFolder
 
@@ -1105,12 +1123,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .putFolder({
@@ -1124,6 +1140,8 @@ folderApi
     error => console.error(error)
   );
 ```
+
+<a id="GetFolderDetails"></a>
 
 #### getFolderDetails
 
@@ -1170,12 +1188,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .getFolderDetails({
@@ -1187,6 +1203,8 @@ folderApi
     error => console.error(error)
   );
 ```
+
+<a id="ListFolder"></a>
 
 #### listFolder
 
@@ -1240,12 +1258,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .listFolder({
@@ -1258,11 +1274,13 @@ folderApi
   );
 ```
 
+<a id="CopyFolder"></a>
+
 #### copyFolder
 
 Copies a folder asynchronously.
 
-You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js#ListFolder) to preview the operation using the `dryRun` parameter.
+You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#ListFolder) to preview the operation using the `dryRun` parameter.
 
 Signature
 
@@ -1300,12 +1318,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .copyFolder({
@@ -1322,11 +1338,13 @@ folderApi
   );
 ```
 
+<a id="CopyFolderBatch"></a>
+
 #### copyFolderBatch
 
 Copies multiple folders asynchronously.
 
-You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js#ListFolder) to preview the operation using the `dryRun` parameter.
+You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#ListFolder) to preview the operation using the `dryRun` parameter.
 
 Signature
 
@@ -1364,12 +1382,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .copyFolderBatch({
@@ -1390,13 +1406,17 @@ folderApi
   );
 ```
 
+<a id="DeleteFolder"></a>
+
 #### deleteFolder
 
 Deletes a folder asynchronously.
 
-You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js#ListFolder) to preview the operation using the `dryRun` parameter.
+You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#ListFolder) to preview the operation using the `dryRun` parameter.
 
 **External storage:** external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.
+
+**Fallbacks and mounts:** deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.
 
 Requires a `secret_*` API key. Alternatively, you can use a `public_*` API key and [JWT-based auth](https://www.bytescale.com/docs/auth.md).
 
@@ -1436,12 +1456,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .deleteFolder({
@@ -1456,13 +1474,17 @@ folderApi
   );
 ```
 
+<a id="DeleteFolderBatch"></a>
+
 #### deleteFolderBatch
 
 Deletes multiple folders asynchronously.
 
-You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js#ListFolder) to preview the operation using the `dryRun` parameter.
+You can use [ListFolder](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#ListFolder) to preview the operation using the `dryRun` parameter.
 
 **External storage:** external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.
+
+**Fallbacks and mounts:** deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.
 
 Requires a `secret_*` API key. Alternatively, you can use a `public_*` API key and [JWT-based auth](https://www.bytescale.com/docs/auth.md).
 
@@ -1502,12 +1524,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const folderApi = new Bytescale.FolderApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 folderApi
   .deleteFolderBatch({
@@ -1526,9 +1546,13 @@ folderApi
   );
 ```
 
+<a id="JobApi"></a>
+
 ### JobApi
 
 Client methods for the [Job API](https://www.bytescale.com/docs/job-api.md).
+
+<a id="GetJob"></a>
 
 #### getJob
 
@@ -1584,12 +1608,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const jobApi = new Bytescale.JobApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 jobApi
   .getJob({
@@ -1602,6 +1624,8 @@ jobApi
     error => console.error(error)
   );
 ```
+
+<a id="ListRecentJobs"></a>
 
 #### listRecentJobs
 
@@ -1642,12 +1666,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const jobApi = new Bytescale.JobApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 jobApi
   .listRecentJobs({
@@ -1661,6 +1683,8 @@ jobApi
     error => console.error(error)
   );
 ```
+
+<a id="CancelJob"></a>
 
 #### cancelJob
 
@@ -1692,12 +1716,10 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const jobApi = new Bytescale.JobApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 jobApi
   .cancelJob({
@@ -1711,105 +1733,19 @@ jobApi
   );
 ```
 
+<a id="CacheApi"></a>
+
 ### CacheApi
 
 Client methods for the [Cache API](https://www.bytescale.com/docs/cache-api.md).
 
-#### resetCache
-
-Resets the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md) cache for a specific path, path prefix, or for your entire account.
-
-You can choose to reset the [edge cache](https://www.bytescale.com/docs/cdn/edge-cache.md), or [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md), or both caches.
-
-**Warning:** Resetting the [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) (by setting `resetPermanentCache: true`) may lead to a significant increase in processing time if numerous file transformations need to be re-performed upon their next request.
-
-**Recommended:** Prevent cache resets by adding a `?v=<etag>` querystring parameter to your URLs. This ensures your URLs change when your files change, eliminating the need for cache resets. The `etag` field is returned by [GetFileDetails](https://www.bytescale.com/docs/sdks/node-js#GetFileDetails) and all upload operations, and can be saved to your database.
-
-**Example patterns:**
-
-- `"/raw/example.jpg"`
-
-- `"/image/example.jpg?w=800"`
-
-- `"/image/customers/abc*"` (all paths starting with `/image/customers/abc`)
-
-To restrict a prefix to a folder, append `*` after the final slash of the folder path (e.g. `/image/customers/abc/`).
-
-To reset the entire account, append `*` to `/`.
-
-Use the URL-encoded path without the account ID, for example `/image/My%20Photos/photo.jpg?w=800`.
-
-Keep the query string intact. Encode a literal question mark in a filename as `%3F`, a percent sign as `%25`, and an asterisk as `%2A`.
-
-Only a final asterisk acts as a wildcard. Use `/image/My%20Photos/photo.jpg*` to include query variants and other paths starting with this name.
-
-Edge resets do not support paths containing `~`. For a filename containing a literal asterisk, use an enclosing prefix when resetting the edge, or use `%2A` for a permanent-only path.
-
-The [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) matches stored transformation keys. Delivery-only parameters such as `download` and `cache-ttl` do not narrow that scope. A prefix with no effective transformation query can also match sibling filenames.
-
-Signature
-
-```typescript
-function resetCache(params: ResetCacheParams): Promise<AsyncResponse>
-```
-
-Parameters
-
-```json
-{
-  "accountId": String,
-  "resetCacheRequest": ResetCacheRequest
-}
-```
-
-See details: [`ResetCacheParams`](https://www.bytescale.com/docs/types/ResetCacheParams.md)
-
-Result
-
-```json
-{
-  "jobDocs": String,
-  "jobId": String,
-  "jobType": String,
-  "jobUrl": String
-}
-```
-
-See details: [`AsyncResponse`](https://www.bytescale.com/docs/types/AsyncResponse.md)
-
-Example
-
-```typescript
-import * as Bytescale from "@bytescale/sdk";
-import nodeFetch from "node-fetch";
-
-
-const cacheApi = new Bytescale.CacheApi({
-  fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
-  apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
-});
-
-
-cacheApi
-  .resetCache({
-    "accountId": "YOUR_ACCOUNT_ID",
-    "resetCacheRequest": {
-      "pattern": "/raw/example.jpg",
-      "resetEdgeCache": true,
-      "resetPermanentCache": true
-    }
-  })
-  .then(
-    result => console.log(result),
-    error => console.error(error)
-  );
-```
+<a id="ListPermanentCache"></a>
 
 #### listPermanentCache
 
 Lists files stored in the [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md).
 
-The `pattern` matches the same files as a [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) reset with [ResetCache](https://www.bytescale.com/docs/sdks/node-js#ResetCache).
+The `pattern` matches the same files as a [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) reset with [ResetCache](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#ResetCache).
 
 Use an encoded CDN path like `/image/My%20Photos/photo.jpg?w=800`. Append `*` to `/image/My%20Photos/` for that folder or to `/` for the entire account.
 
@@ -1855,18 +1791,104 @@ Example
 import * as Bytescale from "@bytescale/sdk";
 import nodeFetch from "node-fetch";
 
-
 const cacheApi = new Bytescale.CacheApi({
   fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
   apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
 });
-
 
 cacheApi
   .listPermanentCache({
     "accountId": "YOUR_ACCOUNT_ID",
     "listPermanentCacheRequest": {
       "pattern": "/raw/example.jpg"
+    }
+  })
+  .then(
+    result => console.log(result),
+    error => console.error(error)
+  );
+```
+
+<a id="ResetCache"></a>
+
+#### resetCache
+
+Resets the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md) cache for a specific path, path prefix, or for your entire account.
+
+You can choose to reset the [edge cache](https://www.bytescale.com/docs/cdn/edge-cache.md), or [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md), or both caches.
+
+**Warning:** Resetting the [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) (by setting `resetPermanentCache: true`) may lead to a significant increase in processing time if numerous file transformations need to be re-performed upon their next request.
+
+**Recommended:** Prevent cache resets by adding a `?v=<etag>` querystring parameter to your URLs. This ensures your URLs change when your files change, eliminating the need for cache resets. The `etag` field is returned by [GetFileDetails](https://www.bytescale.com/docs/sdks/node-js/sections/reference.md#GetFileDetails) and all upload operations, and can be saved to your database.
+
+**Example patterns:**
+
+- `"/raw/example.jpg"`
+
+- `"/image/example.jpg?w=800"`
+
+- `"/image/customers/abc*"` (all paths starting with `/image/customers/abc`)
+
+To restrict a prefix to a folder, append `*` after the final slash of the folder path (e.g. `/image/customers/abc/`).
+
+To reset the entire account, append `*` to `/`.
+
+Use the URL-encoded path without the account ID, for example `/image/My%20Photos/photo.jpg?w=800`.
+
+Keep the query string intact. Encode a literal question mark in a filename as `%3F`, a percent sign as `%25`, and an asterisk as `%2A`.
+
+Only a final asterisk acts as a wildcard. Use `/image/My%20Photos/photo.jpg*` to include query variants and other paths starting with this name.
+
+Edge resets do not support paths containing `~`.
+
+Signature
+
+```typescript
+function resetCache(params: ResetCacheParams): Promise<AsyncResponse>
+```
+
+Parameters
+
+```json
+{
+  "accountId": String,
+  "resetCacheRequest": ResetCacheRequest
+}
+```
+
+See details: [`ResetCacheParams`](https://www.bytescale.com/docs/types/ResetCacheParams.md)
+
+Result
+
+```json
+{
+  "jobDocs": String,
+  "jobId": String,
+  "jobType": String,
+  "jobUrl": String
+}
+```
+
+See details: [`AsyncResponse`](https://www.bytescale.com/docs/types/AsyncResponse.md)
+
+Example
+
+```typescript
+import * as Bytescale from "@bytescale/sdk";
+import nodeFetch from "node-fetch";
+
+const cacheApi = new Bytescale.CacheApi({
+  fetchApi: nodeFetch, // import nodeFetch from "node-fetch"; // Only required for Node.js. TypeScript: 'nodeFetch as any' may be necessary.
+  apiKey: "YOUR_API_KEY" // e.g. "secret_xxxxx"
+});
+
+cacheApi
+  .resetCache({
+    "accountId": "YOUR_ACCOUNT_ID",
+    "resetCacheRequest": {
+      "pattern": "/raw/example.jpg",
+      "resetEdgeCache": true,
+      "resetPermanentCache": true
     }
   })
   .then(

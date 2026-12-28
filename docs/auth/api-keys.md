@@ -4,6 +4,8 @@
 
 Bytescale API keys can be configured with different permissions, upload locations, and tags.
 
+<a id="api-key-types"></a>
+
 ## API key types
 
 Bytescale supports **two types** of API key:
@@ -15,15 +17,17 @@ Bytescale supports **two types** of API key:
 - Public API keys (`public_xxxxx`):
 
   - Public API keys are designed for your frontend code.
-  - Public API keys can only perform file uploads and file downloads. File overwrites, file deletes, and all other destructive operations cannot be performed using public API keys, unless [accompanied by a JWT](https://www.bytescale.com/docs/auth#jwt-with-api-key) that includes these permissions.
+  - New public API keys allow uploads by default. You can also configure them to allow downloads. File overwrites, file deletes, and other destructive operations require the public API key to be [accompanied by a JWT](https://www.bytescale.com/docs/auth.md#jwt-with-api-key) that includes these permissions.
   - **To mitigate public API key theft:** configure origin whitelists and upload rate limits in the Bytescale Dashboard.
-  - **To prevent public API key theft:** use [public API keys with JWTs](https://www.bytescale.com/docs/auth#jwt-with-api-key) and enable "require JWT" in the API key's settings page.
+  - **To prevent public API key theft:** use [public API keys with JWTs](https://www.bytescale.com/docs/auth.md#jwt-with-api-key) and enable "require JWT" in the API key's settings page.
+
+<a id="configuring-api-key-permissions"></a>
 
 ## Configuring API key permissions
 
 To configure a Bytescale API key:
 
-1. Navigate to: [https://www.bytescale.com/dashboard/security/api_keys](https://www.bytescale.com/dashboard/security/api_keys)
+1. Open the API keys page in the [Bytescale Dashboard](https://www.bytescale.com/dashboard/security/api_keys).
 2. Find and edit your API key:
 
    ![Edit your API key](https://assets.bytescale.com/website/1dd9b1cba4b90e2b5efe52234777a5ac.webp)

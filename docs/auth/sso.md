@@ -4,7 +4,9 @@
 
 Set up SAML-based SSO for the Bytescale Dashboard using your identity provider.
 
-> Single Sign-On (SSO) is an Enterprise Plan feature. Please [contact support](https://www.bytescale.com/support) for more information.
+> Single Sign-On (SSO) is a Business Plan feature. Please [contact sales](https://www.bytescale.com/contact-sales) for more information.
+
+<a id="before-you-start"></a>
 
 ## Before you start
 
@@ -28,9 +30,11 @@ Set up SAML-based SSO for the Bytescale Dashboard using your identity provider.
 
   > If using a user ID isn’t possible, you may use the user’s email address instead—but be aware that if the email address changes, Bytescale will treat the user as a new user, and you will need to re-invite them to your Bytescale Account.
 
+<a id="create-the-bytescale-sso-configuration"></a>
+
 ## Create the Bytescale SSO configuration
 
-1. Open the Bytescale Dashboard SSO page: [https://www.bytescale.com/dashboard/security/sso](https://www.bytescale.com/dashboard/security/sso)
+1. Open the SSO page in the [Bytescale Dashboard](https://www.bytescale.com/dashboard/security/sso).
 2. Click "Add Identity Provider".
 3. Enter a display name and the email domains that should use this IdP.
 4. In your IdP, set the ACS URL and Entity ID using the values shown in the Bytescale SSO modal.
@@ -41,6 +45,8 @@ Set up SAML-based SSO for the Bytescale Dashboard using your identity provider.
 9. Verify each email domain by clicking it in the SSO IdP table.
 
    > Bytescale will not use your IdP until the domain is verified, and it will check the domain for up to 72 hours.
+
+<a id="provider-setup-guides"></a>
 
 ## Provider setup guides
 

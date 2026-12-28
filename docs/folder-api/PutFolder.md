@@ -2,7 +2,7 @@
 
 # PutFolder
 
-Creates or updates the folder specified by the [`folderPath`](https://www.bytescale.com/docs/types/PutFolderRequest#folderPath).
+Creates or updates the folder specified by the [`folderPath`](https://www.bytescale.com/docs/types/PutFolderRequest.md#folderPath).
 
 If the folder's ancestors do not exist, they will be created automatically (with empty [`FolderSettings`](https://www.bytescale.com/docs/types/FolderSettings.md)).
 
@@ -48,7 +48,6 @@ async function putFolder(params) {
     throw new Error(`Bytescale API Error: ${JSON.stringify(result)}`);
   return result;
 }
-
 
 putFolder({
   accountId: "YOUR_ACCOUNT_ID",
@@ -96,15 +95,23 @@ Response (200)
 }
 ```
 
+<a id="request-body"></a>
+
 ## Request Body
 
 [See full details](https://www.bytescale.com/docs/types/PutFolderRequest.md)
+
+<a id="response-body"></a>
 
 ## Response Body
 
 [See full details](https://www.bytescale.com/docs/types/FolderDetails.md)
 
+<a id="path-params"></a>
+
 ## URL Path Parameters
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -112,7 +119,7 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
@@ -120,7 +127,11 @@ This is visible on the settings page:
 
 *Length:* 7
 
+<a id="request-headers"></a>
+
 ## Request Headers
+
+<a id="Authorization"></a>
 
 ### Authorization Required
 
@@ -132,11 +143,13 @@ Add **one** of these `Authorization` header values to your request:
 
 For advanced options, please see:
 
-[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+[Authentication](https://www.bytescale.com/docs/auth.md)
 
 **Note:** this endpoint requires a `secret_*` API key.
 
 *Type:* String
+
+<a id="Content-Type"></a>
 
 ### Content-Type Required
 

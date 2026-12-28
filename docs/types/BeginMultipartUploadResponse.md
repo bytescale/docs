@@ -4,6 +4,8 @@
 
 Response body for [BeginMultipartUpload](https://www.bytescale.com/docs/upload-api/BeginMultipartUpload.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,6 +18,8 @@ Response body for [BeginMultipartUpload](https://www.bytescale.com/docs/upload-a
   }
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -56,13 +60,19 @@ Response body for [BeginMultipartUpload](https://www.bytescale.com/docs/upload-a
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="file"></a>
 
 ### file Required
 
 Details of the file being uploaded, including its file metadata, file tags, original file name, and MIME type.
 
 *Type:* [`FileDetails`](https://www.bytescale.com/docs/types/FileDetails.md)
+
+<a id="uploadId"></a>
 
 ### uploadId Required
 
@@ -74,6 +84,8 @@ A unique ID for the [multipart file upload](https://www.bytescale.com/docs/multi
 
 *Length:* 16
 
+<a id="uploadParts-count"></a>
+
 ### uploadParts.count Required
 
 The number of parts the file will be uploaded with.
@@ -84,11 +96,15 @@ The number of parts the file will be uploaded with.
 
 *Minimum:* `1`
 
+<a id="uploadParts-first"></a>
+
 ### uploadParts.first Required
 
 Represents the first part of a file to be uploaded as part of the [multipart file upload](https://www.bytescale.com/docs/multipart-file-uploads.md).
 
 *Type:* [`UploadPart`](https://www.bytescale.com/docs/types/UploadPart.md)
+
+<a id="usages"></a>
 
 ## Used by
 

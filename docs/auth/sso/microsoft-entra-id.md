@@ -4,6 +4,8 @@
 
 Configure Microsoft Entra ID (formerly Azure AD) as a SAML IdP for Bytescale.
 
+<a id="configure-the-enterprise-application"></a>
+
 ## Configure the enterprise application
 
 1. In Azure Portal, open Microsoft Entra ID → Enterprise applications.
@@ -25,6 +27,8 @@ Configure Microsoft Entra ID (formerly Azure AD) as a SAML IdP for Bytescale.
 9. Verify each email domain by clicking it in the SSO IdP table.
 
    > Bytescale will not use your IdP until the domain is verified, and it will check the domain for up to 72 hours.
+
+<a id="other-sso-guides"></a>
 
 ## Other SSO guides
 

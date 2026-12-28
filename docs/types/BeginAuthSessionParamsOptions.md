@@ -4,6 +4,8 @@
 
 Optional parameters for the [`BeginAuthSessionParams`](https://www.bytescale.com/docs/types/BeginAuthSessionParams.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Optional parameters for the [`BeginAuthSessionParams`](https://www.bytescale.com
   "cdnUrl": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,7 +24,11 @@ Optional parameters for the [`BeginAuthSessionParams`](https://www.bytescale.com
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="cdnUrl"></a>
 
 ### cdnUrl Optional
 
@@ -33,6 +41,8 @@ The base URL for the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md). Onl
 *Min Length:* 1
 
 *Max Length:* 255
+
+<a id="usages"></a>
 
 ## Used by
 

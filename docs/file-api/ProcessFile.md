@@ -17,13 +17,13 @@ To process files and download the transformed results:
 For example, given the original image:
 
 ```
-https://upcdn.io/W142hJk/raw/example.jpg
+https://upcdn.io/W142hJk/raw/launch.jpg
 ```
 
 To process this image with the [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md):
 
 ```
-https://upcdn.io/W142hJk/image/example.jpg?w=800&h=600&fit=crop&tint=377DFF
+https://upcdn.io/W142hJk/image/launch.jpg?w=800&h=600&fit=crop&tint=377DFF
 ```
 
 > You must [authenticate](https://www.bytescale.com/docs/auth.md) your requests when downloading private files.
@@ -66,7 +66,6 @@ async function processFile(params) {
   return await response.blob();
 }
 
-
 processFile({
   accountId: "YOUR_ACCOUNT_ID",
   filePath: "/uploads/image.jpg",
@@ -76,7 +75,6 @@ processFile({
 // querystring: {
 //  <transformation-params>: [{
 
-
 //  }],
 //  artifact: "/example/video/part-a.ts",
 //  cache: true,
@@ -85,6 +83,7 @@ processFile({
 //  cache-ttl: 31536000,
 //  cache-ttl-404: 31536000,
 //  download: true,
+//  download-name: "holiday photo",
 //  enc: "1.BMCyGyFk.6Kfhg5wI8t9AOaY1.tP2Q5uCTvhtefYNPjP7_wxv2mcWI65vLv4",
 //  exp: 1748005508,
 //  meta-*: "user-id-123",
@@ -107,11 +106,17 @@ Response (200)
 Binary response
 ```
 
+<a id="response-body"></a>
+
 ## Response Body
 
 The file's contents.
 
+<a id="path-params"></a>
+
 ## URL Parameters Path
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -119,13 +124,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="filePath"></a>
 
 ### filePath Required
 
@@ -139,6 +146,8 @@ Absolute path to a file. Begins with a `/`.
 
 *Max Length:* 512
 
+<a id="transformation"></a>
+
 ### transformation Required
 
 The name of the [File Processing API](https://www.bytescale.com/docs/file-processing-apis.md) (e.g. `image`, `video`, `audio`) or transformation preset (created in the Bytescale Dashboard) to use when processing the file.
@@ -151,7 +160,11 @@ The name of the [File Processing API](https://www.bytescale.com/docs/file-proces
 
 *Max Length:* 100
 
+<a id="querystring-params"></a>
+
 ## URL Parameters Querystring
+
+<a id="&lt;transformation-params&gt;"></a>
 
 ### \<transformation-params> Optional
 
@@ -159,17 +172,19 @@ Each [File Processing API](https://www.bytescale.com/docs/file-processing-apis.m
 
 For details, refer to the relevant documentation:
 
-- [https://www.bytescale.com/docs/image-processing-api](https://www.bytescale.com/docs/image-processing-api.md)
+- [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md)
 
-- [https://www.bytescale.com/docs/video-processing-api](https://www.bytescale.com/docs/video-processing-api.md)
+- [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md)
 
-- [https://www.bytescale.com/docs/audio-processing-api](https://www.bytescale.com/docs/audio-processing-api.md)
+- [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md)
 
-- [https://www.bytescale.com/docs/archive-processing-api](https://www.bytescale.com/docs/archive-processing-api.md)
+- [Archive Processing API](https://www.bytescale.com/docs/archive-processing-api.md)
 
-- [https://www.bytescale.com/docs/antivirus-api](https://www.bytescale.com/docs/antivirus-api.md)
+- [Antivirus API](https://www.bytescale.com/docs/antivirus-api.md)
 
 *Type:* [`TransformationParams`](https://www.bytescale.com/docs/types/TransformationParams.md)
+
+<a id="artifact"></a>
 
 ### artifact Optional
 
@@ -181,17 +196,21 @@ You can download each individual transformation artifact by specifying its path 
 
 *Type:* String
 
+<a id="cache"></a>
+
 ### cache Optional
 
 Specifies whether to cache the transformed result.
 
 If set to `false` the transformation will be executed on every request.
 
-**Recommendation:** instead of disabling the cache, a more performant solution is to use the [`version`](https://www.bytescale.com/docs/file-api/ProcessFile#version) or `v` parameter and to increment it each time you require an updated result.
+**Recommendation:** instead of disabling the cache, a more performant solution is to use the [`version`](https://www.bytescale.com/docs/file-api/ProcessFile.md#version) or `v` parameter and to increment it each time you require an updated result.
 
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="cache-only"></a>
 
 ### cache-only Optional
 
@@ -204,6 +223,8 @@ If `false`, then if the transformation result does not exist in the cache, a new
 *Default:* `false`
 
 *Type:* Boolean
+
+<a id="cache-perm"></a>
 
 ### cache-perm Optional
 
@@ -223,6 +244,8 @@ When the perma-cache is used, approximately 200ms of latency is added to the ini
 
 *Allowed Values:* `"auto"`, `"false"`, `"true"`
 
+<a id="cache-ttl"></a>
+
 ### cache-ttl Optional
 
 Specifies the maximum amount of time, in seconds, the transformed result will be cached on the user's device and in the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md)'s [edge cache](https://www.bytescale.com/docs/cdn/edge-cache.md).
@@ -231,11 +254,13 @@ If the file is perma-cached, then the file will not be reprocessed on [edge cach
 
 If the file is not perma-cached, then the file will be reprocessed on [edge cache](https://www.bytescale.com/docs/cdn/edge-cache.md) misses.
 
-For more information on perma-caching, see: [`cache-perm`](https://www.bytescale.com/docs/file-api/ProcessFile#cache-perm)
+For more information on perma-caching, see: [`cache-perm`](https://www.bytescale.com/docs/file-api/ProcessFile.md#cache-perm)
 
 *Default:* Please refer to your account's default cache settings in the Bytescale Dashboard.
 
 *Type:* Number
+
+<a id="cache-ttl-404"></a>
 
 ### cache-ttl-404 Optional
 
@@ -244,6 +269,8 @@ Specifies the maximum amount of time, in seconds, that 404 responses will be cac
 *Default:* Please refer to your account's default cache settings in the Bytescale Dashboard.
 
 *Type:* Number
+
+<a id="download"></a>
 
 ### download Optional
 
@@ -254,6 +281,28 @@ When set to `true`, the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md) w
 *Example:* `true`
 
 *Type:* Boolean
+
+<a id="download-name"></a>
+
+### download-name Optional
+
+Makes the browser download the file, and sets the file name it is saved with.
+
+You do not need to add `download=true`. To keep the response's existing download behavior and ignore the name, set `download=false`.
+
+You can leave out the file extension: the [Bytescale CDN](https://www.bytescale.com/docs/cdn.md) adds the extension of the returned file, such as `.jpg`, unless the name already ends with it.
+
+Characters that are not safe in a file name are removed or replaced with `_`, and names longer than 240 bytes are shortened.
+
+**Default:** the name of the file.
+
+Example: `?download-name=holiday%20photo` saves a JPEG image as `holiday photo.jpg`.
+
+*Example:* `"holiday photo"`
+
+*Type:* String
+
+<a id="enc"></a>
 
 ### enc Optional
 
@@ -267,6 +316,8 @@ See: [Encrypted URLs](https://www.bytescale.com/docs/secure-urls/encrypted-urls.
 
 *Type:* String
 
+<a id="exp"></a>
+
 ### exp Optional
 
 Expires the URL at the given time.
@@ -279,6 +330,8 @@ Accepted values:
 
 See: [Expiring URLs](https://www.bytescale.com/docs/secure-urls/expiring-urls.md)
 
+<a id="meta-*"></a>
+
 ### meta-\* Optional
 
 Attaches custom metadata to the URL without affecting CDN cacheability or generating unique transformations.
@@ -287,23 +340,27 @@ To include metadata, add query string parameters that begin with `meta-`.
 
 Example: `?meta-user=123&meta-product=abc`
 
-When the URL is processed, all [`meta-*`](https://www.bytescale.com/docs/file-api/ProcessFile#meta-*) parameters are automatically stripped before transformation or caching occurs. This ensures that variations in metadata do not result in new transformations.
+When the URL is processed, all [`meta-*`](https://www.bytescale.com/docs/file-api/ProcessFile.md#meta-*) parameters are automatically stripped before transformation or caching occurs. This ensures that variations in metadata do not result in new transformations.
 
 *Example:* `"user-id-123"`
 
 *Type:* String
 
+<a id="path"></a>
+
 ### path Optional
 
-Allows you to optionally specify the file path of the requested file via the query string instead of the URL path. When provided, the [`path`](https://www.bytescale.com/docs/file-api/ProcessFile#path) query string parameter takes precedence and overrides any file path included in the URL path.
+Allows you to optionally specify the file path of the requested file via the query string instead of the URL path. When provided, the [`path`](https://www.bytescale.com/docs/file-api/ProcessFile.md#path) query string parameter takes precedence and overrides any file path included in the URL path.
 
-This is especially useful with [Encrypted URLs](https://www.bytescale.com/docs/secure-urls/encrypted-urls.md), which only encrypt the query string portion of the URL. By placing the file path in the query string using the [`path`](https://www.bytescale.com/docs/file-api/ProcessFile#path) parameter, you ensure the location of the file is hidden and protected from tampering.
+This is especially useful with [Encrypted URLs](https://www.bytescale.com/docs/secure-urls/encrypted-urls.md), which only encrypt the query string portion of the URL. By placing the file path in the query string using the [`path`](https://www.bytescale.com/docs/file-api/ProcessFile.md#path) parameter, you ensure the location of the file is hidden and protected from tampering.
 
 Must start with a "/".
 
 *Example:* `"/example/image.jpg"`
 
 *Type:* String
+
+<a id="sig"></a>
 
 ### sig Optional
 
@@ -317,13 +374,15 @@ See: [Signed URLs](https://www.bytescale.com/docs/secure-urls/signed-urls.md)
 
 *Type:* String
 
+<a id="version"></a>
+
 ### version Optional
 
 Add this parameter and increment its value to force the file to be reprocessed.
 
 The [Bytescale CDN](https://www.bytescale.com/docs/cdn.md) caches files based on the full URL (including the querystring), meaning this parameter is useful when dealing with changes made to transformation presets. By contrast, [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md) (like the [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md)) shouldn't ever require this parameter, since the URL/querystring naturally changes each time you adjust a parameter, causing a cache miss and the file to be reprocessed with the new querystring parameters.
 
-The value of the [`version`](https://www.bytescale.com/docs/file-api/ProcessFile#version) parameter can be anything, e.g. an incremental number, a timestamp, etc.
+The value of the [`version`](https://www.bytescale.com/docs/file-api/ProcessFile.md#version) parameter can be anything, e.g. an incremental number, a timestamp, etc.
 
 You only need to provide and update this value if/when you make changes to a transformation preset's settings.
 
@@ -331,7 +390,11 @@ You only need to provide and update this value if/when you make changes to a tra
 
 *Type:* String
 
+<a id="request-headers"></a>
+
 ## Request Headers
+
+<a id="Authorization"></a>
 
 ### Authorization Optional
 
@@ -343,6 +406,6 @@ Add **one** of these `Authorization` header values to your request:
 
 For advanced options, please see:
 
-[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+[Authentication](https://www.bytescale.com/docs/auth.md)
 
 *Type:* String

@@ -4,9 +4,11 @@
 
 Bytescale Secure URLs let you share and track access to private files — no HTTP headers required.
 
+<a id="overview"></a>
+
 ## Overview
 
-Files in Bytescale can be marked as either **public** or **private**, based on your [folder’s permission settings](https://www.bytescale.com/docs/auth#none).
+Files in Bytescale can be marked as either **public** or **private**, based on your [folder’s permission settings](https://www.bytescale.com/docs/auth.md#none).
 
 To access private files, you have two options:
 
@@ -23,17 +25,25 @@ To implement **Secure URLs** in your application, please see:
 
 [URL Metadata Read the docs](https://www.bytescale.com/docs/secure-urls/url-metadata.md)
 
+<a id="benefits"></a>
+
 ## Benefits of Secure URLs
 
 Compared to [header-based authentication](https://www.bytescale.com/docs/auth.md), Secure URLs offer greater flexibility by allowing access to private files without requiring control over HTTP request headers. While HTTP authentication headers work well in environments where you can manage headers, they have several limitations that Secure URLs are designed to address:
+
+<a id="better-cache-performance"></a>
 
 ### Better cache performance
 
 When using headers for authentication, each variation of the `Authorization`, `Authorization-Token`, and `Cookie` headers create a separate cache entry. These headers are typically unique to each user's session. In contrast, Secure URLs can be generated deterministically—allowing shared caching for identical files across users and sessions.
 
+<a id="easier-file-sharing"></a>
+
 ### Easier file sharing
 
 Secure URLs are ideal in environments where controlling HTTP request headers is impractical or impossible—such as email links or chat messages—allowing secure access with no extra setup.
+
+<a id="immutable-urls"></a>
 
 ### Immutable URLs
 
@@ -41,11 +51,15 @@ Secure URLs allow you to construct URLs that cannot be modified, which prevents 
 
 Since Secure URLs are immutable, you can also add [metadata parameters](https://www.bytescale.com/docs/secure-urls/url-metadata.md) to your URLs to trace the source of any leaks, and limit the impact of leaks by setting short [expiration parameters](https://www.bytescale.com/docs/secure-urls/expiring-urls.md).
 
+<a id="obfuscation-with-encrypted-urls"></a>
+
 ### Obfuscation with Encrypted URLs
 
 [Encrypted URLs](https://www.bytescale.com/docs/secure-urls/encrypted-urls.md) conceal all query parameters—and optionally the file path itself—hiding transformation settings, file names, and folder structure from public view.
 
 [Signed URLs](https://www.bytescale.com/docs/secure-urls/signed-urls.md) provide a simpler alternative to Encrypted URLs for cases where plaintext URLs are acceptable, but URL immutability and access control for private files are still required.
+
+<a id="more-granular-permissions"></a>
 
 ### More granular permissions
 
@@ -53,9 +67,13 @@ Since Secure URLs are immutable, you can also add [metadata parameters](https://
 
 With Secure URLs, your backend determines access at the moment the URL is generated. This gives you more flexibility—for example, you can query per-file access rights from your database based on the user's current memberships, subscriptions, or other dynamic conditions.
 
+<a id="methods"></a>
+
 ## Signed URLs vs Encrypted URLs
 
 Signed URLs and Encrypted URLs are collectively referred to as **Secure URLs** — you can only use one of these methods on any given URL.
+
+<a id="signed-urls"></a>
 
 ### Signed URLs
 
@@ -66,6 +84,8 @@ Signed URLs and Encrypted URLs are collectively referred to as **Secure URLs** �
 - The URL cannot be modified without breaking the signature.
 
 > Read the docs: [Signed URLs](https://www.bytescale.com/docs/secure-urls/signed-urls.md)
+
+<a id="encrypted-urls"></a>
 
 ### Encrypted URLs
 
@@ -79,6 +99,8 @@ Signed URLs and Encrypted URLs are collectively referred to as **Secure URLs** �
 - At present, when using Encrypted URLs, bandwidth logs will not be aggregated by path. This means any such logs requested via a support ticket will be less useful for debugging bandwidth usage. Note: This behavior may change in the future, as Bytescale may switch to logging decrypted URLs to provide more meaningful bandwidth logs to its customers.
 
 > Read the docs: [Encrypted URLs](https://www.bytescale.com/docs/secure-urls/encrypted-urls.md)
+
+<a id="our-recommendation"></a>
 
 ### Our recommendation
 

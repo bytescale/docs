@@ -4,6 +4,8 @@
 
 Element from the `files` array of the [`AntivirusReport`](https://www.bytescale.com/docs/types/AntivirusReport.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,6 +17,8 @@ Element from the `files` array of the [`AntivirusReport`](https://www.bytescale.
   "viruses": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -29,13 +33,17 @@ Element from the `files` array of the [`AntivirusReport`](https://www.bytescale.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="fileHashSha1"></a>
 
 ### fileHashSha1 Optional
 
 The scanned file's SHA1 hash.
 
-This field is not present for files that were skipped due to being too large. (These files will have a [`status`](https://www.bytescale.com/docs/types/AntivirusReportItem#status) of `"Skipped"`.)
+This field is not present for files that were skipped due to being too large. (These files will have a [`status`](https://www.bytescale.com/docs/types/AntivirusReportItem.md#status) of `"Skipped"`.)
 
 *Example:* `"e25a994746f94939bf27305cab4b9db6c9392e74"`
 
@@ -44,6 +52,8 @@ This field is not present for files that were skipped due to being too large. (T
 *Min Length:* 1
 
 *Max Length:* 512
+
+<a id="filePath"></a>
 
 ### filePath Required
 
@@ -56,6 +66,8 @@ The scanned file's path.
 *Min Length:* 1
 
 *Max Length:* 512
+
+<a id="skippedReason"></a>
 
 ### skippedReason Optional
 
@@ -79,6 +91,8 @@ The reason the file was skipped. This field is only present for files with statu
 
 *Allowed Values:* `"ArchiveFileCountTooHigh"`, `"ArchiveRecursionTooHigh"`, `"ContentTooLarge"`, `"FileTooLarge"`, `"Other"`, `"Timeout"`
 
+<a id="status"></a>
+
 ### status Required
 
 The virus scan summary for this file:
@@ -87,13 +101,15 @@ The virus scan summary for this file:
 
 - `"Infected"`: file was successfully scanned and **at least one virus** was detected.
 
-- `"Skipped"`: file was skipped; the [`skippedReason`](https://www.bytescale.com/docs/types/AntivirusReportItem#skippedReason) field will contain the reason for the file being skipped.
+- `"Skipped"`: file was skipped; the [`skippedReason`](https://www.bytescale.com/docs/types/AntivirusReportItem.md#skippedReason) field will contain the reason for the file being skipped.
 
 *Example:* `"Infected"`
 
 *Type:* String
 
 *Allowed Values:* `"Healthy"`, `"Infected"`, `"Skipped"`
+
+<a id="viruses"></a>
 
 ### viruses Required
 
@@ -102,6 +118,8 @@ The viruses that were detected in this file (if any).
 *Example:* `["Win.Ransomware.Example-7013612-0"]`
 
 *Type:* String\[\]
+
+<a id="usages"></a>
 
 ## Used by
 

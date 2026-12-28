@@ -4,6 +4,8 @@
 
 Request body for [BeginMultipartUpload](https://www.bytescale.com/docs/upload-api/BeginMultipartUpload.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -17,6 +19,8 @@ Request body for [BeginMultipartUpload](https://www.bytescale.com/docs/upload-ap
   "tags": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -43,7 +47,11 @@ Request body for [BeginMultipartUpload](https://www.bytescale.com/docs/upload-ap
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="metadata"></a>
 
 ### metadata Optional
 
@@ -52,6 +60,8 @@ Arbitrary JSON to store against the file as metadata.
 You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/docs/file-api/GetFileDetails.md) request.
 
 *Type:* [`FileMetadata`](https://www.bytescale.com/docs/types/FileMetadata.md)
+
+<a id="mime"></a>
 
 ### mime Optional
 
@@ -65,6 +75,8 @@ The file's MIME type.
 
 *Max Length:* 255
 
+<a id="originalFileName"></a>
+
 ### originalFileName Optional
 
 The file's original name on the user's device.
@@ -77,11 +89,15 @@ The file's original name on the user's device.
 
 *Max Length:* 255
 
+<a id="path"></a>
+
 ### path Optional
 
 The path to upload the file to.
 
 *Type:* [`FilePathDefinition`](https://www.bytescale.com/docs/types/FilePathDefinition.md)
+
+<a id="protocol"></a>
 
 ### protocol Optional
 
@@ -97,6 +113,8 @@ The latest [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md) use the late
 
 *Allowed Values:* `"1.0"`, `"1.1"`
 
+<a id="size"></a>
+
 ### size Required
 
 The size of the file in bytes.
@@ -106,6 +124,8 @@ The size of the file in bytes.
 *Type:* Integer
 
 *Minimum:* `0`
+
+<a id="tags"></a>
 
 ### tags Optional
 
@@ -118,6 +138,8 @@ Rules can include max file size checks, traffic limit checks, rate limit checks,
 *Example:* `["example_tag"]`
 
 *Type:* String\[\]
+
+<a id="usages"></a>
 
 ## Used by
 

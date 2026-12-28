@@ -4,6 +4,8 @@
 
 Parameter object passed to the `AuthManager.beginAuthSession(params)` method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,6 +17,8 @@ Parameter object passed to the `AuthManager.beginAuthSession(params)` method in 
   "serviceWorkerScript": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -30,7 +34,11 @@ Parameter object passed to the `AuthManager.beginAuthSession(params)` method in 
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -38,7 +46,7 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
@@ -46,15 +54,19 @@ This is visible on the settings page:
 
 *Length:* 7
 
+<a id="authHeaders"></a>
+
 ### authHeaders Required
 
-Parameterless function that returns a `Promise` containing the HTTP request headers to send to the [`authUrl`](https://www.bytescale.com/docs/types/BeginAuthSessionParams#authUrl) (represented as a simple dictionary/object).
+Parameterless function that returns a `Promise` containing the HTTP request headers to send to the [`authUrl`](https://www.bytescale.com/docs/types/BeginAuthSessionParams.md#authUrl) (represented as a simple dictionary/object).
 
-You must use this parameter to authorize with your [`authUrl`](https://www.bytescale.com/docs/types/BeginAuthSessionParams#authUrl).
+You must use this parameter to authorize with your [`authUrl`](https://www.bytescale.com/docs/types/BeginAuthSessionParams.md#authUrl).
 
 **Important:** do not call 'AuthManager.beginAuthSession' or 'AuthManager.endAuthSession' inside this callback, as this will cause a deadlock.
 
 *Type:* Function
+
+<a id="authUrl"></a>
 
 ### authUrl Required
 
@@ -68,11 +80,15 @@ The fully-qualified URL for your backend API's auth endpoint (the endpoint that 
 
 *Max Length:* 255
 
+<a id="options"></a>
+
 ### options Optional
 
 Optional parameters for the [`BeginAuthSessionParams`](https://www.bytescale.com/docs/types/BeginAuthSessionParams.md).
 
 *Type:* [`BeginAuthSessionParamsOptions`](https://www.bytescale.com/docs/types/BeginAuthSessionParamsOptions.md)
+
+<a id="serviceWorkerScript"></a>
 
 ### serviceWorkerScript Optional
 
@@ -110,7 +126,7 @@ If requests occasionally fail to authenticate, you may be experiencing a race co
 
 You can address this issue by following the support article below:
 
-[https://support.bytescale.com/article/61-troubleshooting-service-worker-authentication-issues](https://support.bytescale.com/article/61-troubleshooting-service-worker-authentication-issues)
+[Troubleshooting service worker authentication issues](https://support.bytescale.com/article/61-troubleshooting-service-worker-authentication-issues)
 
 *Example:* `"/bytescale-auth-sw.js"`
 

@@ -4,15 +4,17 @@
 
 Bytescale offers File Processing APIs for handling images, videos, and audio at scale:
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
 
 [Antivirus API Read the docs](https://www.bytescale.com/docs/antivirus-api.md)
 
-[Archive Processing API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+[Archive API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+
+<a id="you-may-be-interested-in..."></a>
 
 ### You may be interested in...
 

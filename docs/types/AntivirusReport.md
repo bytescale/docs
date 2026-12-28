@@ -8,6 +8,8 @@ When using [ProcessFile](https://www.bytescale.com/docs/file-api/ProcessFile.md)
 
 When using [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md), the HTTP response will be a [`JobSummary`](https://www.bytescale.com/docs/types/JobSummary.md), and the saved file will be a JSON file of type [`AntivirusReport`](https://www.bytescale.com/docs/types/AntivirusReport.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +20,8 @@ When using [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessF
   "scanStartTime": Object
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -43,7 +47,11 @@ When using [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessF
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="database"></a>
 
 ### database Required
 
@@ -51,15 +59,21 @@ The virus definition database used for this virus scan operation.
 
 *Type:* [`AntivirusDatabase`](https://www.bytescale.com/docs/types/AntivirusDatabase.md)
 
+<a id="files"></a>
+
 ### files Required
 
 The file(s) that were scanned for viruses.
 
 *Type:* [`AntivirusReportItem`](https://www.bytescale.com/docs/types/AntivirusReportItem.md)\[\]
 
+<a id="scanEndTime"></a>
+
 ### scanEndTime Required
 
 The end time of this virus scan operation (in epoch milliseconds).
+
+<a id="scanStartTime"></a>
 
 ### scanStartTime Required
 

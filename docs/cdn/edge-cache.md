@@ -4,6 +4,8 @@
 
 The Bytescale CDN's edge cache boosts download speeds and reduces request latency.
 
+<a id="benefits"></a>
+
 ## Benefits
 
 The Bytescale CDN's edge cache benefits users with:
@@ -14,11 +16,15 @@ Edge cache nodes in 90+ cities across 47 countries (700+ total nodes)
 
 Pre-integrated with Bytescale's [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md).
 
+<a id="coverage"></a>
+
 ## CDN Coverage
 
 The Bytescale CDN will serve download requests to any device with Internet connectivity. Faster download speeds are typically experienced by users who are physically closer to a region listed in the coverage option enabled for your Bytescale account.
 
-There are two coverage options to choose from: [Standard Coverage](https://www.bytescale.com/docs/cdn/edge-cache#standard-coverage) and [Extended Coverage](https://www.bytescale.com/docs/cdn/edge-cache#extended-coverage)
+There are two coverage options to choose from: [Standard Coverage](https://www.bytescale.com/docs/cdn/edge-cache.md#standard-coverage) and [Extended Coverage](https://www.bytescale.com/docs/cdn/edge-cache.md#extended-coverage)
+
+<a id="standard-coverage"></a>
 
 ### Standard Coverage
 
@@ -27,6 +33,8 @@ Standard Coverage is the default option for all accounts.
 **Total Edge Locations:** 100
 
 **Available On:** All Plans.
+
+<a id="europe"></a>
 
 #### Europe
 
@@ -63,6 +71,8 @@ Standard Coverage is the default option for all accounts.
 - Barcelona, Spain
 - Madrid, Spain
 
+<a id="north-america"></a>
+
 #### North America
 
 - Washington, DC
@@ -93,23 +103,29 @@ Standard Coverage is the default option for all accounts.
 - Montreal, Canada
 - Vancouver, Canada
 
+<a id="extended-coverage"></a>
+
 ### Extended Coverage
 
-Extended Coverage is available [on request](https://www.bytescale.com/support) and provides additional coverage to the following regions.
+Extended Coverage is available [on request](https://www.bytescale.com/contact-sales) and provides additional coverage to the following regions.
 
 **Total Edge Locations:** 700+
 
-**Available On:** Enterprise Plans\*
+**Available On:** Business Plans\*
 
 *\* Standard Coverage and Extended Coverage have a different price per unit.*
 
 Includes all the regions from Standard Coverage, plus:
+
+<a id="africa"></a>
 
 #### Africa
 
 - Cape Town, South Africa
 - Johannesburg, South Africa
 - Nairobi, Kenya
+
+<a id="asia"></a>
 
 #### Asia
 
@@ -132,12 +148,16 @@ Includes all the regions from Standard Coverage, plus:
 - Hanoi, Vietnam
 - Ho Chi Minh City, Vietnam
 
+<a id="australia-&amp;-new-zealand"></a>
+
 #### Australia & New Zealand
 
 - Sydney, Australia
 - Auckland, New Zealand
 - Melbourne, Australia
 - Perth, Australia
+
+<a id="middle-east"></a>
 
 #### Middle East
 
@@ -146,6 +166,8 @@ Includes all the regions from Standard Coverage, plus:
 - Dubai, UAE
 - Fujairah, UAE
 - Muscat, Oman
+
+<a id="south-america"></a>
 
 #### South America
 
