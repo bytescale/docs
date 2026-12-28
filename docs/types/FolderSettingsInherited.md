@@ -10,6 +10,8 @@ Each inherited setting contains a `folderPath` field to indicate which folder th
 
 Note: if the requester has insufficient privileges to read a setting, that setting's value will be undefined.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +20,8 @@ Note: if the requester has insufficient privileges to read a setting, that setti
   "storageLayer": StorageLayerInherited
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -53,7 +57,11 @@ Note: if the requester has insufficient privileges to read a setting, that setti
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="publicPermissions"></a>
 
 ### publicPermissions Optional
 
@@ -61,11 +69,15 @@ The public permissions inherited by the current path.
 
 *Type:* [`PublicPermissionsInherited`](https://www.bytescale.com/docs/types/PublicPermissionsInherited.md)
 
+<a id="storageLayer"></a>
+
 ### storageLayer Optional
 
 The storage layer inherited by the current path.
 
 *Type:* [`StorageLayerInherited`](https://www.bytescale.com/docs/types/StorageLayerInherited.md)
+
+<a id="usages"></a>
 
 ## Used by
 

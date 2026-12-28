@@ -4,6 +4,8 @@
 
 Identifies the [`UploadPart`](https://www.bytescale.com/docs/types/UploadPart.md) indexes that still need uploading for an active [multipart file upload](https://www.bytescale.com/docs/multipart-file-uploads.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Identifies the [`UploadPart`](https://www.bytescale.com/docs/types/UploadPart.md
   "remainingUploadParts": Integer[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -24,7 +28,11 @@ Identifies the [`UploadPart`](https://www.bytescale.com/docs/types/UploadPart.md
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="remainingUploadParts"></a>
 
 ### remainingUploadParts Required
 
@@ -35,6 +43,8 @@ These indexes can be used as the `uploadPartIndex` parameter in the [GetUploadPa
 *Example:* `[3,4,6]`
 
 *Type:* Integer\[\]
+
+<a id="usages"></a>
 
 ## Used by
 

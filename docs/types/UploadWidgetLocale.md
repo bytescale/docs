@@ -6,6 +6,8 @@ Text to appear in the [Upload Widget](https://www.bytescale.com/docs/upload-widg
 
 If you specify a custom locale, you must provide a value for every property in this data structure.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -44,6 +46,8 @@ If you specify a custom locale, you must provide a value for every property in t
   "xOfY": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -84,7 +88,11 @@ If you specify a custom locale, you must provide a value for every property in t
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="addAnotherFileBtn"></a>
 
 ### addAnotherFileBtn Required
 
@@ -92,11 +100,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="addAnotherImageBtn"></a>
+
 ### addAnotherImageBtn Required
 
 *Example:* `"Add another image..."`
 
 *Type:* String
+
+<a id="cancelBtn"></a>
 
 ### cancelBtn Required
 
@@ -104,11 +116,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="cancelBtnClicked"></a>
+
 ### cancelBtnClicked Required
 
 *Example:* `"cancelled"`
 
 *Type:* String
+
+<a id="cancelPreviewBtn"></a>
 
 ### cancelPreviewBtn Required
 
@@ -116,11 +132,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="continueBtn"></a>
+
 ### continueBtn Required
 
 *Example:* `"Continue"`
 
 *Type:* String
+
+<a id="cropBtn"></a>
 
 ### cropBtn Required
 
@@ -128,11 +148,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="customValidationFailed"></a>
+
 ### customValidationFailed Required
 
 *Example:* `"Failed to validate file."`
 
 *Type:* String
+
+<a id="doneBtn"></a>
 
 ### doneBtn Required
 
@@ -140,11 +164,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="fileSizeLimitPrefix"></a>
+
 ### fileSizeLimitPrefix Required
 
 *Example:* `"File size limit:"`
 
 *Type:* String
+
+<a id="finishBtn"></a>
 
 ### finishBtn Required
 
@@ -152,11 +180,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="finishBtnIcon"></a>
+
 ### finishBtnIcon Required
 
 *Example:* `true`
 
 *Type:* Boolean
+
+<a id="imageCropNumberPrefix"></a>
 
 ### imageCropNumberPrefix Required
 
@@ -164,11 +196,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="maxFilesReachedPrefix"></a>
+
 ### maxFilesReachedPrefix Required
 
 *Example:* `"Maximum number of files:"`
 
 *Type:* String
+
+<a id="maxImagesReachedPrefix"></a>
 
 ### maxImagesReachedPrefix Required
 
@@ -176,11 +212,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="orDragDropFile"></a>
+
 ### orDragDropFile Required
 
 *Example:* `"...or drag and drop a file."`
 
 *Type:* String
+
+<a id="orDragDropFileMulti"></a>
 
 ### orDragDropFileMulti Required
 
@@ -188,11 +228,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="orDragDropImage"></a>
+
 ### orDragDropImage Required
 
 *Example:* `"...or drag and drop an image."`
 
 *Type:* String
+
+<a id="orDragDropImageMulti"></a>
 
 ### orDragDropImageMulti Required
 
@@ -200,11 +244,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="processingFile"></a>
+
 ### processingFile Required
 
 *Example:* `"Processing file..."`
 
 *Type:* String
+
+<a id="removeBtn"></a>
 
 ### removeBtn Required
 
@@ -212,11 +260,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="removeBtnClicked"></a>
+
 ### removeBtnClicked Required
 
 *Example:* `"removed"`
 
 *Type:* String
+
+<a id="retryBtn"></a>
 
 ### retryBtn Required
 
@@ -224,11 +276,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="retryBtnClicked"></a>
+
 ### retryBtnClicked Required
 
 *Example:* `"retried"`
 
 *Type:* String
+
+<a id="submitBtnError"></a>
 
 ### submitBtnError Required
 
@@ -236,11 +292,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="submitBtnLoading"></a>
+
 ### submitBtnLoading Required
 
 *Example:* `"Please wait..."`
 
 *Type:* String
+
+<a id="unsupportedFileType"></a>
 
 ### unsupportedFileType Required
 
@@ -248,11 +308,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="uploadFileBtn"></a>
+
 ### uploadFileBtn Required
 
 *Example:* `"Upload a File"`
 
 *Type:* String
+
+<a id="uploadFileMultiBtn"></a>
 
 ### uploadFileMultiBtn Required
 
@@ -260,11 +324,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="uploadImageBtn"></a>
+
 ### uploadImageBtn Required
 
 *Example:* `"Upload an Image"`
 
 *Type:* String
+
+<a id="uploadImageMultiBtn"></a>
 
 ### uploadImageMultiBtn Required
 
@@ -272,11 +340,15 @@ If you specify a custom locale, you must provide a value for every property in t
 
 *Type:* String
 
+<a id="xOfY"></a>
+
 ### xOfY Required
 
 *Example:* `"of"`
 
 *Type:* String
+
+<a id="usages"></a>
 
 ## Used by
 

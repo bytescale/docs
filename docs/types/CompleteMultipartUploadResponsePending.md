@@ -4,6 +4,8 @@
 
 Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) when additional upload parts still need to be marked as completed.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api
   "status": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,13 +24,19 @@ Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="status"></a>
 
 ### status Required
 
 *Type:* String
 
 *Value:* `"Pending"`
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -6,6 +6,8 @@ Specifies which tags the user can associate with their file uploads.
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ Specifies which tags the user can associate with their file uploads.
   "write": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -24,7 +28,11 @@ Specifies which tags the user can associate with their file uploads.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="write"></a>
 
 ### write Optional
 
@@ -41,6 +49,8 @@ An empty array prevents the user from specifying any tags in their uploads.
 *Min Items:* 0
 
 *Max Items:* 10
+
+<a id="usages"></a>
 
 ## Used by
 

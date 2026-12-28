@@ -4,11 +4,13 @@
 
 Represents a part of a file to be uploaded as part of a [multipart file upload](https://www.bytescale.com/docs/multipart-file-uploads.md).
 
-Specifies the [`range`](https://www.bytescale.com/docs/types/UploadPart#range) of the file that needs uploading, together with an [`uploadUrl`](https://www.bytescale.com/docs/types/UploadPart#uploadUrl) of where to PUT those bytes to.
+Specifies the [`range`](https://www.bytescale.com/docs/types/UploadPart.md#range) of the file that needs uploading, together with an [`uploadUrl`](https://www.bytescale.com/docs/types/UploadPart.md#uploadUrl) of where to PUT those bytes to.
 
-The PUT request to the [`uploadUrl`](https://www.bytescale.com/docs/types/UploadPart#uploadUrl) will return an etag response header, which must be provided in a subsequent [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) request.
+The PUT request to the [`uploadUrl`](https://www.bytescale.com/docs/types/UploadPart.md#uploadUrl) will return an etag response header, which must be provided in a subsequent [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) request.
 
 See: basic file uploads, [multipart file uploads](https://www.bytescale.com/docs/multipart-file-uploads.md).
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -20,6 +22,8 @@ See: basic file uploads, [multipart file uploads](https://www.bytescale.com/docs
   "uploadUrl": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -35,13 +39,19 @@ See: basic file uploads, [multipart file uploads](https://www.bytescale.com/docs
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="range"></a>
 
 ### range Required
 
 Specifies the range in the file the [`UploadPart`](https://www.bytescale.com/docs/types/UploadPart.md) represents.
 
 *Type:* [`UploadPartRange`](https://www.bytescale.com/docs/types/UploadPartRange.md)
+
+<a id="uploadId"></a>
 
 ### uploadId Required
 
@@ -53,17 +63,21 @@ The ID for the [multipart file upload](https://www.bytescale.com/docs/multipart-
 
 *Length:* 16
 
+<a id="uploadPartIndex"></a>
+
 ### uploadPartIndex Required
 
 Index of an uploadable file part.
 
-Can be used as the [`uploadPartIndex`](https://www.bytescale.com/docs/types/UploadPart#uploadPartIndex) parameter in the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) and [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) operations.
+Can be used as the [`uploadPartIndex`](https://www.bytescale.com/docs/types/UploadPart.md#uploadPartIndex) parameter in the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) and [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) operations.
 
 *Example:* `7`
 
 *Type:* Integer
 
 *Minimum:* `0`
+
+<a id="uploadUrl"></a>
 
 ### uploadUrl Required
 
@@ -78,6 +92,8 @@ The `PUT` request will return an `etag` response header, which must be provided 
 *Type:* String
 
 *Min Length:* 10
+
+<a id="usages"></a>
 
 ## Used by
 

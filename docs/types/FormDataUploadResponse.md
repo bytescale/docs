@@ -4,6 +4,8 @@
 
 Response body for [FormDataUpload](https://www.bytescale.com/docs/upload-api/FormDataUpload.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -12,6 +14,8 @@ Response body for [FormDataUpload](https://www.bytescale.com/docs/upload-api/For
   "files": FormDataUploadResponseFile[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -39,7 +43,11 @@ Response body for [FormDataUpload](https://www.bytescale.com/docs/upload-api/For
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="errors"></a>
 
 ### errors Optional
 
@@ -49,6 +57,8 @@ Error from a failed [FormDataUpload](https://www.bytescale.com/docs/upload-api/F
 
 *Min Items:* 1
 
+<a id="files"></a>
+
 ### files Optional
 
 File uploaded by a successful [FormDataUpload](https://www.bytescale.com/docs/upload-api/FormDataUpload.md) request.
@@ -56,6 +66,8 @@ File uploaded by a successful [FormDataUpload](https://www.bytescale.com/docs/up
 *Type:* [`FormDataUploadResponseFile`](https://www.bytescale.com/docs/types/FormDataUploadResponseFile.md)\[\]
 
 *Min Items:* 1
+
+<a id="usages"></a>
 
 ## Used by
 

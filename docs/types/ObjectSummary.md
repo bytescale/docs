@@ -8,6 +8,8 @@ This type must be one of the following types:
 
 ---
 
+<a id="FileSummary"></a>
+
 ## FileSummary
 
 Summary information about a file (a subset of the [`FileDetails`](https://www.bytescale.com/docs/types/FileDetails.md) type).
@@ -16,6 +18,8 @@ Summary information about a file (a subset of the [`FileDetails`](https://www.by
 
 ---
 
+<a id="FolderSummary"></a>
+
 ## FolderSummary
 
 Summary information about a folder (a subset of the [`FolderDetails`](https://www.bytescale.com/docs/types/FolderDetails.md) type).
@@ -23,6 +27,8 @@ Summary information about a folder (a subset of the [`FolderDetails`](https://ww
 *Type:* [`FolderSummary`](https://www.bytescale.com/docs/types/FolderSummary.md)
 
 ---
+
+<a id="usages"></a>
 
 ## Used by
 

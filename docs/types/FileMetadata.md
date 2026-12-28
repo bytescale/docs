@@ -4,11 +4,15 @@
 
 The file metadata specified in the original upload request as a JSON object.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
 Arbitrary JSON Object
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -21,6 +25,8 @@ Arbitrary JSON Object
   "anotherCustomField": 42
 }
 ```
+
+<a id="usages"></a>
 
 ## Used by
 

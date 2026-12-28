@@ -4,9 +4,11 @@
 
 Permissions applied to anonymous users who attempt to download files from a folder.
 
-The [`downloadFile`](https://www.bytescale.com/docs/types/PublicPermissionsGrantsFiles#downloadFile) field declares which transformations, if any, the folder's files can be downloaded though.
+The [`downloadFile`](https://www.bytescale.com/docs/types/PublicPermissionsGrantsFiles.md#downloadFile) field declares which transformations, if any, the folder's files can be downloaded though.
 
 Each folder can declare these permissions via its [`FolderSettings`](https://www.bytescale.com/docs/types/FolderSettings.md) object.
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -15,6 +17,8 @@ Each folder can declare these permissions via its [`FolderSettings`](https://www
   "downloadFile": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -26,7 +30,11 @@ Each folder can declare these permissions via its [`FolderSettings`](https://www
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="downloadFile"></a>
 
 ### downloadFile Required
 
@@ -51,6 +59,8 @@ This array specifies which transformation slugs can be used when downloading fil
 *Min Items:* 0
 
 *Max Items:* 10
+
+<a id="usages"></a>
 
 ## Used by
 

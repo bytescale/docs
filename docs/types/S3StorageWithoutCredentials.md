@@ -4,6 +4,8 @@
 
 The same data structure as [`S3Storage`](https://www.bytescale.com/docs/types/S3Storage.md), but with all AWS credentials removed.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,11 +15,14 @@ The same data structure as [`S3Storage`](https://www.bytescale.com/docs/types/S3
     "bucketRegion": String,
     "objectKeyPrefix": String
   },
+  "fallback": String,
   "type": String,
   "useAbsolutePaths": Boolean,
   "useTransferAcceleration": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -28,13 +33,18 @@ The same data structure as [`S3Storage`](https://www.bytescale.com/docs/types/S3
     "bucketRegion": "us-east-1",
     "objectKeyPrefix": "an/example/key"
   },
+  "fallback": "/cloudinary",
   "type": "S3",
   "useAbsolutePaths": true,
   "useTransferAcceleration": true
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="bucket-bucketName"></a>
 
 ### bucket.bucketName Required
 
@@ -47,6 +57,8 @@ S3-compatible bucket name.
 *Min Length:* 1
 
 *Max Length:* 61
+
+<a id="bucket-bucketRegion"></a>
 
 ### bucket.bucketRegion Required
 
@@ -62,6 +74,8 @@ AWS Region.
 
 *Max Length:* 20
 
+<a id="bucket-objectKeyPrefix"></a>
+
 ### bucket.objectKeyPrefix Required
 
 [AWS S3](https://www.bytescale.com/docs/storage/sources/aws-s3.md) Object Key.
@@ -74,6 +88,28 @@ AWS Region.
 
 *Max Length:* 1024
 
+<a id="fallback"></a>
+
+### fallback Optional
+
+Folder to read a file from when it is missing from this folder's storage.
+
+The file is read from the same path relative to the [fallback folder](https://www.bytescale.com/docs/storage/fallback-folders.md): with `/images` falling back to `/cloudinary`, a request for `/images/a/b.jpg` that this folder does not have is served from `/cloudinary/a/b.jpg`. Uploads, copies and deletes act on this folder's own storage only, so a file deleted from this folder is served from the [fallback folder](https://www.bytescale.com/docs/storage/fallback-folders.md) again until the fallback is removed.
+
+The [fallback folder](https://www.bytescale.com/docs/storage/fallback-folders.md) must not have a fallback of its own, and must not be this folder, one of its ancestors or one of its descendants.
+
+Only account admins signed in to the Bytescale Dashboard can set, change or remove this field.
+
+*Example:* `"/cloudinary"`
+
+*Type:* String
+
+*Min Length:* 1
+
+*Max Length:* 512
+
+<a id="type"></a>
+
 ### type Required
 
 The type of this storage layer.
@@ -82,13 +118,17 @@ The type of this storage layer.
 
 *Value:* `"S3"`
 
+<a id="useAbsolutePaths"></a>
+
 ### useAbsolutePaths Required
 
-If `true` then writes S3 objects with full `filePath` as key, prefixed with the [`objectKeyPrefix`](https://www.bytescale.com/docs/types/S3StorageWithoutCredentials#bucket-objectKeyPrefix).
+If `true` then writes S3 objects with full `filePath` as key, prefixed with the [`objectKeyPrefix`](https://www.bytescale.com/docs/types/S3StorageWithoutCredentials.md#bucket-objectKeyPrefix).
 
-If `false` then writes S3 objects using a relative `filePath` in relation to folder's path, prefixed with the [`objectKeyPrefix`](https://www.bytescale.com/docs/types/S3StorageWithoutCredentials#bucket-objectKeyPrefix).
+If `false` then writes S3 objects using a relative `filePath` in relation to folder's path, prefixed with the [`objectKeyPrefix`](https://www.bytescale.com/docs/types/S3StorageWithoutCredentials.md#bucket-objectKeyPrefix).
 
 *Type:* Boolean
+
+<a id="useTransferAcceleration"></a>
 
 ### useTransferAcceleration Required
 
@@ -97,6 +137,8 @@ Enables S3 transfer acceleration, providing improved file upload speeds for larg
 Note: this setting must also be enabled on the S3 bucket.
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,6 +4,8 @@
 
 Represents a file that failed to upload, either due to client-side validation, server-side validation, or other network failures.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,7 +15,11 @@ Represents a file that failed to upload, either due to client-side validation, s
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="error"></a>
 
 ### error Required
 
@@ -25,9 +31,13 @@ For [Bytescale API](https://www.bytescale.com/docs/apis.md) errors, which includ
 
 For general network errors, this will be a generic JavaScript error object.
 
+<a id="file"></a>
+
 ### file Required
 
 File object from the DOM (i.e. from the input's onchange event).
+
+<a id="usages"></a>
 
 ## Used by
 

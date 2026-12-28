@@ -4,6 +4,8 @@
 
 Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) when the final upload part is marked as completed.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -12,6 +14,8 @@ Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api
   "status": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -22,7 +26,11 @@ Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="etag"></a>
 
 ### etag Required
 
@@ -36,11 +44,15 @@ The file's ETag, short for "entity tag", reflects the file's version and changes
 
 *Max Length:* 255
 
+<a id="status"></a>
+
 ### status Required
 
 *Type:* String
 
 *Value:* `"Completed"`
+
+<a id="usages"></a>
 
 ## Used by
 

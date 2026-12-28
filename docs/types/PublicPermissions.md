@@ -6,6 +6,8 @@ Permissions applied to anonymous users who attempt to download files from a fold
 
 Each folder can declare these permissions via its [`FolderSettings`](https://www.bytescale.com/docs/types/FolderSettings.md) object.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Each folder can declare these permissions via its [`FolderSettings`](https://www
   "scope": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -30,13 +34,19 @@ Each folder can declare these permissions via its [`FolderSettings`](https://www
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="permissions"></a>
 
 ### permissions Required
 
-Permissions applied to all files that match the [`scope`](https://www.bytescale.com/docs/types/PublicPermissions#scope).
+Permissions applied to all files that match the [`scope`](https://www.bytescale.com/docs/types/PublicPermissions.md#scope).
 
 *Type:* [`PublicPermissionsGrants`](https://www.bytescale.com/docs/types/PublicPermissionsGrants.md)
+
+<a id="scope"></a>
 
 ### scope Required
 
@@ -51,6 +61,8 @@ Specifies the level in the file tree, relative to the path, that these permissio
 *Type:* String
 
 *Allowed Values:* `"Children"`, `"Grandchildren+"`, `"This"`
+
+<a id="usages"></a>
 
 ## Used by
 

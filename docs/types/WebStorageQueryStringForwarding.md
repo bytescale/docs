@@ -6,11 +6,13 @@ This object is used for the value of the `queryStringForwarding` field on the `W
 
 **Instructions:**
 
-- To **block all** query string parameters: use `"Whitelist"` with an empty [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#parameters) array (default if unset).
+- To **block all** query string parameters: use `"Whitelist"` with an empty [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#parameters) array (default if unset).
 
-- To **allow all** query string parameters: use `"Blacklist"` with an empty [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#parameters) array.
+- To **allow all** query string parameters: use `"Blacklist"` with an empty [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#parameters) array.
 
-- To **allow some** query string parameters: use either `"Blacklist"` or `"Whitelist"` with one or more [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#parameters).
+- To **allow some** query string parameters: use either `"Blacklist"` or `"Whitelist"` with one or more [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#parameters).
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -20,6 +22,8 @@ This object is used for the value of the `queryStringForwarding` field on the `W
   "type": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -34,19 +38,23 @@ This object is used for the value of the `queryStringForwarding` field on the `W
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="parameters"></a>
 
 ### parameters Required
 
-Determines which parameters to forward based on the [`type`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#type) field:
+Determines which parameters to forward based on the [`type`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#type) field:
 
-If `"Whitelist"` is set in the [`type`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#type) field:
+If `"Whitelist"` is set in the [`type`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#type) field:
 
 - Only parameters in this array will be forwarded.
 
 - An empty array prevents all parameters from being forwarded.
 
-If `"Blacklist"` is set in the [`type`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#type) field:
+If `"Blacklist"` is set in the [`type`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#type) field:
 
 - Only parameters in this array will be blocked.
 
@@ -58,13 +66,17 @@ If `"Blacklist"` is set in the [`type`](https://www.bytescale.com/docs/types/Web
 
 *Max Items:* 50
 
+<a id="type"></a>
+
 ### type Required
 
-Determines whether the [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding#parameters) array is interpreted as a blacklist or a whitelist.
+Determines whether the [`parameters`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md#parameters) array is interpreted as a blacklist or a whitelist.
 
 *Type:* String
 
 *Allowed Values:* `"Blacklist"`, `"Whitelist"`
+
+<a id="usages"></a>
 
 ## Used by
 

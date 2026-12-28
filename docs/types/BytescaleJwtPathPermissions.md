@@ -4,6 +4,8 @@
 
 Specifies which paths the user has access to, and the level of access the user has to those paths.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -12,6 +14,8 @@ Specifies which paths the user has access to, and the level of access the user h
   "permissions": BytescaleJwtGrants
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -54,7 +58,11 @@ Specifies which paths the user has access to, and the level of access the user h
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="match"></a>
 
 ### match Required
 
@@ -62,11 +70,15 @@ Describes which file(s) and/or folder(s) to apply the permissions to.
 
 *Type:* [`PathPattern`](https://www.bytescale.com/docs/types/PathPattern.md)
 
+<a id="permissions"></a>
+
 ### permissions Optional
 
-The permissions granted to the user when accessing the file(s) and/or folder(s) matched by the [`match`](https://www.bytescale.com/docs/types/BytescaleJwtPathPermissions#match) clause.
+The permissions granted to the user when accessing the file(s) and/or folder(s) matched by the [`match`](https://www.bytescale.com/docs/types/BytescaleJwtPathPermissions.md#match) clause.
 
 *Type:* [`BytescaleJwtGrants`](https://www.bytescale.com/docs/types/BytescaleJwtGrants.md)
+
+<a id="usages"></a>
 
 ## Used by
 

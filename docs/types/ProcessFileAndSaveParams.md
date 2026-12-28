@@ -4,6 +4,8 @@
 
 Parameter object passed to the [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md) method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,6 +17,8 @@ Parameter object passed to the [ProcessFileAndSave](https://www.bytescale.com/do
   "transformation": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -36,7 +40,11 @@ Parameter object passed to the [ProcessFileAndSave](https://www.bytescale.com/do
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="&lt;transformation-params&gt;"></a>
 
 ### \<transformation-params> Optional
 
@@ -44,17 +52,19 @@ Each [File Processing API](https://www.bytescale.com/docs/file-processing-apis.m
 
 For details, refer to the relevant documentation:
 
-- [https://www.bytescale.com/docs/image-processing-api](https://www.bytescale.com/docs/image-processing-api.md)
+- [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md)
 
-- [https://www.bytescale.com/docs/video-processing-api](https://www.bytescale.com/docs/video-processing-api.md)
+- [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md)
 
-- [https://www.bytescale.com/docs/audio-processing-api](https://www.bytescale.com/docs/audio-processing-api.md)
+- [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md)
 
-- [https://www.bytescale.com/docs/archive-processing-api](https://www.bytescale.com/docs/archive-processing-api.md)
+- [Archive Processing API](https://www.bytescale.com/docs/archive-processing-api.md)
 
-- [https://www.bytescale.com/docs/antivirus-api](https://www.bytescale.com/docs/antivirus-api.md)
+- [Antivirus API](https://www.bytescale.com/docs/antivirus-api.md)
 
 *Type:* [`TransformationParams`](https://www.bytescale.com/docs/types/TransformationParams.md)
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -62,13 +72,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="filePath"></a>
 
 ### filePath Required
 
@@ -82,11 +94,15 @@ Absolute path to a file. Begins with a `/`.
 
 *Max Length:* 512
 
+<a id="processFileAndSaveRequest"></a>
+
 ### processFileAndSaveRequest Required
 
 Request body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md).
 
 *Type:* [`ProcessFileAndSaveRequest`](https://www.bytescale.com/docs/types/ProcessFileAndSaveRequest.md)
+
+<a id="transformation"></a>
 
 ### transformation Required
 

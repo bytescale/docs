@@ -4,7 +4,9 @@
 
 The storage layer inherited by the current path.
 
-The [`folderPath`](https://www.bytescale.com/docs/types/StorageLayerInherited#folderPath) indicates which folder the storage layer was inherited from.
+The [`folderPath`](https://www.bytescale.com/docs/types/StorageLayerInherited.md#folderPath) indicates which folder the storage layer was inherited from.
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -14,6 +16,8 @@ The [`folderPath`](https://www.bytescale.com/docs/types/StorageLayerInherited#fo
   "value": StorageLayerSummary
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -32,7 +36,11 @@ The [`folderPath`](https://www.bytescale.com/docs/types/StorageLayerInherited#fo
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="folderPath"></a>
 
 ### folderPath Required
 
@@ -46,6 +54,8 @@ Absolute path to a folder. Begins with a `/`. Should not end with a `/`.
 
 *Max Length:* 512
 
+<a id="value"></a>
+
 ### value Required
 
 Storage layer summary information, describing an existing folder's storage layer.
@@ -53,6 +63,8 @@ Storage layer summary information, describing an existing folder's storage layer
 This data type does not contain credentials.
 
 *Type:* [`StorageLayerSummary`](https://www.bytescale.com/docs/types/StorageLayerSummary.md)
+
+<a id="usages"></a>
 
 ## Used by
 

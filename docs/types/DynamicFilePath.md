@@ -2,13 +2,15 @@
 
 # DynamicFilePath
 
-An object containing a [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath#fileName) and/or [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath#folderPath) field.
+An object containing a [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath.md#fileName) and/or [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath.md#folderPath) field.
 
-The [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath#folderPath) may be relative or absolute; paths are relative to the API key's default folder (configured per API key in the Bytescale Dashboard).
+The [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath.md#folderPath) may be relative or absolute; paths are relative to the API key's default folder (configured per API key in the Bytescale Dashboard).
 
 If a field is omitted, the API key's default values will be used for that field. These are configured per API key via the Bytescale Dashboard.
 
 Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -22,6 +24,8 @@ Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -34,7 +38,11 @@ Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="fileName"></a>
 
 ### fileName Optional
 
@@ -52,9 +60,11 @@ Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 
 *Max Length:* 512
 
+<a id="fileNameFallback"></a>
+
 ### fileNameFallback Optional
 
-Fallback file name if the [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath#fileName) is already taken.
+Fallback file name if the [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath.md#fileName) is already taken.
 
 *Example:* `"image.jpg"`
 
@@ -64,15 +74,19 @@ Fallback file name if the [`fileName`](https://www.bytescale.com/docs/types/Dyna
 
 *Max Length:* 512
 
+<a id="fileNameVariablesEnabled"></a>
+
 ### fileNameVariablesEnabled Optional
 
-If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath#fileName) will be replaced. You can escape `{` characters with a `\`.
+If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath.md#fileName) will be replaced. You can escape `{` characters with a `\`.
 
-If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath#fileName) will be taken literally.
+If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/types/DynamicFilePath.md#fileName) will be taken literally.
 
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="folderPath"></a>
 
 ### folderPath Optional
 
@@ -94,15 +108,19 @@ Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 
 *Max Length:* 512
 
+<a id="folderPathVariablesEnabled"></a>
+
 ### folderPathVariablesEnabled Optional
 
-If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath#folderPath) will be replaced. You can escape `{` characters with a `\`.
+If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath.md#folderPath) will be replaced. You can escape `{` characters with a `\`.
 
-If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath#folderPath) will be taken literally.
+If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/types/DynamicFilePath.md#folderPath) will be taken literally.
 
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

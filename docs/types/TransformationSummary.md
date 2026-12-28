@@ -6,11 +6,15 @@ JSON response returned by certain [File Processing APIs](https://www.bytescale.c
 
 Structure varies between [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md) (please see the documentation of each individual [File Processing API](https://www.bytescale.com/docs/file-processing-apis.md)).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
 Arbitrary JSON Object
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -19,6 +23,8 @@ Arbitrary JSON Object
   "exampleArtifact": "/example-artifact.txt"
 }
 ```
+
+<a id="usages"></a>
 
 ## Used by
 

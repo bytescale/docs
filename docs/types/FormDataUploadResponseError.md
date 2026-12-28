@@ -4,6 +4,8 @@
 
 Error from a failed [FormDataUpload](https://www.bytescale.com/docs/upload-api/FormDataUpload.md) request.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +20,8 @@ Error from a failed [FormDataUpload](https://www.bytescale.com/docs/upload-api/F
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -31,7 +35,11 @@ Error from a failed [FormDataUpload](https://www.bytescale.com/docs/upload-api/F
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="error-code"></a>
 
 ### error.code Required
 
@@ -45,9 +53,13 @@ Machine-readable error code.
 
 *Max Length:* 255
 
+<a id="error-details"></a>
+
 ### error.details Optional
 
 Additional machine-readable details relating to the error.
+
+<a id="error-message"></a>
 
 ### error.message Required
 
@@ -59,6 +71,8 @@ Human-readable error message.
 
 *Min Length:* 1
 
+<a id="error-timestamp"></a>
+
 ### error.timestamp Required
 
 Time the error occurred (UTC ISO 8601).
@@ -69,6 +83,8 @@ Time the error occurred (UTC ISO 8601).
 
 *Length:* 24
 
+<a id="formDataFieldName"></a>
+
 ### formDataFieldName Required
 
 The field name that corresponds to this file in the `multipart/form-data` request body.
@@ -78,6 +94,8 @@ The field name that corresponds to this file in the `multipart/form-data` reques
 *Type:* String
 
 *Min Length:* 1
+
+<a id="usages"></a>
 
 ## Used by
 

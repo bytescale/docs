@@ -15,12 +15,14 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
   - `@upload-io/jquery-uploader` is now `@bytescale/upload-widget-jquery`
 - To add a file upload button or dropzone to a web page, use the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md) (`@bytescale/upload-widget`), which has components for React, Angular, Vue and jQuery. To upload without a UI, use the JavaScript SDK (`@bytescale/sdk`): [browser](https://www.bytescale.com/docs/sdks/javascript.md), [Node.js](https://www.bytescale.com/docs/sdks/node-js.md).
 - The JavaScript SDK is the only official SDK (see [SDKs](https://www.bytescale.com/docs/sdks.md)). For any other language, call the [REST API](https://www.bytescale.com/docs/apis.md) at https://api.bytescale.com directly. Do not invent SDK package names for other languages.
-- Files are transformed through their URL. A file's unprocessed URL is https://upcdn.io/{accountId}/raw/{filePath}. Replace `raw` with `image`, `video`, `audio`, `archive` or `antivirus`, then add query parameters. Take parameter names and values from the [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md) pages or the JSON schemas under Specifications. Do not guess them.
+- Files are transformed through their URL. A file's unprocessed URL is https://upcdn.io/{accountId}/raw/{filePath}. Replace `raw` with `image`, `video`, `audio`, `archive` or `antivirus`, then add query parameters. Take parameter names and values from the [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md) pages, which list every parameter with its values. Do not guess them.
+- An image keeps its input format unless you set `f`: a JPEG stays a JPEG. To serve a smaller, modern format, add `f=webp` or `f=avif` (see [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md)).
+- To rewrite a Cloudinary, Filestack or Uploadcare transformation URL, use `POST https://api.bytescale.com/v2/migrations/translate` with `{ "url": "..." }`. The endpoint needs no API key. Set `provider` to the source service when you know it. Otherwise, the `providers` object contains every matching translation. If more than one provider matches, confirm the source service before choosing a result. Read `url`, `match` and `parts` from that provider's entry. Replace a URL automatically only when its match is `Exact`, and show inexact parts to the user for review. See [Migrations](https://www.bytescale.com/docs/migrations.md).
 - Bytescale has two types of API key (see [API keys](https://www.bytescale.com/docs/auth/api-keys.md)). Public API keys (`public_...`) are for frontend code. Secret API keys (`secret_...`) are for backend code only: never put one in frontend code.
 
 ## Getting Started
 
-- [Get Started: Upload Files with the Upload Widget](https://www.bytescale.com/docs.md): Start here: upload your first file with the Bytescale Upload Widget, with links to the SDKs, framework components and processing APIs.
+- [Get Started](https://www.bytescale.com/docs.md): Start here: resize images, convert video and audio, and take uploads, with examples to copy.
 - [Get Started: Upload Files with the JavaScript SDK](https://www.bytescale.com/docs/uploading-with-javascript.md): Getting started: upload a file with the Bytescale JavaScript SDK (@bytescale/sdk), without a UI.
 - [Get Started: Upload Files with cURL](https://www.bytescale.com/docs/uploading-with-curl.md): Getting started: upload a file to Bytescale with cURL and the REST API.
 - [Get Started: Transform Uploaded Files](https://www.bytescale.com/docs/processing-files.md): Getting started: transform an uploaded file by changing /raw/ in its URL to a File Processing API and adding query parameters.
@@ -43,11 +45,40 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 ## Processing APIs
 
 - [File Processing APIs](https://www.bytescale.com/docs/file-processing-apis.md): Overview of the File Processing APIs (image, video, audio, archive and antivirus), with a link to each.
-- [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md): Reference for the Image Processing API: the query parameters for resizing, cropping, converting, editing and optimizing images through /image/ URLs.
-- [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md): Reference for the Video Processing API: the query parameters for converting, resizing, optimizing and compressing video through /video/ URLs.
-- [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md): Reference for the Audio Processing API: the query parameters for converting, trimming, concatenating, optimizing and compressing audio through /audio/ URLs.
+- [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md): How to resize, crop, convert, edit and optimize images through /image/ URLs, with a guide for each.
+- [Image API: Make it smaller](https://www.bytescale.com/docs/image-processing-api/optimize.md): Send far fewer bytes for the same picture, by changing its size, its format and its quality.
+- [Image API: Crop to what matters](https://www.bytescale.com/docs/image-processing-api/crop.md): Get the exact shape you need, and keep the most interesting part of the picture in it.
+- [Image API: Resize](https://www.bytescale.com/docs/image-processing-api/resize.md): Ask for a width, a height or both, and get an image that fits.
+- [Image API: Add a watermark](https://www.bytescale.com/docs/image-processing-api/watermark.md): Put your logo or some text on an image, without touching the original.
+- [Image API: Blur](https://www.bytescale.com/docs/image-processing-api/blur.md): Soften a background, hide a photo until it’s unlocked, or show something while the real image loads.
+- [Image API: Black and white](https://www.bytescale.com/docs/image-processing-api/black-and-white.md): Take the color out, turn it down, or replace it with one of your own.
+- [Image API: API reference](https://www.bytescale.com/docs/image-processing-api/reference.md): Every query parameter of the Image Processing API.
+- [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md): How to convert, resize, optimize and compress video through /video/ URLs, with a guide for each.
+- [Video API: Convert to MP4](https://www.bytescale.com/docs/video-processing-api/convert.md): Turn a video from a phone, a camera or an editor into one that plays in every browser.
+- [Video API: Convert to HLS](https://www.bytescale.com/docs/video-processing-api/stream.md): Make several versions in one go. The player switches between them, so it keeps playing on a slow connection.
+- [Video API: Cut a clip](https://www.bytescale.com/docs/video-processing-api/trim.md): Keep the part you need and leave the rest behind. The original stays as it is.
+- [Video API: Crop for phones](https://www.bytescale.com/docs/video-processing-api/crop.md): Turn a wide video into a tall one that fills a phone’s screen, or a square one for a feed.
+- [Video API: Join two videos](https://www.bytescale.com/docs/video-processing-api/join.md): Add an outro, or play several clips as one video.
+- [Video API: Remove the sound](https://www.bytescale.com/docs/video-processing-api/mute.md): Get a silent copy for a background or a preview, or fix sound that’s too quiet instead.
+- [Video API: API reference](https://www.bytescale.com/docs/video-processing-api/reference.md): Every query parameter of the Video Processing API.
+- [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md): How to convert, compress, trim and level audio through /audio/ URLs, with a guide for each.
+- [Audio API: Even out the volume](https://www.bytescale.com/docs/audio-processing-api/normalize.md): Bring quiet recordings up and loud ones down, so nobody has to reach for the volume.
+- [Audio API: Convert to MP3](https://www.bytescale.com/docs/audio-processing-api/convert.md): Turn recordings, and the sound of videos, into files that play everywhere.
+- [Audio API: Convert to HLS](https://www.bytescale.com/docs/audio-processing-api/stream.md): Make several versions in one go. The player switches between them, so it keeps playing on a slow connection.
+- [Audio API: Cut a clip](https://www.bytescale.com/docs/audio-processing-api/trim.md): Share the best half minute, or take out the silence before someone starts to talk.
+- [Audio API: Add an outro](https://www.bytescale.com/docs/audio-processing-api/join.md): Put the same ending on every episode, or join several recordings into one.
+- [Audio API: Make it smaller](https://www.bytescale.com/docs/audio-processing-api/compress.md): Choose how much data each second takes, and get a file that downloads faster.
+- [Audio API: API reference](https://www.bytescale.com/docs/audio-processing-api/reference.md): Every query parameter of the Audio Processing API.
 - [Archive Processing API](https://www.bytescale.com/docs/archive-processing-api.md): Reference for the Archive Processing API, which compresses and extracts files with TAR, ZIP and GZIP through /archive/ URLs.
 - [Antivirus API](https://www.bytescale.com/docs/antivirus-api.md): Reference for the Antivirus API, which scans uploaded and external files for viruses, trojans and other malware through /antivirus/ URLs.
+
+## Migrate
+
+- [Migrations](https://www.bytescale.com/docs/migrations.md): The services Bytescale has a migration guide for (Cloudinary, Filestack and Uploadcare), with a link to each guide. Each guide maps that service's URL parameters to Bytescale's, and has a URL translator with an API.
+- [URL Translator for Cloudinary, Filestack and Uploadcare URLs](https://www.bytescale.com/docs/migrations/url-translator.md): Translates Cloudinary, Filestack and Uploadcare URLs into Bytescale URLs: enter one URL or a web page that uses them, with no account, and see each part that has no exact equivalent.
+- [Migrate from Cloudinary to Bytescale](https://www.bytescale.com/docs/migrations/cloudinary.md): How to migrate from Cloudinary to Bytescale: a URL translator with an API, serving your existing files without copying them, moving your uploads, and each Cloudinary parameter mapped to its Bytescale equivalent.
+- [Migrate from Filestack to Bytescale](https://www.bytescale.com/docs/migrations/filestack.md): How to migrate from Filestack to Bytescale: a URL translator with an API, connecting or copying your existing files, moving your uploads, and each Filestack parameter mapped to its Bytescale equivalent.
+- [Migrate from Uploadcare to Bytescale](https://www.bytescale.com/docs/migrations/uploadcare.md): How to migrate from Uploadcare to Bytescale: a URL translator with an API, serving your existing files without copying them, moving your uploads, and each Uploadcare parameter mapped to its Bytescale equivalent.
 
 ## Core APIs
 
@@ -81,9 +112,9 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [GetJob](https://www.bytescale.com/docs/job-api/GetJob.md): Gets information on a background job.
 - [ListRecentJobs](https://www.bytescale.com/docs/job-api/ListRecentJobs.md): Lists the most recently created jobs for each specified job type.
 - [CancelJob](https://www.bytescale.com/docs/job-api/CancelJob.md): Cancels an in-progress background job.
-- [Cache API](https://www.bytescale.com/docs/cache-api.md): Cache API endpoints: ResetCache, ListPermanentCache.
-- [ResetCache](https://www.bytescale.com/docs/cache-api/ResetCache.md): Resets the Bytescale CDN cache for a specific path, path prefix, or for your entire account.
+- [Cache API](https://www.bytescale.com/docs/cache-api.md): Cache API endpoints: ListPermanentCache, ResetCache.
 - [ListPermanentCache](https://www.bytescale.com/docs/cache-api/ListPermanentCache.md): Lists files stored in the permanent cache.
+- [ResetCache](https://www.bytescale.com/docs/cache-api/ResetCache.md): Resets the Bytescale CDN cache for a specific path, path prefix, or for your entire account.
 
 ## Data Types
 
@@ -113,6 +144,8 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [BytescaleJwtTagPermissions](https://www.bytescale.com/docs/types/BytescaleJwtTagPermissions.md): Specifies which tags the user can associate with their file uploads.
 - [CancelJobParams](https://www.bytescale.com/docs/types/CancelJobParams.md): Parameter object passed to the CancelJob method in the Bytescale SDKs.
 - [CancellationToken](https://www.bytescale.com/docs/types/CancellationToken.md): Cancellation token used in the Bytescale SDKs to make certain operations (e.g. file uploads) cancellable by the calling code.
+- [CloudinaryStorage](https://www.bytescale.com/docs/types/CloudinaryStorage.md): Storage layer that reads files from a Cloudinary product environment.
+- [CloudinaryStorageWithoutCredentials](https://www.bytescale.com/docs/types/CloudinaryStorageWithoutCredentials.md): The same data structure as CloudinaryStorage, but with its credentials removed.
 - [CompleteMultipartUploadResponse](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponse.md): Response body for CompleteUploadPart.
 - [CompleteMultipartUploadResponseCompleted](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponseCompleted.md): Response body for CompleteUploadPart when the final upload part is marked as completed.
 - [CompleteMultipartUploadResponsePending](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponsePending.md): Response body for CompleteUploadPart when additional upload parts still need to be marked as completed.
@@ -145,7 +178,18 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [FileMetadata](https://www.bytescale.com/docs/types/FileMetadata.md): The file metadata specified in the original upload request as a JSON object.
 - [FilePathDefinition](https://www.bytescale.com/docs/types/FilePathDefinition.md): The path to upload the file to.
 - [FileSummary](https://www.bytescale.com/docs/types/FileSummary.md): Summary information about a file (a subset of the FileDetails type).
+- [FilestackStorage](https://www.bytescale.com/docs/types/FilestackStorage.md): Storage layer that reads files from Filestack.
+- [FilestackStorageWithoutCredentials](https://www.bytescale.com/docs/types/FilestackStorageWithoutCredentials.md): The same data structure as FilestackStorage, but with its credentials removed.
 - [FolderDetails](https://www.bytescale.com/docs/types/FolderDetails.md): Full details of a given folder.
+- [FolderFallbackChange](https://www.bytescale.com/docs/types/FolderFallbackChange.md): When the folder's fallback was last set, changed or removed.
+- [FolderFallbackDailyReadCount](https://www.bytescale.com/docs/types/FolderFallbackDailyReadCount.md): Structure, example and properties of the FolderFallbackDailyReadCount data type.
+- [FolderFallbackRecentFile](https://www.bytescale.com/docs/types/FolderFallbackRecentFile.md): Structure, example and properties of the FolderFallbackRecentFile data type.
+- [FolderFallbackUsage](https://www.bytescale.com/docs/types/FolderFallbackUsage.md): How many reads this folder has served from its fallback folder since the fallback was last set or changed, and when the most recent one was.
+- [FolderMigration](https://www.bytescale.com/docs/types/FolderMigration.md): A migration's progress, recorded on its destination folder.
+- [FolderMigrationConfirmation](https://www.bytescale.com/docs/types/FolderMigrationConfirmation.md): Structure, example and properties of the FolderMigrationConfirmation data type.
+- [FolderMigrationCopy](https://www.bytescale.com/docs/types/FolderMigrationCopy.md): Structure, example and properties of the FolderMigrationCopy data type.
+- [FolderMigrationCopyOmission](https://www.bytescale.com/docs/types/FolderMigrationCopyOmission.md): Structure, example and properties of the FolderMigrationCopyOmission data type.
+- [FolderMigrationRun](https://www.bytescale.com/docs/types/FolderMigrationRun.md): Structure, example and properties of the FolderMigrationRun data type.
 - [FolderSettings](https://www.bytescale.com/docs/types/FolderSettings.md): The folder's settings, including its description, public download permissions, and storage layer.
 - [FolderSettingsInherited](https://www.bytescale.com/docs/types/FolderSettingsInherited.md): The FolderSettings inherited by the current path.
 - [FolderSummary](https://www.bytescale.com/docs/types/FolderSummary.md): Summary information about a folder (a subset of the FolderDetails type).
@@ -227,6 +271,8 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [UploadWidgetPendingFile](https://www.bytescale.com/docs/types/UploadWidgetPendingFile.md): Represents a file in the Bytescale Upload Widget that hasn't finished uploading.
 - [UploadWidgetResult](https://www.bytescale.com/docs/types/UploadWidgetResult.md): The result returned by the Upload Widget.
 - [UploadWidgetStyles](https://www.bytescale.com/docs/types/UploadWidgetStyles.md): Styling options for the Upload Widget.
+- [UploadcareStorage](https://www.bytescale.com/docs/types/UploadcareStorage.md): Storage layer that reads files from an Uploadcare project.
+- [UploadcareStorageWithoutCredentials](https://www.bytescale.com/docs/types/UploadcareStorageWithoutCredentials.md): The same data structure as UploadcareStorage, but with its credentials removed.
 - [UploadedFile](https://www.bytescale.com/docs/types/UploadedFile.md): Represents a file successfully uploaded by the Upload Widget or the Bytescale JavaScript SDK.
 - [WebStorage](https://www.bytescale.com/docs/types/WebStorage.md): Storage layer used for serving files from external HTTP origins.
 - [WebStorageQueryStringForwarding](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md): This object is used for the value of the queryStringForwarding field on the WebStorage object, and defines how user-provided query strings are forwarded to the HTTP origin.
@@ -237,7 +283,7 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [Authentication](https://www.bytescale.com/docs/auth.md): The ways to authenticate requests to the Bytescale API and CDN: no authentication, API keys (HTTP Bearer or Basic), JWTs (HTTP Bearer or cookie), API key plus JWT, and Secure URLs.
 - [Configuring API Keys](https://www.bytescale.com/docs/auth/api-keys.md): The types of Bytescale API key (secret and public) and how to configure a key's permissions.
 - [Generating JWTs](https://www.bytescale.com/docs/auth/generating-jwts.md): How to issue Bytescale JWTs from your backend, to grant your users access to private files and administrative API operations at runtime.
-- [Single Sign-On (SSO)](https://www.bytescale.com/docs/auth/sso.md): How to set up SAML-based single sign-on (SSO) for the Bytescale Dashboard with your identity provider. An Enterprise Plan feature.
+- [Single Sign-On (SSO)](https://www.bytescale.com/docs/auth/sso.md): How to set up SAML-based single sign-on (SSO) for the Bytescale Dashboard with your identity provider. A Business Plan feature.
 - [Google Workspace](https://www.bytescale.com/docs/auth/sso/google-workspace.md): Step-by-step setup of Google Workspace as a SAML identity provider for the Bytescale Dashboard.
 - [Microsoft Entra ID](https://www.bytescale.com/docs/auth/sso/microsoft-entra-id.md): Step-by-step setup of Microsoft Entra ID (formerly Azure AD) as a SAML identity provider for the Bytescale Dashboard.
 - [Okta](https://www.bytescale.com/docs/auth/sso/okta.md): Step-by-step setup of Okta as a SAML identity provider for the Bytescale Dashboard.
@@ -247,8 +293,8 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [Expiring URLs](https://www.bytescale.com/docs/secure-urls/expiring-urls.md): How to use the exp query parameter to make a file URL invalid after a given time.
 - [URL Metadata](https://www.bytescale.com/docs/secure-urls/url-metadata.md): How to attach custom meta-* tracking parameters to Bytescale URLs without reducing permanent cache hits.
 - [Expiring Files (TTLs)](https://www.bytescale.com/docs/rules/expiring-files.md): How to delete files automatically after a period of time, using Time To Live (TTL) rules.
-- [Storage Options](https://www.bytescale.com/docs/storage/sources.md): The storage options Bytescale supports (built-in storage, AWS S3, S3-compatible services, Azure Storage, Cloudflare R2, DigitalOcean Spaces, Google Storage and external HTTP URLs), with a link to each guide.
-- [Built-in Storage](https://www.bytescale.com/docs/storage/sources/built-in.md): About Bytescale's built-in storage, which is pre-integrated into every account and needs no setup.
+- [Storage Options](https://www.bytescale.com/docs/storage/sources.md): The storage options Bytescale supports (built-in storage, AWS S3 and other buckets, Azure Storage, external HTTP URLs, Cloudinary, Uploadcare and Filestack), with a link to each guide.
+- [Built-in Storage](https://www.bytescale.com/docs/storage/sources/built-in.md): Use Bytescale's built-in storage for faster image transformations, file copies, and moves. Built-in storage is available in every account with no setup.
 - [AWS S3](https://www.bytescale.com/docs/storage/sources/aws-s3.md): How to connect an AWS S3 bucket to Bytescale, so you can upload to it and transform, optimize and serve its files.
 - [Generic S3](https://www.bytescale.com/docs/storage/sources/generic-s3.md): How to connect an S3-compatible storage service to Bytescale, so you can upload to it and transform, optimize and serve its files.
 - [Azure Storage](https://www.bytescale.com/docs/storage/sources/azure-storage.md): How to connect Azure Storage to Bytescale, so you can transform, optimize and deliver its files without moving them.
@@ -257,6 +303,10 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 - [Google Storage](https://www.bytescale.com/docs/storage/sources/google-storage.md): How to connect a Google Storage bucket to Bytescale, so you can upload to it and transform, optimize and serve its files.
 - [External HTTP URL](https://www.bytescale.com/docs/storage/sources/http.md): How to add your site's base URL as an external HTTP file source, so Bytescale can process and optimize files that are hosted elsewhere.
 - [Cloudflare Setup Guide](https://www.bytescale.com/docs/storage/sources/http/cloudflare-setup-guide.md): Setup guide for external HTTP URL sources that point to a website or API behind Cloudflare.
+- [Cloudinary](https://www.bytescale.com/docs/storage/sources/cloudinary.md): How to connect your Cloudinary account to a Bytescale folder, so Bytescale can serve, transform and copy its files without changing anything in Cloudinary.
+- [Uploadcare](https://www.bytescale.com/docs/storage/sources/uploadcare.md): How to connect your Uploadcare project to a Bytescale folder, so Bytescale can serve, transform and copy its files without changing anything in Uploadcare.
+- [Filestack](https://www.bytescale.com/docs/storage/sources/filestack.md): How to connect Filestack to a Bytescale folder, so Bytescale can serve, transform and copy your files by their handles without changing anything in Filestack.
+- [Fallback Folders](https://www.bytescale.com/docs/storage/fallback-folders.md): How a Bytescale folder can read the files it does not have from another folder, so your URLs keep working while you copy files into Bytescale.
 - [Multipart File Uploads](https://www.bytescale.com/docs/multipart-file-uploads.md): What multipart file uploads are, their benefits, and how to implement one manually with the Upload API (the Upload Widget and SDKs do it for you).
 - [Path Variables](https://www.bytescale.com/docs/path-variables.md): The path variables you can use in the folderPath and fileName fields of an upload, which are replaced with values during the upload.
 - [Content Security Policy (HTTP CSP Header)](https://www.bytescale.com/docs/csp.md): The Content-Security-Policy directives your site needs in order to work with Bytescale.
@@ -267,7 +317,7 @@ Every page below is Markdown. Any docs page at https://www.bytescale.com/docs/..
 ## Specifications
 
 - [Bytescale API (OpenAPI 3)](https://api.bytescale.com/docs/openapi-spec-v3.json): Every REST endpoint, request, response and data type. Large: when reading, prefer the per-endpoint pages above.
-- [Image Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/image-processing-api.json): Documented query parameters and values for /image/ URLs.
-- [Video Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/video-processing-api.json): Documented query parameters and values for /video/ URLs.
-- [Audio Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/audio-processing-api.json): Documented query parameters and values for /audio/ URLs.
-- [Archive Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/archive-processing-api.json): Documented query parameters and values for /archive/ URLs.
+- [Image Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/image-processing-api.json): The settings model behind /image/ URLs, for tools. To read the query parameters, use the Image Processing API page above.
+- [Video Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/video-processing-api.json): The settings model behind /video/ URLs, for tools. To read the query parameters, use the Video Processing API page above.
+- [Audio Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/audio-processing-api.json): The settings model behind /audio/ URLs, for tools. To read the query parameters, use the Audio Processing API page above.
+- [Archive Processing API parameters (JSON Schema)](https://www.bytescale.com/docs/specs/archive-processing-api.json): The settings model behind /archive/ URLs, for tools. To read the query parameters, use the Archive Processing API page above.

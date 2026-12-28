@@ -8,6 +8,10 @@ You can use [ListFolder](https://www.bytescale.com/docs/folder-api/ListFolder.md
 
 **External storage:** external files are only deleted when you directly delete a file or subfolder of a folder that has external storage configured. If you delete the folder itself, only the mapping is removed.
 
+**Fallbacks and mounts:** deleting a folder also removes its `fallback` or `mount`, if it has one. The files in the other folder are not deleted, but this folder no longer serves them. Only account admins can set these fields, but anyone with permission to delete the folder can remove them this way.
+
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +22,8 @@ You can use [ListFolder](https://www.bytescale.com/docs/folder-api/ListFolder.md
   "recursive": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -30,7 +36,11 @@ You can use [ListFolder](https://www.bytescale.com/docs/folder-api/ListFolder.md
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="deleteFiles"></a>
 
 ### deleteFiles Optional
 
@@ -40,6 +50,8 @@ If `true` then deletes files.
 
 *Type:* Boolean
 
+<a id="deleteVirtualFolders"></a>
+
 ### deleteVirtualFolders Optional
 
 If `true` then deletes virtual folders (virtual folders are folders created using the [PutFolder](https://www.bytescale.com/docs/folder-api/PutFolder.md) operation).
@@ -47,6 +59,8 @@ If `true` then deletes virtual folders (virtual folders are folders created usin
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="folderPath"></a>
 
 ### folderPath Required
 
@@ -60,15 +74,19 @@ The folder to delete.
 
 *Max Length:* 512
 
+<a id="recursive"></a>
+
 ### recursive Optional
 
-If `true` then deletes files and folder settings that descend [`folderPath`](https://www.bytescale.com/docs/types/DeleteFolderRequest#folderPath).
+If `true` then deletes files and folder settings that descend [`folderPath`](https://www.bytescale.com/docs/types/DeleteFolderRequest.md#folderPath).
 
-If `false` then only deletes files that are direct children of [`folderPath`](https://www.bytescale.com/docs/types/DeleteFolderRequest#folderPath) and only deletes the folder settings of the current folder (if any). Does not delete the folder settings of any child or descendant folders.
+If `false` then only deletes files that are direct children of [`folderPath`](https://www.bytescale.com/docs/types/DeleteFolderRequest.md#folderPath) and only deletes the folder settings of the current folder (if any). Does not delete the folder settings of any child or descendant folders.
 
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,6 +4,8 @@
 
 This object is the 1st parameter passed to the `onProgress` callback in the [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md): `UploadManager.upload({ ..., onProgress})`.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ This object is the 1st parameter passed to the `onProgress` callback in the [Byt
   "progress": Integer
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -24,7 +28,11 @@ This object is the 1st parameter passed to the `onProgress` callback in the [Byt
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="bytesSent"></a>
 
 ### bytesSent Required
 
@@ -38,6 +46,8 @@ Note: this value is smoothed using an exponential moving average (EMA).
 
 *Minimum:* `0`
 
+<a id="bytesTotal"></a>
+
 ### bytesTotal Required
 
 Total size of the file being uploaded.
@@ -47,6 +57,8 @@ Total size of the file being uploaded.
 *Type:* Integer
 
 *Minimum:* `0`
+
+<a id="progress"></a>
 
 ### progress Required
 

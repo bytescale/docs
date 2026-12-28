@@ -4,6 +4,8 @@
 
 The configuration object passed to the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md)'s `open()` method has this structure:
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -28,6 +30,8 @@ The configuration object passed to the [Upload Widget](https://www.bytescale.com
   "tags": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -136,7 +140,11 @@ The configuration object passed to the [Upload Widget](https://www.bytescale.com
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="apiKey"></a>
 
 ### apiKey Required
 
@@ -147,6 +155,8 @@ Public API key (can be used in frontend code).
 *Type:* String
 
 *Length:* 35
+
+<a id="container"></a>
 
 ### container Optional
 
@@ -160,13 +170,17 @@ Supported values:
 
 - `object`: a DOM element.
 
-Only add this property if [`layout`](https://www.bytescale.com/docs/types/UploadWidgetConfig#layout) is set to `"inline"`.
+Only add this property if [`layout`](https://www.bytescale.com/docs/types/UploadWidgetConfig.md#layout) is set to `"inline"`.
+
+<a id="editor"></a>
 
 ### editor Optional
 
 Image editor options for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
 *Type:* [`UploadWidgetEditor`](https://www.bytescale.com/docs/types/UploadWidgetEditor.md)
+
+<a id="layout"></a>
 
 ### layout Optional
 
@@ -176,7 +190,7 @@ If `"modal"` is used, then the [Upload Widget](https://www.bytescale.com/docs/up
 
 If `"inline"` is used, then the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md) will render as an inline dropzone when `open()` is called.
 
-If `"inline"` is used, then you must set the [`container`](https://www.bytescale.com/docs/types/UploadWidgetConfig#container) property to point to the element you want to render the dropzone widget inside.
+If `"inline"` is used, then you must set the [`container`](https://www.bytescale.com/docs/types/UploadWidgetConfig.md#container) property to point to the element you want to render the dropzone widget inside.
 
 *Default:* `"modal"`
 
@@ -184,11 +198,15 @@ If `"inline"` is used, then you must set the [`container`](https://www.bytescale
 
 *Allowed Values:* `"inline"`, `"modal"`
 
+<a id="locale"></a>
+
 ### locale Optional
 
 Text to appear in the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md)'s buttons and other UI elements. Defaults to the EN/US locale.
 
 *Type:* [`UploadWidgetLocale`](https://www.bytescale.com/docs/types/UploadWidgetLocale.md)
+
+<a id="maxFileCount"></a>
 
 ### maxFileCount Optional
 
@@ -198,6 +216,8 @@ Maximum number of files allowed.
 
 *Type:* Number
 
+<a id="maxFileSizeBytes"></a>
+
 ### maxFileSizeBytes Optional
 
 Maximum file size allowed.
@@ -205,6 +225,8 @@ Maximum file size allowed.
 *Default:* `infinity`
 
 *Type:* Number
+
+<a id="metadata"></a>
 
 ### metadata Optional
 
@@ -214,6 +236,8 @@ You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/doc
 
 *Type:* [`FileMetadata`](https://www.bytescale.com/docs/types/FileMetadata.md)
 
+<a id="mimeTypes"></a>
+
 ### mimeTypes Optional
 
 File type filter.
@@ -221,6 +245,8 @@ File type filter.
 *Example:* `["image/jpeg"]`
 
 *Type:* String\[\]
+
+<a id="multi"></a>
 
 ### multi Optional
 
@@ -230,6 +256,8 @@ Enables/disables multiple file uploads.
 
 *Type:* Boolean
 
+<a id="onInit"></a>
+
 ### onInit Optional
 
 Callback taking a parameter of type [`UploadWidgetMethods`](https://www.bytescale.com/docs/types/UploadWidgetMethods.md).
@@ -237,6 +265,8 @@ Callback taking a parameter of type [`UploadWidgetMethods`](https://www.bytescal
 Fired once when the widget is first displayed.
 
 *Type:* Function
+
+<a id="onPreUpload"></a>
 
 ### onPreUpload Optional
 
@@ -250,6 +280,8 @@ Returns a `Promise` of [`UploadWidgetOnPreUploadResult`](https://www.bytescale.c
 
 *Type:* Function
 
+<a id="onUpdate"></a>
+
 ### onUpdate Optional
 
 Callback taking a parameter of type [`UploadWidgetOnUpdateEvent`](https://www.bytescale.com/docs/types/UploadWidgetOnUpdateEvent.md).
@@ -258,11 +290,15 @@ Fired each time a file is uploaded or removed.
 
 *Type:* Function
 
+<a id="path"></a>
+
 ### path Optional
 
 The path to upload the file(s) to.
 
 *Type:* [`FilePathDefinition`](https://www.bytescale.com/docs/types/FilePathDefinition.md)
+
+<a id="showFinishButton"></a>
 
 ### showFinishButton Optional
 
@@ -274,6 +310,8 @@ If `showFinishButton = false`, `multi = false`, and `layout = "modal"`, then the
 
 *Type:* Boolean
 
+<a id="showRemoveButton"></a>
+
 ### showRemoveButton Optional
 
 Shows/hides the 'remove' button, which is displayed next to each file after it's uploaded.
@@ -282,11 +320,15 @@ Shows/hides the 'remove' button, which is displayed next to each file after it's
 
 *Type:* Boolean
 
+<a id="styles"></a>
+
 ### styles Optional
 
 Styling options for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
 *Type:* [`UploadWidgetStyles`](https://www.bytescale.com/docs/types/UploadWidgetStyles.md)
+
+<a id="tags"></a>
 
 ### tags Optional
 

@@ -4,6 +4,8 @@
 
 Specifies the folder settings to use when creating or updating a folder.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ Specifies the folder settings to use when creating or updating a folder.
   "storageLayer": PatchFolderStorageLayer
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -55,7 +59,11 @@ Specifies the folder settings to use when creating or updating a folder.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="description"></a>
 
 ### description Optional
 
@@ -63,17 +71,23 @@ Specifies the folder description to use when creating or updating a folder.
 
 *Type:* [`PatchFolderDescription`](https://www.bytescale.com/docs/types/PatchFolderDescription.md)
 
+<a id="publicPermissions"></a>
+
 ### publicPermissions Optional
 
 Specifies the public permissions to use when creating or updating a folder.
 
 *Type:* [`PatchFolderPublicPermissions`](https://www.bytescale.com/docs/types/PatchFolderPublicPermissions.md)
 
+<a id="storageLayer"></a>
+
 ### storageLayer Optional
 
 Specifies the storage layer to use when creating or updating a folder.
 
 *Type:* [`PatchFolderStorageLayer`](https://www.bytescale.com/docs/types/PatchFolderStorageLayer.md)
+
+<a id="usages"></a>
 
 ## Used by
 

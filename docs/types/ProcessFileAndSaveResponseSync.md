@@ -4,6 +4,8 @@
 
 Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md) operations where the [File Processing API](https://www.bytescale.com/docs/file-processing-apis.md) operation is synchronous (e.g. an image processing job).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,6 +18,8 @@ Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/P
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -27,7 +31,11 @@ Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/P
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -35,13 +43,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="async"></a>
 
 ### async Required
 
@@ -53,9 +63,11 @@ For synchronous operations, the response body will contain links to the transfor
 
 *Value:* `false`
 
+<a id="filePath"></a>
+
 ### filePath Required
 
-The [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#filePath) of the transformed file.
+The [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#filePath) of the transformed file.
 
 If the transformation produces multiple artifacts, each artifact will be created as a child of this path.
 
@@ -67,13 +79,15 @@ If the transformation produces multiple artifacts, each artifact will be created
 
 *Max Length:* 512
 
+<a id="fileUrl"></a>
+
 ### fileUrl Required
 
-The [`fileUrl`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#fileUrl) of the transformed file.
+The [`fileUrl`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#fileUrl) of the transformed file.
 
 If the transformation produces multiple artifacts, each artifact will be created as a child of this URL.
 
-We recommend saving the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#filePath) to your database instead of the [`fileUrl`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#fileUrl).
+We recommend saving the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#filePath) to your database instead of the [`fileUrl`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#fileUrl).
 
 *Example:* `"https://upcdn.io/A623uY2/raw/my-processed-image.jpg"`
 
@@ -83,15 +97,19 @@ We recommend saving the [`filePath`](https://www.bytescale.com/docs/types/Proces
 
 *Max Length:* 255
 
+<a id="summary"></a>
+
 ### summary Optional
 
-Contains the contents of the file referenced by the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#filePath).
+Contains the contents of the file referenced by the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#filePath).
 
-For some transformations, the [`summary`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#summary) may contain links to other artifacts produced by the transformation. These artifacts can be accessed by appending the artifact's path to the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#filePath) and [`fileUrl`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#fileUrl) field values above.
+For some transformations, the [`summary`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#summary) may contain links to other artifacts produced by the transformation. These artifacts can be accessed by appending the artifact's path to the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#filePath) and [`fileUrl`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#fileUrl) field values above.
 
-This field is only present when the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync#filePath) references a JSON file.
+This field is only present when the [`filePath`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md#filePath) references a JSON file.
 
 *Type:* [`TransformationSummary`](https://www.bytescale.com/docs/types/TransformationSummary.md)
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -22,7 +22,6 @@ Install the [JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md) 
         apiKey: "free" // Get API key: https://www.bytescale.com/get-started
       });
 
-
       const onFileSelected = async event => {
         const file = event.target.files[0];
         try {
@@ -42,18 +41,16 @@ Install the [JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md) 
 
 Or with NPM:
 
-```
+```bash
 npm install @bytescale/sdk
 ```
 
 ```javascript
 import * as Bytescale from "@bytescale/sdk";
 
-
 const uploadManager = new Bytescale.UploadManager({
   apiKey: "free" // Get API key: https://www.bytescale.com/get-started
 });
-
 
 const onFileSelected = async event => {
   const file = event.target.files[0];
@@ -64,7 +61,6 @@ const onFileSelected = async event => {
     alert(`Error:\n${e.message}`);
   }
 }
-
 
 //
 // <input type="file" onchange="onFileSelected(event)" />
@@ -91,8 +87,8 @@ Learn more about downloading and processing files:
 
 [Downloading Files Read the docs](https://www.bytescale.com/docs/file-api/DownloadFile.md)
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)

@@ -36,7 +36,6 @@ async function listUploadParts(params) {
   return result;
 }
 
-
 listUploadParts({
   accountId: "YOUR_ACCOUNT_ID",
   apiKey: "YOUR_API_KEY",
@@ -59,11 +58,17 @@ Response (200)
 }
 ```
 
+<a id="response-body"></a>
+
 ## Response Body
 
 [See full details](https://www.bytescale.com/docs/types/UploadPartList.md)
 
+<a id="path-params"></a>
+
 ## URL Path Parameters
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -71,13 +76,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="uploadId"></a>
 
 ### uploadId Required
 
@@ -89,7 +96,11 @@ The ID for the [multipart file upload](https://www.bytescale.com/docs/multipart-
 
 *Length:* 16
 
+<a id="request-headers"></a>
+
 ## Request Headers
+
+<a id="Authorization"></a>
 
 ### Authorization Required
 
@@ -101,6 +112,6 @@ Add **one** of these `Authorization` header values to your request:
 
 For advanced options, please see:
 
-[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+[Authentication](https://www.bytescale.com/docs/auth.md)
 
 *Type:* String

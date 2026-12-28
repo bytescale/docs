@@ -2,6 +2,8 @@
 
 # PermanentCacheFile
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,7 +15,11 @@
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="id"></a>
 
 ### id Required
 
@@ -21,11 +27,15 @@ Stable identifier for this cache entry, including when multiple entries share a 
 
 *Type:* String
 
+<a id="lastModified"></a>
+
 ### lastModified Required
 
 Last modification time as milliseconds since the Unix epoch.
 
 *Type:* Number
+
+<a id="path"></a>
 
 ### path Required
 
@@ -33,11 +43,15 @@ Account-relative cache path with its delivery method. Query values are hidden.
 
 *Type:* String
 
+<a id="size"></a>
+
 ### size Required
 
 Size in bytes.
 
 *Type:* Number
+
+<a id="usages"></a>
 
 ## Used by
 

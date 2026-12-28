@@ -4,6 +4,8 @@
 
 This object should be returned by the `onPreUpload` callback in the [`UploadWidgetConfig`](https://www.bytescale.com/docs/types/UploadWidgetConfig.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ This object should be returned by the `onPreUpload` callback in the [`UploadWidg
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -21,7 +25,11 @@ This object should be returned by the `onPreUpload` callback in the [`UploadWidg
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="errorMessage"></a>
 
 ### errorMessage Optional
 
@@ -32,6 +40,8 @@ The file will not be uploaded if a value is returned for this field.
 *Example:* `"Uh oh! This file failed our custom validation."`
 
 *Type:* String
+
+<a id="transformedFile"></a>
 
 ### transformedFile Optional
 

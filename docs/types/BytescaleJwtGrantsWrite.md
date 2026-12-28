@@ -6,6 +6,8 @@ Write-based permissions to grant to the user for a given file/folder path.
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,7 +17,11 @@ Write-based permissions to grant to the user for a given file/folder path.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="file"></a>
 
 ### file Optional
 
@@ -23,11 +29,15 @@ Write-based permissions to grant to the user for a given file path.
 
 *Type:* [`BytescaleJwtGrantsWriteFiles`](https://www.bytescale.com/docs/types/BytescaleJwtGrantsWriteFiles.md)
 
+<a id="folder"></a>
+
 ### folder Optional
 
 Write-based permissions to grant to the user for a given folder path.
 
 *Type:* [`BytescaleJwtGrantsWriteFolders`](https://www.bytescale.com/docs/types/BytescaleJwtGrantsWriteFolders.md)
+
+<a id="usages"></a>
 
 ## Used by
 

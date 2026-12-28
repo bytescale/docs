@@ -13,7 +13,7 @@ POST /v2/accounts/{accountId}/uploads/form_data
 ```bash
 curl "https://api.bytescale.com/v2/accounts/{accountId}/uploads/form_data" \
      -H "Authorization: Bearer YOUR_API_KEY" \
-     -F file=@image.jpg # File must exist locally. Always include the '@'.
+     -F file=@launch.jpg # File must exist locally. Always include the '@'.
 ```
 
 **JavaScript request example:**
@@ -42,7 +42,6 @@ async function formDataUpload(params) {
   return result;
 }
 
-
 formDataUpload({
   accountId: "YOUR_ACCOUNT_ID",
   apiKey: "YOUR_API_KEY",
@@ -58,7 +57,7 @@ formDataUpload({
 //  },
 //  anotherCustomField: 42
 //},
-// originalFileName: "image.jpg",
+// originalFileName: "launch.jpg",
 // querystring: {
 //  fileName: "image.jpg",
 //  fileNameFallback: "image.jpg",
@@ -100,6 +99,8 @@ Response (200)
 }
 ```
 
+<a id="request-body"></a>
+
 ## Request Body
 
 Multipart form data containing the files to upload.
@@ -110,11 +111,17 @@ Each multipart form data part must include:
 - The file's MIME type.
 - The file's name (optional).
 
+<a id="response-body"></a>
+
 ## Response Body
 
 [See full details](https://www.bytescale.com/docs/types/FormDataUploadResponse.md)
 
+<a id="path-params"></a>
+
 ## URL Parameters Path
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -122,7 +129,7 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
@@ -130,7 +137,11 @@ This is visible on the settings page:
 
 *Length:* 7
 
+<a id="querystring-params"></a>
+
 ## URL Parameters Querystring
+
+<a id="fileName"></a>
 
 ### fileName Optional
 
@@ -140,7 +151,7 @@ Must not contain `/`.
 
 Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 
-Conditional: only allowed if [`filePath`](https://www.bytescale.com/docs/upload-api/FormDataUpload#filePath) is not set.
+Conditional: only allowed if [`filePath`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#filePath) is not set.
 
 *Example:* `"image.jpg"`
 
@@ -150,15 +161,17 @@ Conditional: only allowed if [`filePath`](https://www.bytescale.com/docs/upload-
 
 *Max Length:* 512
 
+<a id="fileNameFallback"></a>
+
 ### fileNameFallback Optional
 
-The file name to use if [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload#fileName) is already taken.
+The file name to use if [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#fileName) is already taken.
 
 Must not contain `/`.
 
 Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 
-Conditional: only allowed if [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload#fileName) is set.
+Conditional: only allowed if [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#fileName) is set.
 
 *Example:* `"image.jpg"`
 
@@ -168,15 +181,19 @@ Conditional: only allowed if [`fileName`](https://www.bytescale.com/docs/upload-
 
 *Max Length:* 512
 
+<a id="fileNameVariablesEnabled"></a>
+
 ### fileNameVariablesEnabled Optional
 
-If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload#fileName) will be replaced. You can escape `{` characters with a `\`.
+If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#fileName) will be replaced. You can escape `{` characters with a `\`.
 
-If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload#fileName) will be taken literally.
+If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#fileName) will be taken literally.
 
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="filePath"></a>
 
 ### filePath Optional
 
@@ -186,7 +203,7 @@ Must begin with `/` and should end with the file's name.
 
 Does not support [path variables](https://www.bytescale.com/docs/path-variables.md).
 
-Conditional: only include if both [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload#fileName) and [`folderPath`](https://www.bytescale.com/docs/upload-api/FormDataUpload#folderPath) are not set.
+Conditional: only include if both [`fileName`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#fileName) and [`folderPath`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#folderPath) are not set.
 
 *Example:* `"/uploads/image.jpg"`
 
@@ -196,6 +213,8 @@ Conditional: only include if both [`fileName`](https://www.bytescale.com/docs/up
 
 *Max Length:* 512
 
+<a id="folderPath"></a>
+
 ### folderPath Optional
 
 The path to upload the file to (excluding the file's name).
@@ -204,7 +223,7 @@ Must begin with `/` but should not end with `/`.
 
 Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 
-Conditional: only allowed if [`filePath`](https://www.bytescale.com/docs/upload-api/FormDataUpload#filePath) is not set.
+Conditional: only allowed if [`filePath`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#filePath) is not set.
 
 *Example:* `"/uploads"`
 
@@ -214,15 +233,19 @@ Conditional: only allowed if [`filePath`](https://www.bytescale.com/docs/upload-
 
 *Max Length:* 512
 
+<a id="folderPathVariablesEnabled"></a>
+
 ### folderPathVariablesEnabled Optional
 
-If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/upload-api/FormDataUpload#folderPath) will be replaced. You can escape `{` characters with a `\`.
+If `true` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#folderPath) will be replaced. You can escape `{` characters with a `\`.
 
-If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/upload-api/FormDataUpload#folderPath) will be taken literally.
+If `false` then [path variables](https://www.bytescale.com/docs/path-variables.md) like `{UTC_DATE}` in the [`folderPath`](https://www.bytescale.com/docs/upload-api/FormDataUpload.md#folderPath) will be taken literally.
 
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="tag"></a>
 
 ### tag Optional
 
@@ -238,7 +261,11 @@ This parameter can be set multiple times.
 
 *Type:* String
 
+<a id="request-headers"></a>
+
 ## Request Headers
+
+<a id="Authorization"></a>
 
 ### Authorization Required
 
@@ -250,9 +277,11 @@ Add **one** of these `Authorization` header values to your request:
 
 For advanced options, please see:
 
-[https://www.bytescale.com/docs/auth](https://www.bytescale.com/docs/auth.md)
+[Authentication](https://www.bytescale.com/docs/auth.md)
 
 *Type:* String
+
+<a id="Content-Type"></a>
 
 ### Content-Type Required
 
@@ -261,6 +290,8 @@ This endpoints requires a multipart form data body.
 *Type:* String
 
 *Value:* `"multipart/form-data"`
+
+<a id="X-Upload-Metadata"></a>
 
 ### X-Upload-Metadata Optional
 

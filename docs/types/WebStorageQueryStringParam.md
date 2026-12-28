@@ -2,7 +2,9 @@
 
 # WebStorageQueryStringParam
 
-Matches exactly one query string parameter. The value of the [`name`](https://www.bytescale.com/docs/types/WebStorageQueryStringParam#name) field must be URL encoded.
+Matches exactly one query string parameter. The value of the [`name`](https://www.bytescale.com/docs/types/WebStorageQueryStringParam.md#name) field must be URL encoded.
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -12,6 +14,8 @@ Matches exactly one query string parameter. The value of the [`name`](https://ww
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -20,7 +24,11 @@ Matches exactly one query string parameter. The value of the [`name`](https://ww
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="name"></a>
 
 ### name Required
 
@@ -33,6 +41,8 @@ Query string parameter name. Must be URL-encoded.
 *Min Length:* 1
 
 *Max Length:* 50
+
+<a id="usages"></a>
 
 ## Used by
 

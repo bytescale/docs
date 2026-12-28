@@ -4,6 +4,8 @@
 
 Font family for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Font family for the [Upload Widget](https://www.bytescale.com/docs/upload-widget
   "base": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,7 +24,11 @@ Font family for the [Upload Widget](https://www.bytescale.com/docs/upload-widget
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="base"></a>
 
 ### base Optional
 
@@ -29,6 +37,8 @@ Base font family.
 *Default:* `"-apple-system, blinkmacsystemfont, Segoe UI, helvetica, arial, sans-serif"`
 
 *Type:* String
+
+<a id="usages"></a>
 
 ## Used by
 

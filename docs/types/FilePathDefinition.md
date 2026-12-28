@@ -8,6 +8,8 @@ This type must be one of the following types:
 
 ---
 
+<a id="DynamicFilePath"></a>
+
 ## DynamicFilePath
 
 An object containing a `fileName` and/or `folderPath` field.
@@ -22,6 +24,8 @@ Supports [path variables](https://www.bytescale.com/docs/path-variables.md).
 
 ---
 
+<a id="String"></a>
+
 ## String
 
 Absolute or relative path to a location in your Bytescale account's storage.
@@ -32,6 +36,8 @@ Does not support path traversals (e.g. `..`).
 
 Does not support [path variables](https://www.bytescale.com/docs/path-variables.md).
 
+<a id="String-example"></a>
+
 ### Example
 
 ```json
@@ -39,6 +45,8 @@ Does not support [path variables](https://www.bytescale.com/docs/path-variables.
 ```
 
 ---
+
+<a id="usages"></a>
 
 ## Used by
 

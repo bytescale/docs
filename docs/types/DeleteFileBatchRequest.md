@@ -4,6 +4,8 @@
 
 Request body for [DeleteFileBatch](https://www.bytescale.com/docs/file-api/DeleteFileBatch.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Request body for [DeleteFileBatch](https://www.bytescale.com/docs/file-api/Delet
   "files": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -22,7 +26,11 @@ Request body for [DeleteFileBatch](https://www.bytescale.com/docs/file-api/Delet
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="files"></a>
 
 ### files Required
 
@@ -35,6 +43,8 @@ Absolute path to a file. Begins with a `/`.
 *Min Items:* 1
 
 *Max Items:* 1000
+
+<a id="usages"></a>
 
 ## Used by
 

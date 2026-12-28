@@ -6,6 +6,8 @@ Permissions to grant to the user for a given file/folder path.
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Permissions to grant to the user for a given file/folder path.
   "write": BytescaleJwtGrantsWrite
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -50,7 +54,11 @@ Permissions to grant to the user for a given file/folder path.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="read"></a>
 
 ### read Optional
 
@@ -58,11 +66,15 @@ Read-based permissions to grant to the user for a given file/folder path.
 
 *Type:* [`BytescaleJwtGrantsRead`](https://www.bytescale.com/docs/types/BytescaleJwtGrantsRead.md)
 
+<a id="write"></a>
+
 ### write Optional
 
 Write-based permissions to grant to the user for a given file/folder path.
 
 *Type:* [`BytescaleJwtGrantsWrite`](https://www.bytescale.com/docs/types/BytescaleJwtGrantsWrite.md)
+
+<a id="usages"></a>
 
 ## Used by
 

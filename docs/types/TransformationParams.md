@@ -34,6 +34,8 @@ This type must be one of the following types:
 
 ---
 
+<a id="TransformationParamsGroup"></a>
+
 ## TransformationParamsGroup
 
 A single group of transformation parameters provided to a Bytescale [File Processing API](https://www.bytescale.com/docs/file-processing-apis.md).
@@ -44,7 +46,11 @@ See [`TransformationParams`](https://www.bytescale.com/docs/types/Transformation
 
 ---
 
+<a id="TransformationParamsGroup[]"></a>
+
 ## TransformationParamsGroup\[\]
+
+<a id="TransformationParamsGroup[]-syntax"></a>
 
 ### Structure
 
@@ -53,6 +59,8 @@ TransformationParamsGroup[]
 ```
 
 ---
+
+<a id="usages"></a>
 
 ## Used by
 

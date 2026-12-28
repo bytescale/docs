@@ -4,6 +4,8 @@
 
 Request body for [CopyFileBatch](https://www.bytescale.com/docs/file-api/CopyFileBatch.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Request body for [CopyFileBatch](https://www.bytescale.com/docs/file-api/CopyFil
   "files": CopyFileRequest[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -25,7 +29,11 @@ Request body for [CopyFileBatch](https://www.bytescale.com/docs/file-api/CopyFil
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="files"></a>
 
 ### files Required
 
@@ -36,6 +44,8 @@ Files to copy.
 *Min Items:* 1
 
 *Max Items:* 100
+
+<a id="usages"></a>
 
 ## Used by
 

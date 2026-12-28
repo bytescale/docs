@@ -4,6 +4,8 @@
 
 This data type specifies no update is to be performed.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ This data type specifies no update is to be performed.
   "set": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,7 +24,11 @@ This data type specifies no update is to be performed.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="set"></a>
 
 ### set Required
 
@@ -29,6 +37,8 @@ This field is always `false`. Indicates the property **will not** be updated as 
 *Type:* Boolean
 
 *Value:* `false`
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,6 +4,8 @@
 
 Request body for [UploadFromUrl](https://www.bytescale.com/docs/upload-api/UploadFromUrl.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +20,8 @@ Request body for [UploadFromUrl](https://www.bytescale.com/docs/upload-api/Uploa
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -26,7 +30,11 @@ Request body for [UploadFromUrl](https://www.bytescale.com/docs/upload-api/Uploa
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="metadata"></a>
 
 ### metadata Optional
 
@@ -36,11 +44,13 @@ You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/doc
 
 *Type:* [`FileMetadata`](https://www.bytescale.com/docs/types/FileMetadata.md)
 
+<a id="mime"></a>
+
 ### mime Optional
 
 The file's MIME type.
 
-If unset, the MIME type of the [`url`](https://www.bytescale.com/docs/types/UploadFromUrlRequest#url) will be used.
+If unset, the MIME type of the [`url`](https://www.bytescale.com/docs/types/UploadFromUrlRequest.md#url) will be used.
 
 *Example:* `"text/plain"`
 
@@ -50,11 +60,13 @@ If unset, the MIME type of the [`url`](https://www.bytescale.com/docs/types/Uplo
 
 *Max Length:* 255
 
+<a id="originalFileName"></a>
+
 ### originalFileName Optional
 
 The file's original name on the user's device.
 
-If unset, the content disposition of the [`url`](https://www.bytescale.com/docs/types/UploadFromUrlRequest#url) will be used, if any.
+If unset, the content disposition of the [`url`](https://www.bytescale.com/docs/types/UploadFromUrlRequest.md#url) will be used, if any.
 
 *Example:* `"example.txt"`
 
@@ -64,11 +76,15 @@ If unset, the content disposition of the [`url`](https://www.bytescale.com/docs/
 
 *Max Length:* 255
 
+<a id="path"></a>
+
 ### path Optional
 
 The path to upload the file to.
 
 *Type:* [`FilePathDefinition`](https://www.bytescale.com/docs/types/FilePathDefinition.md)
+
+<a id="tags"></a>
 
 ### tags Optional
 
@@ -82,6 +98,8 @@ Rules can include max file size checks, traffic limit checks, rate limit checks,
 
 *Type:* String\[\]
 
+<a id="timeout"></a>
+
 ### timeout Optional
 
 The maximum time (in milliseconds) the entire operation is allowed to run before being aborted.
@@ -94,6 +112,8 @@ The default value is `30000` (30 seconds).
 
 *Maximum:* `30000`
 
+<a id="url"></a>
+
 ### url Required
 
 Source URL to upload.
@@ -105,6 +125,8 @@ Source URL to upload.
 *Min Length:* 1
 
 *Max Length:* 8192
+
+<a id="usages"></a>
 
 ## Used by
 

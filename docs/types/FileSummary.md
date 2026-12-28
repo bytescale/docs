@@ -4,6 +4,8 @@
 
 Summary information about a file (a subset of the [`FileDetails`](https://www.bytescale.com/docs/types/FileDetails.md) type).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,6 +18,8 @@ Summary information about a file (a subset of the [`FileDetails`](https://www.by
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -27,7 +31,11 @@ Summary information about a file (a subset of the [`FileDetails`](https://www.by
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="filePath"></a>
 
 ### filePath Required
 
@@ -45,6 +53,8 @@ This value always begins with a `/`.
 
 *Max Length:* 512
 
+<a id="fileUrl"></a>
+
 ### fileUrl Required
 
 The file's raw URL (i.e. with no file transformations applied).
@@ -57,9 +67,13 @@ The file's raw URL (i.e. with no file transformations applied).
 
 *Max Length:* 255
 
+<a id="lastModified"></a>
+
 ### lastModified Required
 
 Time the file was uploaded or last overwritten. Epoch milliseconds (since midnight 1 January 1970, UTC).
+
+<a id="size"></a>
 
 ### size Required
 
@@ -71,11 +85,15 @@ The size of the file in bytes.
 
 *Minimum:* `0`
 
+<a id="type"></a>
+
 ### type Required
 
 *Type:* String
 
 *Value:* `"File"`
+
+<a id="usages"></a>
 
 ## Used by
 

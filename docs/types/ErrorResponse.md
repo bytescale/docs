@@ -4,6 +4,8 @@
 
 Response body for client-side and server-side errors.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,6 +17,8 @@ Response body for client-side and server-side errors.
   }
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -37,7 +41,11 @@ Response body for client-side and server-side errors.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="error-code"></a>
 
 ### error.code Required
 
@@ -51,11 +59,15 @@ Machine-readable error code.
 
 *Max Length:* 255
 
+<a id="error-details"></a>
+
 ### error.details Optional
 
 Additional machine-readable details relating to the error.
 
 *Type:* Object
+
+<a id="error-message"></a>
 
 ### error.message Required
 
@@ -66,6 +78,8 @@ Human-readable error message.
 *Type:* String
 
 *Min Length:* 1
+
+<a id="usages"></a>
 
 ## Used by
 

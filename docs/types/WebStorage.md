@@ -6,6 +6,8 @@ Storage layer used for serving files from external HTTP origins.
 
 This is a read-only storage layer.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,6 +18,8 @@ This is a read-only storage layer.
   "type": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -35,7 +39,11 @@ This is a read-only storage layer.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="appendQueryString"></a>
 
 ### appendQueryString Optional
 
@@ -49,13 +57,15 @@ A constant query string to forward to the origin for all HTTP requests.
 
 *Max Length:* 1000
 
+<a id="baseUrl"></a>
+
 ### baseUrl Optional
 
 Base URL to proxy requests to. Should contain a trailing `/`.
 
-If [`baseUrl`](https://www.bytescale.com/docs/types/WebStorage#baseUrl) is undefined: then this folder will behave as an open reverse proxy.
+If [`baseUrl`](https://www.bytescale.com/docs/types/WebStorage.md#baseUrl) is undefined: then this folder will behave as an open reverse proxy.
 
-**Example 1:** if the [`baseUrl`](https://www.bytescale.com/docs/types/WebStorage#baseUrl) is undefined and the folder you're configuring the storage layer on is:
+**Example 1:** if the [`baseUrl`](https://www.bytescale.com/docs/types/WebStorage.md#baseUrl) is undefined and the folder you're configuring the storage layer on is:
 
 `https://upcdn.io/abc1234/raw/demo`
 
@@ -63,7 +73,7 @@ Then you can issue requests such as:
 
 `https://upcdn.io/abc1234/raw/demo/https://images.unsplash.com/example.jpg`
 
-**Example 2:** if the [`baseUrl`](https://www.bytescale.com/docs/types/WebStorage#baseUrl) is:
+**Example 2:** if the [`baseUrl`](https://www.bytescale.com/docs/types/WebStorage.md#baseUrl) is:
 
 `https://images.unsplash.com/`
 
@@ -87,11 +97,15 @@ Which will be routed to the URL:
 
 *Max Length:* 255
 
+<a id="queryStringForwarding"></a>
+
 ### queryStringForwarding Optional
 
 Defines how user-provided query strings are forwarded to the HTTP origin. If left unset, no user-provided query strings will be forwarded to the HTTP origin.
 
 *Type:* [`WebStorageQueryStringForwarding`](https://www.bytescale.com/docs/types/WebStorageQueryStringForwarding.md)
+
+<a id="type"></a>
 
 ### type Required
 
@@ -100,6 +114,8 @@ The type of this storage layer.
 *Type:* String
 
 *Value:* `"Web"`
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,6 +4,8 @@
 
 Parameter object passed to the [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Parameter object passed to the [CompleteUploadPart](https://www.bytescale.com/do
   "uploadPartIndex": Integer
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -28,7 +32,11 @@ Parameter object passed to the [CompleteUploadPart](https://www.bytescale.com/do
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -36,7 +44,7 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
@@ -44,11 +52,15 @@ This is visible on the settings page:
 
 *Length:* 7
 
+<a id="completeUploadPartRequest"></a>
+
 ### completeUploadPartRequest Required
 
 Request body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md).
 
 *Type:* [`CompleteUploadPartRequest`](https://www.bytescale.com/docs/types/CompleteUploadPartRequest.md)
+
+<a id="uploadId"></a>
 
 ### uploadId Required
 
@@ -60,11 +72,13 @@ The ID for the [multipart file upload](https://www.bytescale.com/docs/multipart-
 
 *Length:* 16
 
+<a id="uploadPartIndex"></a>
+
 ### uploadPartIndex Required
 
 Index of an uploadable file part.
 
-Can be used as the [`uploadPartIndex`](https://www.bytescale.com/docs/types/CompleteUploadPartParams#uploadPartIndex) parameter in the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) and [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) operations.
+Can be used as the [`uploadPartIndex`](https://www.bytescale.com/docs/types/CompleteUploadPartParams.md#uploadPartIndex) parameter in the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) and [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) operations.
 
 *Example:* `7`
 

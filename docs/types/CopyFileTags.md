@@ -8,6 +8,8 @@ The file tags on the resulting file after each copy operation will be used to de
 
 Rules can include TTLs, file size checks, rate limit checks, and so forth. These are configured in the Bytescale Dashboard.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,6 +18,8 @@ Rules can include TTLs, file size checks, rate limit checks, and so forth. These
   "value": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -28,17 +32,23 @@ Rules can include TTLs, file size checks, rate limit checks, and so forth. These
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="merge"></a>
 
 ### merge Optional
 
-If `true` then merges [`value`](https://www.bytescale.com/docs/types/CopyFileTags#value) with the original data, giving precedence to [`value`](https://www.bytescale.com/docs/types/CopyFileTags#value).
+If `true` then merges [`value`](https://www.bytescale.com/docs/types/CopyFileTags.md#value) with the original data, giving precedence to [`value`](https://www.bytescale.com/docs/types/CopyFileTags.md#value).
 
-If `false` then uses [`value`](https://www.bytescale.com/docs/types/CopyFileTags#value) as-is, ignoring the original data.
+If `false` then uses [`value`](https://www.bytescale.com/docs/types/CopyFileTags.md#value) as-is, ignoring the original data.
 
 *Default:* `false`
 
 *Type:* Boolean
+
+<a id="value"></a>
 
 ### value Optional
 
@@ -47,6 +57,8 @@ The value to set into the field.
 *Default:* empty object / empty array
 
 *Type:* String\[\]
+
+<a id="usages"></a>
 
 ## Used by
 

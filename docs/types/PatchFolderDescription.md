@@ -8,9 +8,13 @@ This type must be one of the following types:
 
 ---
 
+<a id="Object"></a>
+
 ## Object
 
 This data type specifies the field must be updated.
+
+<a id="Object-syntax"></a>
 
 ### Structure
 
@@ -21,6 +25,8 @@ This data type specifies the field must be updated.
 }
 ```
 
+<a id="Object-example"></a>
+
 ### Example
 
 ```json
@@ -30,7 +36,11 @@ This data type specifies the field must be updated.
 }
 ```
 
+<a id="Object-properties"></a>
+
 ### Properties
+
+<a id="Object-set"></a>
 
 #### set Required
 
@@ -39,6 +49,8 @@ This field is always `true`. Indicates the property **will** be updated as part 
 *Type:* Boolean
 
 *Value:* `true`
+
+<a id="Object-value"></a>
 
 #### value Optional
 
@@ -54,6 +66,8 @@ The value to set into the field.
 
 ---
 
+<a id="UnspecifiedFieldValue"></a>
+
 ## UnspecifiedFieldValue
 
 This data type specifies no update is to be performed.
@@ -61,6 +75,8 @@ This data type specifies no update is to be performed.
 *Type:* [`UnspecifiedFieldValue`](https://www.bytescale.com/docs/types/UnspecifiedFieldValue.md)
 
 ---
+
+<a id="usages"></a>
 
 ## Used by
 

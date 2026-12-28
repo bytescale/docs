@@ -4,6 +4,8 @@
 
 Request body for [DeleteFolderBatch](https://www.bytescale.com/docs/folder-api/DeleteFolderBatch.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Request body for [DeleteFolderBatch](https://www.bytescale.com/docs/folder-api/D
   "folders": DeleteFolderRequest[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -27,7 +31,11 @@ Request body for [DeleteFolderBatch](https://www.bytescale.com/docs/folder-api/D
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="folders"></a>
 
 ### folders Required
 
@@ -38,6 +46,8 @@ Folders to delete.
 *Min Items:* 1
 
 *Max Items:* 1000
+
+<a id="usages"></a>
 
 ## Used by
 

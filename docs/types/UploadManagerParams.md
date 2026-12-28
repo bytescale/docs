@@ -4,6 +4,8 @@
 
 Parameter object passed to the `UploadManager.upload(params)` method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -20,6 +22,8 @@ Parameter object passed to the `UploadManager.upload(params)` method in the [Byt
   "tags": String[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -51,13 +55,19 @@ Parameter object passed to the `UploadManager.upload(params)` method in the [Byt
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="cancellationToken"></a>
 
 ### cancellationToken Optional
 
 Cancellation token to allow the upload to be cancelled after it has started.
 
 *Type:* [`CancellationToken`](https://www.bytescale.com/docs/types/CancellationToken.md)
+
+<a id="data"></a>
 
 ### data Required
 
@@ -67,9 +77,13 @@ The supported types for this parameter vary between the different [Bytescale SDK
 
 Please refer to each SDK's documentation for this field's type.
 
+<a id="maxConcurrentUploadParts"></a>
+
 ### maxConcurrentUploadParts Optional
 
 *Type:* Number
+
+<a id="metadata"></a>
 
 ### metadata Optional
 
@@ -78,6 +92,8 @@ Arbitrary JSON to store against the file as metadata.
 You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/docs/file-api/GetFileDetails.md) request.
 
 *Type:* [`FileMetadata`](https://www.bytescale.com/docs/types/FileMetadata.md)
+
+<a id="mime"></a>
 
 ### mime Optional
 
@@ -91,11 +107,15 @@ The file's MIME type.
 
 *Max Length:* 255
 
+<a id="onProgress"></a>
+
 ### onProgress Optional
 
 Callback taking a single parameter: an object of type [`UploadManagerProgressEvent`](https://www.bytescale.com/docs/types/UploadManagerProgressEvent.md).
 
 *Type:* Function
+
+<a id="originalFileName"></a>
 
 ### originalFileName Optional
 
@@ -109,23 +129,29 @@ The file's original name on the user's device.
 
 *Max Length:* 255
 
+<a id="path"></a>
+
 ### path Optional
 
 The path to upload the file to.
 
 *Type:* [`FilePathDefinition`](https://www.bytescale.com/docs/types/FilePathDefinition.md)
 
+<a id="size"></a>
+
 ### size Optional
 
-Size of the file [`data`](https://www.bytescale.com/docs/types/UploadManagerParams#data) being uploaded, in bytes.
+Size of the file [`data`](https://www.bytescale.com/docs/types/UploadManagerParams.md#data) being uploaded, in bytes.
 
-Conditional: only include if both [`data`](https://www.bytescale.com/docs/types/UploadManagerParams#data) is a stream.
+Conditional: only include if both [`data`](https://www.bytescale.com/docs/types/UploadManagerParams.md#data) is a stream.
 
 *Example:* `11`
 
 *Type:* Integer
 
 *Minimum:* `0`
+
+<a id="tags"></a>
 
 ### tags Optional
 

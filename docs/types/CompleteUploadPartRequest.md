@@ -4,6 +4,8 @@
 
 Request body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Request body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/
   "etag": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,7 +24,11 @@ Request body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="etag"></a>
 
 ### etag Required
 
@@ -33,6 +41,8 @@ The value of the `etag` HTTP response header received from the `PUT` request tha
 *Min Length:* 1
 
 *Max Length:* 255
+
+<a id="usages"></a>
 
 ## Used by
 

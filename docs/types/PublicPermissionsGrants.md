@@ -6,6 +6,8 @@ Permissions applied to anonymous users who attempt to download files from a fold
 
 Each folder can declare these permissions via its [`FolderSettings`](https://www.bytescale.com/docs/types/FolderSettings.md) object.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ Each folder can declare these permissions via its [`FolderSettings`](https://www
   "file": PublicPermissionsGrantsFiles
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -26,13 +30,19 @@ Each folder can declare these permissions via its [`FolderSettings`](https://www
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="file"></a>
 
 ### file Required
 
 Permissions applied to anonymous users who attempt to download files from a folder.
 
 *Type:* [`PublicPermissionsGrantsFiles`](https://www.bytescale.com/docs/types/PublicPermissionsGrantsFiles.md)
+
+<a id="usages"></a>
 
 ## Used by
 

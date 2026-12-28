@@ -6,11 +6,15 @@ A single group of transformation parameters provided to a Bytescale [File Proces
 
 See [`TransformationParams`](https://www.bytescale.com/docs/types/TransformationParams.md) for more information.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
 Arbitrary JSON Object
 ```
+
+<a id="usages"></a>
 
 ## Used by
 

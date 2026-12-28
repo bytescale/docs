@@ -4,23 +4,29 @@
 
 Beautiful upload widget with support for: image previews, cropping, dragging, and more.
 
+<a id="install"></a>
+
 ## Installation
 
 To install the Upload Widget, use this script tag:
 
-```
+```html
 <script src="https://js.bytescale.com/upload-widget/v4"></script>
 ```
 
 Or install via NPM:
 
-```
+```bash
 npm install @bytescale/upload-widget
 ```
+
+<a id="usage"></a>
 
 ## Usage
 
 To add file uploads to your web app, use these code snippets:
+
+<a id="modal-example"></a>
 
 ### Option 1: Create an Upload Button
 
@@ -37,7 +43,6 @@ To add file uploads to your web app, use these code snippets:
         apiKey: "free", // Get API key: https://www.bytescale.com/get-started
         maxFileCount: 1
       };
-
 
       // import * as Bytescale from "@bytescale/upload-widget";
       Bytescale.UploadWidget.open(options).then(
@@ -58,6 +63,8 @@ To add file uploads to your web app, use these code snippets:
 </html>
 ```
 
+<a id="dropzone-example"></a>
+
 ### Option 2: Create a Dropzone Area
 
 ```html
@@ -72,17 +79,13 @@ To add file uploads to your web app, use these code snippets:
       const options = {
         apiKey: "free", // Get API key: https://www.bytescale.com/get-started
 
-
         maxFileCount: 10,
-
 
         // Dropzone configuration:
         layout: "inline",
         container: "#my-container",
 
-
         showFinishButton: true,
-
 
         // To remove the 'finish' button:
         // showFinishButton: false,
@@ -93,7 +96,6 @@ To add file uploads to your web app, use these code snippets:
         //   }
         // }
       };
-
 
       // import * as Bytescale from "@bytescale/upload-widget";
       Bytescale.UploadWidget.open(options).then(
@@ -127,6 +129,8 @@ To add file uploads to your web app, use these code snippets:
 > `onUpdate` must be used when `showFinishButton = false`.
 >
 > Default value: `showFinishButton = false`
+
+<a id="result"></a>
 
 ## Result
 
@@ -163,6 +167,8 @@ The result of the `open` method is a `Promise` of:
 
 > See: [`UploadWidgetResult`](https://www.bytescale.com/docs/types/UploadWidgetResult.md)
 
+<a id="configuration"></a>
+
 ## Configuration
 
 Configuration is provided like so:
@@ -173,10 +179,8 @@ const options = {
   maxFileCount: 1
 };
 
-
 // Example 1: without a framework
 UploadWidget.open(options);
-
 
 // Example 2: with a framework wrapper like '@bytescale/upload-widget-react'
 <UploadDropzone options={options} />
@@ -295,19 +299,23 @@ You can disable image, video, and PDF previews by setting `preview: false`
 
 You can disable the image cropper by setting `crop: false`
 
+<a id="processing"></a>
+
 ## Transforming Files
 
 You can transform uploaded files using Bytescale's File Processing APIs:
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
 
 [Antivirus API Read the docs](https://www.bytescale.com/docs/antivirus-api.md)
 
-[Archive Processing API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+[Archive API Read the docs](https://www.bytescale.com/docs/archive-processing-api.md)
+
+<a id="building-urls"></a>
 
 ## Building URLs
 
@@ -319,9 +327,11 @@ After uploading a file, you should save its `filePath` to your DB instead of its
 
 Install the [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md) to use the `UrlBuilder`:
 
-```
+```bash
 npm install @bytescale/sdk
 ```
+
+<a id="building-urls-for-raw-files"></a>
 
 ### Raw Files
 
@@ -330,15 +340,16 @@ Using the `UrlBuilder` to get raw file URLs (i.e. URLs to original files):
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/raw/example.jpg"
+// Returns: "https://upcdn.io/abc1234/raw/launch.jpg"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.jpg"
+  accountId: "abc1234",
+  filePath: "/launch.jpg"
 });
 ```
 
 > You can upload any file type to Bytescale. Use `/raw/` when downloading files that don't need to be transformed.
+
+<a id="building-urls-for-transformation-presets"></a>
 
 ### Transformation Presets
 
@@ -347,11 +358,10 @@ Using the `UrlBuilder` to transform files using transformation presets:
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/thumbnail/example.jpg"
+// Returns: "https://upcdn.io/abc1234/thumbnail/launch.jpg"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.jpg",
+  accountId: "abc1234",
+  filePath: "/launch.jpg",
   options: {
     transformation: "preset",
     transformationPreset: "thumbnail"
@@ -361,13 +371,14 @@ Bytescale.UrlBuilder.url({
 
 > Transformation presets are created in the [Bytescale Dashboard](https://www.bytescale.com/dashboard/transformations).
 
+<a id="building-urls-for-images"></a>
+
 ### Images
 
 Using the `UrlBuilder` to transform images using the [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md):
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
-
 
 // Process images with:
 // ↪ https://upcdn.io/abc1234/image/example.jpg?w=800&h=600
@@ -386,13 +397,14 @@ Bytescale.UrlBuilder.url({
 
 > See the [Image Processing API](https://www.bytescale.com/docs/image-processing-api.md) for the full list of `transformationParams` when `transformation: "image"`.
 
+<a id="building-urls-for-videos"></a>
+
 ### Videos
 
 Using the `UrlBuilder` to transform videos using the [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md):
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
-
 
 // Process videos with:
 // ↪ https://upcdn.io/abc1234/video/example.mov?f=mp4-h264&h=1080
@@ -411,13 +423,14 @@ Bytescale.UrlBuilder.url({
 
 > See the [Video Processing API](https://www.bytescale.com/docs/video-processing-api.md) for the full list of `transformationParams` when `transformation: "video"`.
 
+<a id="building-urls-for-audio"></a>
+
 ### Audio
 
 Using the `UrlBuilder` to transform audio using the [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md):
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
-
 
 // Process audio with:
 // ↪ https://upcdn.io/abc1234/audio/example.wav?f=aac&br=192
@@ -436,18 +449,19 @@ Bytescale.UrlBuilder.url({
 
 > See the [Audio Processing API](https://www.bytescale.com/docs/audio-processing-api.md) for the full list of `transformationParams` when `transformation: "audio"`.
 
+<a id="building-urls-for-archives"></a>
+
 ### Archives
 
-Using the `UrlBuilder` to extract the file `document.docx` from the uploaded ZIP file `example.zip`:
+Using the `UrlBuilder` to extract the file `document.docx` from the uploaded ZIP file `launch.zip`:
 
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/archive/example.zip?m=extract&artifact=/document.docx"
+// Returns: "https://upcdn.io/abc1234/archive/launch.zip?m=extract&artifact=/document.docx"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.zip",
+  accountId: "abc1234",
+  filePath: "/launch.zip",
   options: {
     transformation: "archive",
     transformationParams: {
@@ -460,6 +474,8 @@ Bytescale.UrlBuilder.url({
 
 > See the [Archive Processing API](https://www.bytescale.com/docs/archive-processing-api.md) for the full list of `transformationParams` when `transformation: "archive"`.
 
+<a id="building-urls-for-antivirus"></a>
+
 ### Antivirus
 
 Using the `UrlBuilder` to scan files for viruses, trojans, and other malware:
@@ -467,11 +483,10 @@ Using the `UrlBuilder` to scan files for viruses, trojans, and other malware:
 ```javascript
 // import * as Bytescale from "@bytescale/sdk";
 
-
-// Returns: "https://upcdn.io/1234abc/antivirus/example.zip"
+// Returns: "https://upcdn.io/abc1234/antivirus/launch.zip"
 Bytescale.UrlBuilder.url({
-  accountId: "1234abc",
-  filePath: "/example.zip",
+  accountId: "abc1234",
+  filePath: "/launch.zip",
   options: {
     transformation: "antivirus"
   }
@@ -480,20 +495,26 @@ Bytescale.UrlBuilder.url({
 
 > See the [Antivirus API](https://www.bytescale.com/docs/antivirus-api.md) for full details about the JSON response structure.
 
+<a id="auth"></a>
+
 ## Authentication
 
 The Bytescale Upload Widget requires a Bytescale API key, and optionally a JWT:
 
+<a id="api-keys"></a>
+
 ### API keys
 
-You must always pass an `apiKey` to the Upload Widget [configuration object](https://www.bytescale.com/docs/upload-widget#configuration).
+You must always pass an `apiKey` to the Upload Widget [configuration object](https://www.bytescale.com/docs/upload-widget.md#configuration).
 
 With API key auth, the requester has access to the resources [configured in the API key's permissions](https://www.bytescale.com/docs/auth/api-keys.md).
 
 - **Secret API keys:** can perform all API operations (see the [Bytescale JavaScript SDK](https://www.bytescale.com/docs/sdks/javascript.md)).
-- **Public API keys:** can perform file uploads and file downloads only. File overwrites, file deletes, and all other destructive operations cannot be performed using public API keys.
+- **Public API keys:** allow uploads by default. You can configure download access in the API key's permissions. File overwrites, file deletes, and other destructive operations require a JWT that grants those permissions.
 
 You must always use **public API keys** (e.g. `public_***`) in your client-side code.
+
+<a id="jwts"></a>
 
 ### JWTs (Optional)
 
@@ -501,7 +522,9 @@ When using **public API keys** you can optionally pass a **JWT** to extend the r
 
 JWTs are [issued by your application](https://www.bytescale.com/docs/auth/generating-jwts.md) and are verified by Bytescale using a public key certificate.
 
-> To use JWTs, please use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript#AuthManager)
+> To use JWTs, please use the [Bytescale JavaScript SDK `AuthManager` »](https://www.bytescale.com/docs/sdks/javascript.md#AuthManager)
+
+<a id="frameworks"></a>
 
 ## Frameworks
 

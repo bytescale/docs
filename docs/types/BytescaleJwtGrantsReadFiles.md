@@ -6,6 +6,8 @@ Read-based permissions to grant to the user for a given file path.
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Read-based permissions to grant to the user for a given file path.
   "getFileDetails": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -26,7 +30,11 @@ Read-based permissions to grant to the user for a given file path.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="downloadFile"></a>
 
 ### downloadFile Optional
 
@@ -52,11 +60,15 @@ This array specifies which transformation slugs can be used when downloading fil
 
 *Max Items:* 10
 
+<a id="getFileDetails"></a>
+
 ### getFileDetails Optional
 
 Grants access to the [GetFileDetails](https://www.bytescale.com/docs/file-api/GetFileDetails.md) endpoint for files at this path.
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

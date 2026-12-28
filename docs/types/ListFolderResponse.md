@@ -4,6 +4,8 @@
 
 Response body for ListFolderDescendants.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -15,6 +17,8 @@ Response body for ListFolderDescendants.
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -24,6 +28,62 @@ Response body for ListFolderDescendants.
     "folderPath": "/uploads",
     "settings": {
       "description": "This is an example folder description.",
+      "fallbackChange": {
+        "fallback": "/uploads",
+        "previousFallback": "/uploads"
+      },
+      "fallbackUsage": {
+        "dailyReadCounts": [
+          {
+            "readCount": 2
+          }
+        ],
+        "fallback": "/uploads",
+        "readCount": 2,
+        "recentFiles": [
+          {
+            "filePath": "/uploads/file.jpg",
+            "readCount": 2
+          }
+        ]
+      },
+      "migration": {
+        "copy": {
+          "error": "string",
+          "fileCount": 2,
+          "filesNotCopied": 2,
+          "id": "string",
+          "jobIds": [
+            "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+          ],
+          "jobType": "CopyFileBatchJob",
+          "notCopied": [
+            {
+              "reason": "SourceNotFound",
+              "source": "string"
+            }
+          ],
+          "processedFiles": 2,
+          "receivedFiles": 2,
+          "startedBy": "BC8048E8-A6F4-40CD-BFA2-1081049AA1AB",
+          "state": "Failed"
+        },
+        "linksSwitched": {
+          "confirmedBy": "BC8048E8-A6F4-40CD-BFA2-1081049AA1AB"
+        },
+        "movedTo": "/uploads",
+        "run": {
+          "id": "string",
+          "sourceFolderPath": "/uploads",
+          "sourceStorageType": "string"
+        },
+        "uploadsMoved": {
+          "confirmedBy": "BC8048E8-A6F4-40CD-BFA2-1081049AA1AB"
+        },
+        "urlsChecked": {
+          "confirmedBy": "BC8048E8-A6F4-40CD-BFA2-1081049AA1AB"
+        }
+      },
       "publicPermissions": [
         {
           "permissions": {
@@ -55,7 +115,11 @@ Response body for ListFolderDescendants.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="cursor"></a>
 
 ### cursor Required
 
@@ -69,11 +133,15 @@ Cursor that must be provided to the next request (to continue reading the next p
 
 *Max Length:* 512
 
+<a id="folder"></a>
+
 ### folder Required
 
 Summary information about the requested folder.
 
 *Type:* [`FolderSummary`](https://www.bytescale.com/docs/types/FolderSummary.md)
+
+<a id="isPaginationComplete"></a>
 
 ### isPaginationComplete Required
 
@@ -81,11 +149,15 @@ If `true` then paging has completed.
 
 *Type:* Boolean
 
+<a id="items"></a>
+
 ### items Required
 
 Summary information about each of the folder's descendants (files and folders).
 
 *Type:* [`ObjectSummary`](https://www.bytescale.com/docs/types/ObjectSummary.md)\[\]
+
+<a id="usages"></a>
 
 ## Used by
 

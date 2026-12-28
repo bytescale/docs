@@ -14,24 +14,24 @@ To upload files with cURL:
 
 **Option 1:** Use a `binary` request body:
 
-```json
+```bash
 curl "https://api.bytescale.com/v2/accounts/{accountId}/uploads/binary" \
      -H "Authorization: Bearer YOUR_API_KEY" \
      -H "Content-Type: text/plain" `# change to match the file's MIME type` \
-     -d "Example Data"             `# to upload a file: --data-binary @file.jpg`
+     -d "Example Data"             `# to upload a file: --data-binary @launch.jpg`
 ```
 
 **Option 2:** Use a `multipart/form-data` request body:
 
-```json
+```bash
 curl "https://api.bytescale.com/v2/accounts/{accountId}/uploads/form_data" \
      -H "Authorization: Bearer YOUR_API_KEY" \
-     -F file=@image.jpg # File must exist locally. Always include the '@'.
+     -F file=@launch.jpg # File must exist locally. Always include the '@'.
 ```
 
 **Option 3:** Upload files from an existing URL:
 
-```json
+```bash
 curl "https://api.bytescale.com/v2/accounts/{accountId}/uploads/url" \
      -H "Authorization: Bearer YOUR_API_KEY" \
      -H "Content-Type: application/json" \
@@ -54,8 +54,8 @@ Learn more about downloading and processing files:
 
 [Downloading Files Read the docs](https://www.bytescale.com/docs/file-api/DownloadFile.md)
 
-[Image Processing API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
+[Image API Read the docs](https://www.bytescale.com/docs/image-processing-api.md)
 
-[Video Processing API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
+[Video API Read the docs](https://www.bytescale.com/docs/video-processing-api.md)
 
-[Audio Processing API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)
+[Audio API Read the docs](https://www.bytescale.com/docs/audio-processing-api.md)

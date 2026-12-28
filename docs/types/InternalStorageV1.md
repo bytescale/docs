@@ -6,6 +6,8 @@ Storage layer used for all files uploaded via the [Bytescale API](https://www.by
 
 This is a read/write storage layer.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ This is a read/write storage layer.
   "type": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -22,7 +26,11 @@ This is a read/write storage layer.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="type"></a>
 
 ### type Required
 
@@ -31,6 +39,8 @@ The type of this storage layer.
 *Type:* String
 
 *Value:* `"InternalStorageV1"`
+
+<a id="usages"></a>
 
 ## Used by
 

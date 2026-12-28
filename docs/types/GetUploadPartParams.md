@@ -4,6 +4,8 @@
 
 Parameter object passed to the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ Parameter object passed to the [GetUploadPart](https://www.bytescale.com/docs/up
   "uploadPartIndex": Integer
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -24,7 +28,11 @@ Parameter object passed to the [GetUploadPart](https://www.bytescale.com/docs/up
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -32,13 +40,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="uploadId"></a>
 
 ### uploadId Required
 
@@ -50,11 +60,13 @@ The ID for the [multipart file upload](https://www.bytescale.com/docs/multipart-
 
 *Length:* 16
 
+<a id="uploadPartIndex"></a>
+
 ### uploadPartIndex Required
 
 Index of an uploadable file part.
 
-Can be used as the [`uploadPartIndex`](https://www.bytescale.com/docs/types/GetUploadPartParams#uploadPartIndex) parameter in the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) and [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) operations.
+Can be used as the [`uploadPartIndex`](https://www.bytescale.com/docs/types/GetUploadPartParams.md#uploadPartIndex) parameter in the [GetUploadPart](https://www.bytescale.com/docs/upload-api/GetUploadPart.md) and [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) operations.
 
 *Example:* `7`
 

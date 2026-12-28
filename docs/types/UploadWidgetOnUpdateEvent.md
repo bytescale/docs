@@ -4,6 +4,8 @@
 
 This object is the 1st parameter passed to the `onUpdate` callback in the [Bytescale Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -13,6 +15,8 @@ This object is the 1st parameter passed to the `onUpdate` callback in the [Bytes
   "uploadedFiles": UploadWidgetResult[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -56,7 +60,11 @@ This object is the 1st parameter passed to the `onUpdate` callback in the [Bytes
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="failedFiles"></a>
 
 ### failedFiles Required
 
@@ -64,11 +72,15 @@ Represents a file that failed to upload, either due to client-side validation, s
 
 *Type:* [`UploadWidgetFailedFile`](https://www.bytescale.com/docs/types/UploadWidgetFailedFile.md)\[\]
 
+<a id="pendingFiles"></a>
+
 ### pendingFiles Required
 
 Represents a file in the [Bytescale Upload Widget](https://www.bytescale.com/docs/upload-widget.md) that hasn't finished uploading.
 
 *Type:* [`UploadWidgetPendingFile`](https://www.bytescale.com/docs/types/UploadWidgetPendingFile.md)\[\]
+
+<a id="uploadedFiles"></a>
 
 ### uploadedFiles Required
 

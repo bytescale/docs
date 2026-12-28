@@ -6,6 +6,8 @@ The result returned by the [Upload Widget](https://www.bytescale.com/docs/upload
 
 **Note:** the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md) returns an **array** of these items.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -17,6 +19,8 @@ The result returned by the [Upload Widget](https://www.bytescale.com/docs/upload
   "originalFile": UploadedFile
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -47,7 +51,11 @@ The result returned by the [Upload Widget](https://www.bytescale.com/docs/upload
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -55,13 +63,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="editedFile"></a>
 
 ### editedFile Optional
 
@@ -73,9 +83,11 @@ You must view this file via an image transformation — e.g. `thumbnail` — for
 
 *Type:* [`UploadedFile`](https://www.bytescale.com/docs/types/UploadedFile.md)
 
+<a id="filePath"></a>
+
 ### filePath Required
 
-The [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult#filePath) of the [`editedFile`](https://www.bytescale.com/docs/types/UploadWidgetResult#editedFile) — if it exists — else the [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult#filePath) of the [`originalFile`](https://www.bytescale.com/docs/types/UploadWidgetResult#originalFile).
+The [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult.md#filePath) of the [`editedFile`](https://www.bytescale.com/docs/types/UploadWidgetResult.md#editedFile) — if it exists — else the [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult.md#filePath) of the [`originalFile`](https://www.bytescale.com/docs/types/UploadWidgetResult.md#originalFile).
 
 *Example:* `"/uploads/image.jpg"`
 
@@ -85,9 +97,11 @@ The [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult#filePat
 
 *Max Length:* 512
 
+<a id="fileUrl"></a>
+
 ### fileUrl Required
 
-A browser-loadable URL for [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult#filePath), using the most suitable transformation available from your Bytescale account, else uses `raw`.
+A browser-loadable URL for [`filePath`](https://www.bytescale.com/docs/types/UploadWidgetResult.md#filePath), using the most suitable transformation available from your Bytescale account, else uses `raw`.
 
 *Example:* `"https://upcdn.io/A623uY2/raw/uploads/image.jpg"`
 
@@ -97,11 +111,15 @@ A browser-loadable URL for [`filePath`](https://www.bytescale.com/docs/types/Upl
 
 *Max Length:* 255
 
+<a id="originalFile"></a>
+
 ### originalFile Required
 
 The original file uploaded from the user's device.
 
 *Type:* [`UploadedFile`](https://www.bytescale.com/docs/types/UploadedFile.md)
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -6,6 +6,8 @@ Write-based permissions to grant to the user for a given file path.
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,7 +18,11 @@ Write-based permissions to grant to the user for a given file path.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="createFile"></a>
 
 ### createFile Optional
 
@@ -24,17 +30,23 @@ Allows new files to be uploaded to this path.
 
 *Type:* Boolean
 
+<a id="deleteFile"></a>
+
 ### deleteFile Optional
 
 Allows files to be deleted at this path.
 
 *Type:* Boolean
 
+<a id="overwriteFile"></a>
+
 ### overwriteFile Optional
 
 Allows existing files to be overwritten at this path.
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

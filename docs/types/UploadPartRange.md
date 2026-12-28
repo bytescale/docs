@@ -4,6 +4,8 @@
 
 Specifies the range in the file the [`UploadPart`](https://www.bytescale.com/docs/types/UploadPart.md) represents.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -12,6 +14,8 @@ Specifies the range in the file the [`UploadPart`](https://www.bytescale.com/doc
   "inclusiveStart": Integer
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -22,7 +26,11 @@ Specifies the range in the file the [`UploadPart`](https://www.bytescale.com/doc
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="inclusiveEnd"></a>
 
 ### inclusiveEnd Required
 
@@ -36,6 +44,8 @@ uploading empty files).
 
 *Minimum:* `-1`
 
+<a id="inclusiveStart"></a>
+
 ### inclusiveStart Required
 
 Position in the file the first byte of this part corresponds to.
@@ -45,6 +55,8 @@ Position in the file the first byte of this part corresponds to.
 *Type:* Integer
 
 *Minimum:* `0`
+
+<a id="usages"></a>
 
 ## Used by
 

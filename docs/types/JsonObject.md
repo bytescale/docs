@@ -4,11 +4,15 @@
 
 An arbitrary JSON object.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
 Arbitrary JSON Object
 ```
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,6 +4,8 @@
 
 Cancellation token used in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md) to make certain operations (e.g. file uploads) cancellable by the calling code.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Cancellation token used in the [Bytescale SDKs](https://www.bytescale.com/docs/s
   "isCancelled": Boolean
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,7 +24,11 @@ Cancellation token used in the [Bytescale SDKs](https://www.bytescale.com/docs/s
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="isCancelled"></a>
 
 ### isCancelled Required
 
@@ -29,6 +37,8 @@ If set to true, instructs the SDK to cancel the associated operation.
 *Example:* `false`
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

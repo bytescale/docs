@@ -4,6 +4,8 @@
 
 Font size options for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Font size options for the [Upload Widget](https://www.bytescale.com/docs/upload-
   "base": Number
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -20,7 +24,11 @@ Font size options for the [Upload Widget](https://www.bytescale.com/docs/upload-
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="base"></a>
 
 ### base Optional
 
@@ -29,6 +37,8 @@ Base font size in pixels.
 *Default:* `16`
 
 *Type:* Number
+
+<a id="usages"></a>
 
 ## Used by
 

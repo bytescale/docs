@@ -8,6 +8,8 @@ This type must be one of the following types:
 
 ---
 
+<a id="CompleteMultipartUploadResponseCompleted"></a>
+
 ## CompleteMultipartUploadResponseCompleted
 
 Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) when the final upload part is marked as completed.
@@ -16,6 +18,8 @@ Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api
 
 ---
 
+<a id="CompleteMultipartUploadResponsePending"></a>
+
 ## CompleteMultipartUploadResponsePending
 
 Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api/CompleteUploadPart.md) when additional upload parts still need to be marked as completed.
@@ -23,6 +27,8 @@ Response body for [CompleteUploadPart](https://www.bytescale.com/docs/upload-api
 *Type:* [`CompleteMultipartUploadResponsePending`](https://www.bytescale.com/docs/types/CompleteMultipartUploadResponsePending.md)
 
 ---
+
+<a id="usages"></a>
 
 ## Used by
 

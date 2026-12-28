@@ -6,6 +6,8 @@ Read-based permissions to grant to the user for a given file/folder path.
 
 **All fields are optional.**
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Read-based permissions to grant to the user for a given file/folder path.
   "folder": BytescaleJwtGrantsReadFolders
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -34,7 +38,11 @@ Read-based permissions to grant to the user for a given file/folder path.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="file"></a>
 
 ### file Optional
 
@@ -42,11 +50,15 @@ Read-based permissions to grant to the user for a given file path.
 
 *Type:* [`BytescaleJwtGrantsReadFiles`](https://www.bytescale.com/docs/types/BytescaleJwtGrantsReadFiles.md)
 
+<a id="folder"></a>
+
 ### folder Optional
 
 Read-based permissions to grant to the user for a given folder path.
 
 *Type:* [`BytescaleJwtGrantsReadFolders`](https://www.bytescale.com/docs/types/BytescaleJwtGrantsReadFolders.md)
+
+<a id="usages"></a>
 
 ## Used by
 

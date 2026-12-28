@@ -4,6 +4,8 @@
 
 Parameter object passed to the [CopyFile](https://www.bytescale.com/docs/file-api/CopyFile.md) method in the [Bytescale SDKs](https://www.bytescale.com/docs/sdks.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -12,6 +14,8 @@ Parameter object passed to the [CopyFile](https://www.bytescale.com/docs/file-ap
   "copyFileRequest": CopyFileRequest
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -25,7 +29,11 @@ Parameter object passed to the [CopyFile](https://www.bytescale.com/docs/file-ap
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="accountId"></a>
 
 ### accountId Required
 
@@ -33,13 +41,15 @@ Your account ID.
 
 This is visible on the settings page:
 
-[https://www.bytescale.com/dashboard/settings](https://www.bytescale.com/dashboard/settings)
+[Bytescale Dashboard](https://www.bytescale.com/dashboard/settings)
 
 *Example:* `"A623uY2"`
 
 *Type:* String
 
 *Length:* 7
+
+<a id="copyFileRequest"></a>
 
 ### copyFileRequest Required
 

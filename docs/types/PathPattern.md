@@ -4,6 +4,8 @@
 
 Describes which file(s) and/or folder(s) to apply the permissions to.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -12,6 +14,8 @@ Describes which file(s) and/or folder(s) to apply the permissions to.
   "scope": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -22,7 +26,11 @@ Describes which file(s) and/or folder(s) to apply the permissions to.
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="path"></a>
 
 ### path Required
 
@@ -35,6 +43,8 @@ Absolute path to a file or folder. Begins with a `/`. Should not end with a `/`.
 *Min Length:* 1
 
 *Max Length:* 512
+
+<a id="scope"></a>
 
 ### scope Required
 
@@ -49,6 +59,8 @@ Specifies the level in the file tree, relative to the path, that these permissio
 *Type:* String
 
 *Allowed Values:* `"Children"`, `"Grandchildren+"`, `"This"`
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -8,6 +8,8 @@ This type must be one of the following types:
 
 ---
 
+<a id="ProcessFileAndSaveResponseAsync"></a>
+
 ## ProcessFileAndSaveResponseAsync
 
 Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md) operations where the [File Processing API](https://www.bytescale.com/docs/file-processing-apis.md) operation is asynchronous (e.g. a video transcoding job).
@@ -16,6 +18,8 @@ Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/P
 
 ---
 
+<a id="ProcessFileAndSaveResponseSync"></a>
+
 ## ProcessFileAndSaveResponseSync
 
 Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/ProcessFileAndSave.md) operations where the [File Processing API](https://www.bytescale.com/docs/file-processing-apis.md) operation is synchronous (e.g. an image processing job).
@@ -23,6 +27,8 @@ Response body for [ProcessFileAndSave](https://www.bytescale.com/docs/file-api/P
 *Type:* [`ProcessFileAndSaveResponseSync`](https://www.bytescale.com/docs/types/ProcessFileAndSaveResponseSync.md)
 
 ---
+
+<a id="usages"></a>
 
 ## Used by
 

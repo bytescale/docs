@@ -2,6 +2,8 @@
 
 # ListPermanentCacheRequest
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@
   "pattern": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -22,7 +26,11 @@
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="nextPageToken"></a>
 
 ### nextPageToken Optional
 
@@ -31,6 +39,8 @@ Continuation token returned by a previous response for the same pattern.
 *Type:* String
 
 *Max Length:* 6000
+
+<a id="pageSize"></a>
 
 ### pageSize Optional
 
@@ -41,6 +51,8 @@ Maximum number of files to return. Defaults to 1,000.
 *Minimum:* `1`
 
 *Maximum:* `1000`
+
+<a id="pattern"></a>
 
 ### pattern Required
 
@@ -55,6 +67,8 @@ Use an exact path for one entry. Append `*` to a prefix to list all matches, or 
 *Min Length:* 1
 
 *Max Length:* 512
+
+<a id="usages"></a>
 
 ## Used by
 

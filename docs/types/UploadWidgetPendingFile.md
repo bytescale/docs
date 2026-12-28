@@ -4,6 +4,8 @@
 
 Represents a file in the [Bytescale Upload Widget](https://www.bytescale.com/docs/upload-widget.md) that hasn't finished uploading.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Represents a file in the [Bytescale Upload Widget](https://www.bytescale.com/doc
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -23,17 +27,25 @@ Represents a file in the [Bytescale Upload Widget](https://www.bytescale.com/doc
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="file"></a>
 
 ### file Required
 
 File object from the DOM (i.e. from the input's onchange event).
+
+<a id="progress"></a>
 
 ### progress Required
 
 Factor (0 to 1) indicating file upload progress.
 
 *Type:* Number
+
+<a id="status"></a>
 
 ### status Required
 
@@ -48,6 +60,8 @@ The status of a pending file:
 *Type:* String
 
 *Allowed Values:* `"AwaitingUserInput"`, `"Preprocessing"`, `"Uploading"`
+
+<a id="usages"></a>
 
 ## Used by
 

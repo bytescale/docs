@@ -4,6 +4,8 @@
 
 Styling options for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ Styling options for the [Upload Widget](https://www.bytescale.com/docs/upload-wi
   "fontSizes": UploadWidgetFontSize
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -46,7 +50,11 @@ Styling options for the [Upload Widget](https://www.bytescale.com/docs/upload-wi
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="breakpoints"></a>
 
 ### breakpoints Optional
 
@@ -54,11 +62,15 @@ Breakpoint options for the [Upload Widget](https://www.bytescale.com/docs/upload
 
 *Type:* [`UploadWidgetBreakpoints`](https://www.bytescale.com/docs/types/UploadWidgetBreakpoints.md)
 
+<a id="colors"></a>
+
 ### colors Optional
 
 Colors to use for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
 *Type:* [`UploadWidgetColors`](https://www.bytescale.com/docs/types/UploadWidgetColors.md)
+
+<a id="fontFamilies"></a>
 
 ### fontFamilies Optional
 
@@ -66,11 +78,15 @@ Font family for the [Upload Widget](https://www.bytescale.com/docs/upload-widget
 
 *Type:* [`UploadWidgetFontFamily`](https://www.bytescale.com/docs/types/UploadWidgetFontFamily.md)
 
+<a id="fontSizes"></a>
+
 ### fontSizes Optional
 
 Font size options for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
 *Type:* [`UploadWidgetFontSize`](https://www.bytescale.com/docs/types/UploadWidgetFontSize.md)
+
+<a id="usages"></a>
 
 ## Used by
 

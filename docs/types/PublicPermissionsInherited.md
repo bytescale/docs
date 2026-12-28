@@ -4,7 +4,9 @@
 
 The public permissions inherited by the current path.
 
-The [`folderPath`](https://www.bytescale.com/docs/types/PublicPermissionsInherited#folderPath) indicates which folder the permissions were inherited from.
+The [`folderPath`](https://www.bytescale.com/docs/types/PublicPermissionsInherited.md#folderPath) indicates which folder the permissions were inherited from.
+
+<a id="syntax"></a>
 
 ## Structure
 
@@ -14,6 +16,8 @@ The [`folderPath`](https://www.bytescale.com/docs/types/PublicPermissionsInherit
   "value": PublicPermissions[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -35,7 +39,11 @@ The [`folderPath`](https://www.bytescale.com/docs/types/PublicPermissionsInherit
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="folderPath"></a>
 
 ### folderPath Required
 
@@ -49,6 +57,8 @@ Absolute path to a folder. Begins with a `/`. Should not end with a `/`.
 
 *Max Length:* 512
 
+<a id="value"></a>
+
 ### value Required
 
 Permissions applied to anonymous users who attempt to download files from a folder.
@@ -56,6 +66,8 @@ Permissions applied to anonymous users who attempt to download files from a fold
 Each folder can declare these permissions via its [`FolderSettings`](https://www.bytescale.com/docs/types/FolderSettings.md) object.
 
 *Type:* [`PublicPermissions`](https://www.bytescale.com/docs/types/PublicPermissions.md)\[\]
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -4,6 +4,8 @@
 
 Colors to use for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -22,6 +24,8 @@ Colors to use for the [Upload Widget](https://www.bytescale.com/docs/upload-widg
   "shade900": String
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -42,7 +46,11 @@ Colors to use for the [Upload Widget](https://www.bytescale.com/docs/upload-widg
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="active"></a>
 
 ### active Optional
 
@@ -52,6 +60,8 @@ Color for primary buttons and links (hover state).
 
 *Type:* String
 
+<a id="error"></a>
+
 ### error Optional
 
 Color for error messages.
@@ -59,6 +69,8 @@ Color for error messages.
 *Default:* `"#d23f4d"`
 
 *Type:* String
+
+<a id="primary"></a>
 
 ### primary Optional
 
@@ -68,6 +80,8 @@ Color for primary buttons and links.
 
 *Type:* String
 
+<a id="shade100"></a>
+
 ### shade100 Optional
 
 Color for standard text.
@@ -75,6 +89,8 @@ Color for standard text.
 *Default:* `"#333"`
 
 *Type:* String
+
+<a id="shade200"></a>
 
 ### shade200 Optional
 
@@ -84,6 +100,8 @@ Color for secondary button text.
 
 *Type:* String
 
+<a id="shade300"></a>
+
 ### shade300 Optional
 
 Color for secondary button text (hover state).
@@ -91,6 +109,8 @@ Color for secondary button text (hover state).
 *Default:* `"#999"`
 
 *Type:* String
+
+<a id="shade400"></a>
 
 ### shade400 Optional
 
@@ -100,6 +120,8 @@ Color for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md)'s
 
 *Type:* String
 
+<a id="shade500"></a>
+
 ### shade500 Optional
 
 Color for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md)'s close button (only visible in `"modal"` mode).
@@ -107,6 +129,8 @@ Color for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md)'s
 *Default:* `"#d3d3d3"`
 
 *Type:* String
+
+<a id="shade600"></a>
 
 ### shade600 Optional
 
@@ -116,6 +140,8 @@ Color for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md)'s
 
 *Type:* String
 
+<a id="shade700"></a>
+
 ### shade700 Optional
 
 Color for progress indicator backgrounds.
@@ -123,6 +149,8 @@ Color for progress indicator backgrounds.
 *Default:* `"#f0f0f0"`
 
 *Type:* String
+
+<a id="shade800"></a>
 
 ### shade800 Optional
 
@@ -132,6 +160,8 @@ Color for uploaded file backgrounds.
 
 *Type:* String
 
+<a id="shade900"></a>
+
 ### shade900 Optional
 
 Color for various UI components (draggable crop buttons, etc.).
@@ -139,6 +169,8 @@ Color for various UI components (draggable crop buttons, etc.).
 *Default:* `"#fff"`
 
 *Type:* String
+
+<a id="usages"></a>
 
 ## Used by
 

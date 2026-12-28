@@ -6,6 +6,8 @@ This object is passed to the `onInit` callback in the [`UploadWidgetConfig`](htt
 
 It contains methods that allow you to change the state of the widget after it has opened.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -16,7 +18,11 @@ It contains methods that allow you to change the state of the widget after it ha
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="close"></a>
 
 ### close Required
 
@@ -26,11 +32,15 @@ An empty array of files will be returned from the `open` method (and from the `o
 
 *Type:* Function
 
+<a id="reset"></a>
+
 ### reset Required
 
 Resets the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md) to its initial state.
 
 *Type:* Function
+
+<a id="updateConfig"></a>
 
 ### updateConfig Required
 

@@ -28,9 +28,9 @@ Keep the query string intact. Encode a literal question mark in a filename as `%
 
 Only a final asterisk acts as a wildcard. Use `/image/My%20Photos/photo.jpg*` to include query variants and other paths starting with this name.
 
-Edge resets do not support paths containing `~`. For a filename containing a literal asterisk, use an enclosing prefix when resetting the edge, or use `%2A` for a permanent-only path.
+Edge resets do not support paths containing `~`.
 
-The [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) matches stored transformation keys. Delivery-only parameters such as `download` and `cache-ttl` do not narrow that scope. A prefix with no effective transformation query can also match sibling filenames.
+<a id="syntax"></a>
 
 ## Structure
 
@@ -42,6 +42,8 @@ The [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) mat
 }
 ```
 
+<a id="example"></a>
+
 ## Example
 
 ```json
@@ -52,7 +54,11 @@ The [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) mat
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="pattern"></a>
 
 ### pattern Required
 
@@ -70,17 +76,23 @@ Append `*` for a prefix match. For a folder, append it after the final slash. Fo
 
 *Max Length:* 512
 
+<a id="resetEdgeCache"></a>
+
 ### resetEdgeCache Required
 
-If `true` then resets the [edge cache](https://www.bytescale.com/docs/cdn/edge-cache.md) for the location(s) specified by [`pattern`](https://www.bytescale.com/docs/types/ResetCacheRequest#pattern).
+If `true` then resets the [edge cache](https://www.bytescale.com/docs/cdn/edge-cache.md) for the location(s) specified by [`pattern`](https://www.bytescale.com/docs/types/ResetCacheRequest.md#pattern).
 
 *Type:* Boolean
+
+<a id="resetPermanentCache"></a>
 
 ### resetPermanentCache Required
 
-If `true` then resets the [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) for the location(s) specified by [`pattern`](https://www.bytescale.com/docs/types/ResetCacheRequest#pattern).
+If `true` then resets the [permanent cache](https://www.bytescale.com/docs/cdn/permanent-cache.md) for the location(s) specified by [`pattern`](https://www.bytescale.com/docs/types/ResetCacheRequest.md#pattern).
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 

@@ -6,6 +6,8 @@ Arbitrary JSON to store against the copied file(s) as metadata.
 
 You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/docs/file-api/GetFileDetails.md) request.
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -14,6 +16,8 @@ You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/doc
   "value": FileMetadata
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -30,17 +34,23 @@ You can retrieve this later via a [GetFileDetails](https://www.bytescale.com/doc
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="merge"></a>
 
 ### merge Optional
 
-If `true` then merges [`value`](https://www.bytescale.com/docs/types/CopyFileMetadata#value) with the original data, giving precedence to [`value`](https://www.bytescale.com/docs/types/CopyFileMetadata#value).
+If `true` then merges [`value`](https://www.bytescale.com/docs/types/CopyFileMetadata.md#value) with the original data, giving precedence to [`value`](https://www.bytescale.com/docs/types/CopyFileMetadata.md#value).
 
-If `false` then uses [`value`](https://www.bytescale.com/docs/types/CopyFileMetadata#value) as-is, ignoring the original data.
+If `false` then uses [`value`](https://www.bytescale.com/docs/types/CopyFileMetadata.md#value) as-is, ignoring the original data.
 
 *Default:* `false`
 
 *Type:* Boolean
+
+<a id="value"></a>
 
 ### value Optional
 
@@ -49,6 +59,8 @@ The value to set into the field.
 *Default:* empty object / empty array
 
 *Type:* [`FileMetadata`](https://www.bytescale.com/docs/types/FileMetadata.md)
+
+<a id="usages"></a>
 
 ## Used by
 

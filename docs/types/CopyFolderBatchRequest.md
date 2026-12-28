@@ -4,6 +4,8 @@
 
 Request body for [CopyFolderBatch](https://www.bytescale.com/docs/folder-api/CopyFolderBatch.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -11,6 +13,8 @@ Request body for [CopyFolderBatch](https://www.bytescale.com/docs/folder-api/Cop
   "folders": CopyFolderRequest[]
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -26,7 +30,11 @@ Request body for [CopyFolderBatch](https://www.bytescale.com/docs/folder-api/Cop
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="folders"></a>
 
 ### folders Required
 
@@ -37,6 +45,8 @@ Folders to copy.
 *Min Items:* 1
 
 *Max Items:* 100
+
+<a id="usages"></a>
 
 ## Used by
 

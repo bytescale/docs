@@ -4,6 +4,8 @@
 
 Image editor options for the [Upload Widget](https://www.bytescale.com/docs/upload-widget.md).
 
+<a id="syntax"></a>
+
 ## Structure
 
 ```json
@@ -18,6 +20,8 @@ Image editor options for the [Upload Widget](https://www.bytescale.com/docs/uplo
   }
 }
 ```
+
+<a id="example"></a>
 
 ## Example
 
@@ -34,7 +38,11 @@ Image editor options for the [Upload Widget](https://www.bytescale.com/docs/uplo
 }
 ```
 
+<a id="properties"></a>
+
 ## Properties
+
+<a id="images-allowResizeOnMove"></a>
 
 ### images.allowResizeOnMove Optional
 
@@ -44,6 +52,8 @@ If `false` then prevents the image cropper from resizing when moved.
 
 *Type:* Boolean
 
+<a id="images-crop"></a>
+
 ### images.crop Optional
 
 Enables/disables the image cropper.
@@ -51,6 +61,8 @@ Enables/disables the image cropper.
 *Default:* `true`
 
 *Type:* Boolean
+
+<a id="images-cropFilePath"></a>
 
 ### images.cropFilePath Optional
 
@@ -68,19 +80,23 @@ This callback must return a [`FilePathDefinition`](https://www.bytescale.com/doc
 
 *Type:* Function
 
+<a id="images-cropRatio"></a>
+
 ### images.cropRatio Optional
 
 Crop aspect ratio as `W/H`.
 
 For example, for a 16:9 widescreen aspect ratio use `1.778` (i.e. `16/9`).
 
-If unspecified and `rect` is used for [`cropShape`](https://www.bytescale.com/docs/types/UploadWidgetEditor#images-cropShape), then does not enforce an aspect ratio (i.e. allows freeform cropping).
+If unspecified and `rect` is used for [`cropShape`](https://www.bytescale.com/docs/types/UploadWidgetEditor.md#images-cropShape), then does not enforce an aspect ratio (i.e. allows freeform cropping).
 
-If unspecified and `circ` is used for [`cropShape`](https://www.bytescale.com/docs/types/UploadWidgetEditor#images-cropShape), then uses a `1:1` aspect ratio. Only `1:1` is supported for `circ`.
+If unspecified and `circ` is used for [`cropShape`](https://www.bytescale.com/docs/types/UploadWidgetEditor.md#images-cropShape), then uses a `1:1` aspect ratio. Only `1:1` is supported for `circ`.
 
 *Example:* `1`
 
 *Type:* Number
+
+<a id="images-cropShape"></a>
 
 ### images.cropShape Optional
 
@@ -94,13 +110,17 @@ If `"circ"` is specified, then the resulting image will still be rectangular. Yo
 
 *Allowed Values:* `"circ"`, `"rect"`
 
+<a id="images-preview"></a>
+
 ### images.preview Optional
 
 Enables/disables previews of PDFs, videos, and images, which are displayed to the user immediately after they upload the file.
 
-Defaults to the effective value of the [`crop`](https://www.bytescale.com/docs/types/UploadWidgetEditor#images-crop) parameter.
+Defaults to the effective value of the [`crop`](https://www.bytescale.com/docs/types/UploadWidgetEditor.md#images-crop) parameter.
 
 *Type:* Boolean
+
+<a id="usages"></a>
 
 ## Used by
 
