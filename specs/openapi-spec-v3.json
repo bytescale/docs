@@ -4019,7 +4019,7 @@
             }
           }
         },
-        "description": "Copies a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.",
+        "description": "Copies a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth.\nThe operation also requires permission to list the source folder.",
         "tags": ["Folder"],
         "security": [
           {
@@ -4046,7 +4046,7 @@
             }
           }
         },
-        "summary": "Copies a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter."
+        "summary": "Copies a folder asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth.\nThe operation also requires permission to list the source folder."
       }
     },
     "/v2/accounts/{accountId}/folders/copy/batch": {
@@ -4074,7 +4074,7 @@
             }
           }
         },
-        "description": "Copies multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.",
+        "description": "Copies multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth.\nThe operation also requires permission to list each source folder.",
         "tags": ["Folder"],
         "security": [
           {
@@ -4101,7 +4101,7 @@
             }
           }
         },
-        "summary": "Copies multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter."
+        "summary": "Copies multiple folders asynchronously.\n\nYou can use ListFolder to preview the operation using the `dryRun` parameter.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth.\nThe operation also requires permission to list each source folder."
       }
     },
     "/v2/accounts/{accountId}/folders/batch": {
@@ -4761,7 +4761,7 @@
             }
           }
         },
-        "description": "Copies a file synchronously.",
+        "description": "Copies a file synchronously.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth.",
         "tags": ["File"],
         "security": [
           {
@@ -4788,7 +4788,7 @@
             }
           }
         },
-        "summary": "Copies a file synchronously."
+        "summary": "Copies a file synchronously.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth."
       }
     },
     "/v2/accounts/{accountId}/files/copy/batch": {
@@ -4826,7 +4826,7 @@
             }
           }
         },
-        "description": "Copies multiple files asynchronously.",
+        "description": "Copies multiple files asynchronously.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth.",
         "tags": ["File"],
         "security": [
           {
@@ -4853,7 +4853,7 @@
             }
           }
         },
-        "summary": "Copies multiple files asynchronously."
+        "summary": "Copies multiple files asynchronously.\n\nCopying private files requires a `secret_*` API key, or a `public_*` API key and JWT-based auth."
       }
     },
     "/v2/accounts/{accountId}/files": {
